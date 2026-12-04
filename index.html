@@ -15,6 +15,7 @@
       <nav aria-label="メインメニュー">
         <button type="button" data-page="home" aria-current="page" disabled>ホーム</button>
         <button type="button" data-page="dashboard" disabled>学習記録</button>
+        <button type="button" data-page="achievements" disabled>習熟度</button>
         <button type="button" data-page="settings" disabled>設定</button>
       </nav>
     </div>
@@ -100,7 +101,11 @@
       <div class="page-header"><h1 tabindex="-1">学習完了</h1></div>
       <article class="panel">
         <p id="finished-summary"></p>
-        <button type="button" class="primary" data-page="home">ホームに戻る</button>
+        <dl id="finished-stats" class="stats"></dl>
+        <div class="actions">
+          <button type="button" class="primary" data-page="achievements">習熟度を見る</button>
+          <button type="button" data-page="home">ホームに戻る</button>
+        </div>
       </article>
     </section>
 
@@ -109,7 +114,63 @@
         <h1 tabindex="-1">学習記録</h1>
         <p class="muted">回答数と評価の分布には、通常学習と任意学習の自己評価を含みます。</p>
       </div>
+      <section class="panel">
+        <h2>学習実績</h2>
+        <dl id="dashboard-achievements" class="achievement-overview"></dl>
+        <div class="actions"><button type="button" data-page="achievements">習熟度を見る</button></div>
+      </section>
       <div id="dashboard-content" class="columns"></div>
+    </section>
+
+    <section id="achievements" class="page" hidden>
+      <div class="page-header">
+        <h1 tabindex="-1">習熟度</h1>
+        <p class="muted"><time id="achievement-day"></time>時点の学習実績</p>
+      </div>
+      <dl id="achievement-totals" class="achievement-totals"></dl>
+      <div class="columns">
+        <section class="panel">
+          <h2>単語と英文の習得状況</h2>
+          <dl id="achievement-mastery" class="stats"></dl>
+          <p id="mastery-description" class="muted"></p>
+        </section>
+        <section class="panel">
+          <h2>学習の積み重ね</h2>
+          <dl id="achievement-activity" class="stats"></dl>
+        </section>
+      </div>
+      <section id="achievement-chart" class="panel">
+        <h2>累計習得数の推移</h2>
+        <p class="muted" data-chart-empty>初回習得日の記録があると、ここに推移が表示されます。</p>
+        <div class="achievement-chart" data-chart-plot hidden>
+          <ul class="chart-legend">
+            <li>単語</li><li>英文</li>
+          </ul>
+          <div class="chart-grid">
+            <div class="chart-scale" aria-hidden="true">
+              <span data-chart-top></span><span data-chart-middle></span><span>0</span>
+            </div>
+            <canvas width="900" height="280" role="img"></canvas>
+            <div class="chart-dates" aria-hidden="true"><span data-chart-start></span><span data-chart-end></span></div>
+          </div>
+        </div>
+        <p class="muted" data-chart-unknown hidden></p>
+      </section>
+      <section id="achievement-share" class="panel">
+        <h2>学習実績をシェア</h2>
+        <img class="share-preview" width="1200" height="630" alt="" hidden>
+        <div class="actions">
+          <button class="primary" type="button" data-share hidden>共有する</button>
+          <a class="button" download hidden>画像を保存</a>
+          <button type="button" data-copy>投稿文をコピー</button>
+          <a class="button" data-x-share target="_blank" rel="noopener noreferrer">Xで投稿画面を開く</a>
+        </div>
+        <details>
+          <summary>投稿文を表示</summary>
+          <textarea aria-label="投稿文" rows="8" readonly></textarea>
+        </details>
+        <p class="muted" role="status"></p>
+      </section>
     </section>
 
     <section id="settings" class="page" hidden>
