@@ -56,8 +56,17 @@ export function availableCards(cards, progress, logs, settings, today, now) {
   };
 }
 
-export function studyQueue({ fresh, due, newCount, reviewCount }) {
-  const newCards = fresh.slice(0, newCount).reverse();
+export function studyQueue({ fresh, due, newCount, reviewCount }, type) {
+  let newCandidates = fresh;
+  if (type === 'word' && newCount > 0) {
+    newCandidates = fresh.slice();
+    // Fisher–Yates shuffle across all eligible new words before applying the limit.
+    for (let i = newCandidates.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [newCandidates[i], newCandidates[j]] = [newCandidates[j], newCandidates[i]];
+    }
+  }
+  const newCards = newCandidates.slice(0, newCount).reverse();
   const reviews = due.slice(0, reviewCount).reverse();
   const queue = [];
   while (newCards.length && reviews.length) {
