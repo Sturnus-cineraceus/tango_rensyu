@@ -31,7 +31,7 @@ node scripts/serve.mjs
 
 設定画面の「アプリケーション情報」で、アプリケーションと収録教材のバージョンを確認できます。
 アプリケーションのバージョンは SemVer（`MAJOR.MINOR.PATCH`）で、単語教材と英文教材のバージョンはそれぞれ独立した整数のリビジョンで管理します。
-アプリケーションの変更内容は [変更履歴](CHANGELOG.md)、管理場所と更新手順は [開発ルール](AGENTS.md#バージョン更新) を参照してください。
+アプリケーションの変更内容は [変更履歴](CHANGELOG.md)、管理場所と更新手順は [開発・リリース手順](CONTRIBUTING.md) を参照してください。
 
 ## 開発時の検証
 
@@ -42,3 +42,4 @@ node --test scripts/validate-data.test.mjs scripts/achievements.test.mjs scripts
 
 データの構造と学習スケジュールは [基本設計](docs/design.md) を参照してください。
 英文を追加するときは [生成プロンプト](prompts/generate-sentences.md) と [出力スキーマ](schemas/sentences.schema.json) を使用します。
+ブランチ、PR、リリースの運用は [開発・リリース手順](CONTRIBUTING.md)、AIエージェント向けのルールは [AGENTS.md](AGENTS.md) を参照してください。
