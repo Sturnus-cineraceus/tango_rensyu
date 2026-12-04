@@ -29,6 +29,8 @@ let renderShare;
 let renderCharts;
 let busy = false;
 let persistenceRequested = false;
+let pendingHistory;
+const regularPages = ['home', 'dashboard', 'achievements', 'settings'];
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -59,10 +61,18 @@ async function run(action) {
     tell(error.message || '学習データを処理できませんでした。', true);
   } finally {
     busy = false;
+    if (pendingHistory) {
+      const state = pendingHistory;
+      pendingHistory = undefined;
+      void restoreHistory(state.state);
+    }
   }
 }
 
-function show(name, moveFocus = true) {
+function show(name, moveFocus = true, record = true) {
+  if (record && name !== page && !pendingHistory) {
+    history.pushState({ tangoPage: name }, '');
+  }
   page = name;
   document.querySelectorAll('.page').forEach(section => { section.hidden = section.id !== name; });
   document.querySelectorAll('nav [data-page]').forEach(button => {
@@ -238,7 +248,7 @@ function renderSettings() {
   }
 }
 
-async function navigate(name) {
+async function navigate(name, record = true) {
   await run(async () => {
     data = await readData(db);
     if (name === 'home') renderHome();
@@ -246,8 +256,18 @@ async function navigate(name) {
     if (name === 'achievements') await renderAchievements();
     if (name === 'settings') renderSettings();
     session = undefined;
-    show(name);
+    show(name, true, record);
   });
+}
+
+function restoreHistory(state) {
+  if (busy) {
+    pendingHistory = { state };
+    return;
+  }
+  const name = regularPages.includes(state?.tangoPage) ? state.tangoPage : 'home';
+  if (name !== state?.tangoPage) history.replaceState({ tangoPage: name }, '');
+  return navigate(name, false);
 }
 
 function renderStructure(card) {
@@ -457,6 +477,7 @@ function bind() {
     });
   }
   window.addEventListener('focus', refreshPage);
+  window.addEventListener('popstate', event => { void restoreHistory(event.state); });
   setInterval(() => {
     if (displayedDay !== localDay(Date.now())) refreshPage();
   }, 15000);
@@ -466,7 +487,12 @@ run(async () => {
   [materials, db] = await Promise.all([loadMaterials(), openDatabase()]);
   data = await readData(db);
   bind();
-  renderHome();
-  show('home', false);
+  const initialPage = regularPages.includes(history.state?.tangoPage) ? history.state.tangoPage : 'home';
+  history.replaceState({ tangoPage: initialPage }, '');
+  if (initialPage === 'home') renderHome();
+  if (initialPage === 'dashboard') renderDashboard();
+  if (initialPage === 'achievements') await renderAchievements();
+  if (initialPage === 'settings') renderSettings();
+  show(initialPage, false, false);
   void renderVersions();
 });
