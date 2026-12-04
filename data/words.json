@@ -1,0 +1,70 @@
+[
+  {
+    "id": "w000001",
+    "word": "maintain",
+    "meaning": "維持する、主張する",
+    "forms": [
+      "maintained"
+    ]
+  },
+  {
+    "id": "w000002",
+    "word": "significant",
+    "meaning": "重要な、無視できない"
+  },
+  {
+    "id": "w000003",
+    "word": "observe",
+    "meaning": "観察する",
+    "forms": [
+      "observed"
+    ]
+  },
+  {
+    "id": "w000004",
+    "word": "require",
+    "meaning": "必要とする",
+    "forms": [
+      "requires"
+    ]
+  },
+  {
+    "id": "w000005",
+    "word": "prevent",
+    "meaning": "防ぐ",
+    "forms": [
+      "prevented"
+    ]
+  },
+  {
+    "id": "w000006",
+    "word": "benefit",
+    "meaning": "恩恵を受ける、役に立つ",
+    "forms": [
+      "benefits"
+    ]
+  },
+  {
+    "id": "w000007",
+    "word": "available",
+    "meaning": "利用できる"
+  },
+  {
+    "id": "w000008",
+    "word": "identify",
+    "meaning": "特定する"
+  },
+  {
+    "id": "w000009",
+    "word": "approach",
+    "meaning": "方法、取り組み方"
+  },
+  {
+    "id": "w000010",
+    "word": "adapt",
+    "meaning": "適応する",
+    "forms": [
+      "adapted"
+    ]
+  }
+]
