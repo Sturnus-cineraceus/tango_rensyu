@@ -27,6 +27,9 @@ function validateStructure(card) {
         throw new Error('構文の役割または原文範囲が不正です。');
       }
       previousEnd = node.end;
+      if (node.translation !== undefined && node.translation !== null && !isText(node.translation)) {
+        throw new Error('構文ノードの部分和訳は空白以外を含む文字列または null で指定してください。');
+      }
       if (node.id !== undefined) {
         if (!isText(node.id) || nodesById.has(node.id)) throw new Error('構文ノードのIDが不正です。');
         nodesById.set(node.id, node);

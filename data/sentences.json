@@ -14,12 +14,14 @@
         "label": "譲歩の副詞節",
         "start": 0,
         "end": 33,
+        "translation": "証拠は限られていたものの",
         "children": [
           {
             "role": "S",
             "label": "主語",
             "start": 9,
-            "end": 21
+            "end": 21,
+            "translation": "証拠"
           },
           {
             "role": "V",
@@ -31,7 +33,8 @@
             "role": "C",
             "label": "補語",
             "start": 26,
-            "end": 33
+            "end": 33,
+            "translation": "限られていた"
           }
         ]
       },
@@ -39,32 +42,37 @@
         "role": "S",
         "label": "主節の主語",
         "start": 35,
-        "end": 49
+        "end": 49,
+        "translation": "その研究者"
       },
       {
         "role": "V",
         "label": "主節の動詞",
         "start": 50,
-        "end": 60
+        "end": 60,
+        "translation": "主張した"
       },
       {
         "role": "O",
         "label": "目的語の that 節",
         "start": 61,
         "end": 113,
+        "translation": "実際に起きた変化は重要だったということ",
         "children": [
           {
             "role": "S",
             "label": "that 節の主語",
             "start": 66,
             "end": 96,
+            "translation": "実際に起きた変化",
             "children": [
               {
                 "role": "S",
                 "label": "先行詞",
                 "start": 66,
                 "end": 77,
-                "id": "changes"
+                "id": "changes",
+                "translation": "変化"
               },
               {
                 "role": "M",
@@ -72,6 +80,7 @@
                 "start": 78,
                 "end": 96,
                 "modifies": "changes",
+                "translation": "実際に起きた",
                 "children": [
                   {
                     "role": "S",
@@ -83,7 +92,8 @@
                     "role": "V",
                     "label": "過去完了",
                     "start": 84,
-                    "end": 96
+                    "end": 96,
+                    "translation": "実際に起きた"
                   }
                 ]
               }
@@ -99,7 +109,8 @@
             "role": "C",
             "label": "that 節の補語",
             "start": 102,
-            "end": 113
+            "end": 113,
+            "translation": "重要だった"
           }
         ]
       }
@@ -139,46 +150,53 @@
         "role": "S",
         "label": "主語",
         "start": 0,
-        "end": 12
+        "end": 12,
+        "translation": "生徒たち"
       },
       {
         "role": "V",
         "label": "動詞",
         "start": 13,
-        "end": 21
+        "end": 21,
+        "translation": "観察した"
       },
       {
         "role": "O",
         "label": "間接疑問節",
         "start": 22,
         "end": 60,
+        "translation": "日光の下で氷がどれほど速く溶けたか",
         "children": [
           {
             "role": "M",
             "label": "程度",
             "start": 22,
             "end": 33,
-            "modifies": "melted"
+            "modifies": "melted",
+            "translation": "どれほど速く"
           },
           {
             "role": "S",
             "label": "節の主語",
             "start": 34,
-            "end": 41
+            "end": 41,
+            "translation": "氷"
           },
           {
             "role": "V",
             "label": "節の動詞",
             "start": 42,
             "end": 48,
-            "id": "melted"
+            "id": "melted",
+            "translation": "溶けた"
           },
           {
             "role": "M",
             "label": "環境",
             "start": 49,
             "end": 60,
-            "modifies": "melted"
+            "modifies": "melted",
+            "translation": "日光の下で"
           }
         ]
       }
@@ -209,18 +227,21 @@
         "start": 0,
         "end": 35,
         "modifies": "turned",
+        "translation": "騒音の発生源を特定するために",
         "children": [
           {
             "role": "V",
             "label": "不定詞の動詞",
             "start": 3,
-            "end": 11
+            "end": 11,
+            "translation": "特定する"
           },
           {
             "role": "O",
             "label": "不定詞の目的語",
             "start": 12,
-            "end": 35
+            "end": 35,
+            "translation": "騒音の発生源"
           }
         ]
       },
@@ -228,27 +249,31 @@
         "role": "S",
         "label": "主語",
         "start": 37,
-        "end": 39
+        "end": 39,
+        "translation": "私たち"
       },
       {
         "role": "V",
         "label": "動詞",
         "start": 40,
         "end": 50,
-        "id": "turned"
+        "id": "turned",
+        "translation": "電源を切った"
       },
       {
         "role": "O",
         "label": "目的語",
         "start": 51,
-        "end": 62
+        "end": 62,
+        "translation": "機械1台"
       },
       {
         "role": "M",
         "label": "順番",
         "start": 63,
         "end": 72,
-        "modifies": "turned"
+        "modifies": "turned",
+        "translation": "一度に"
       }
     ],
     "grammar": [
@@ -275,7 +300,8 @@
         "role": "S",
         "label": "主語",
         "start": 0,
-        "end": 9
+        "end": 9,
+        "translation": "その案内書"
       },
       {
         "role": "V",
@@ -288,14 +314,16 @@
         "label": "補語",
         "start": 13,
         "end": 22,
-        "id": "available"
+        "id": "available",
+        "translation": "利用できる"
       },
       {
         "role": "M",
         "label": "利用できる言語",
         "start": 23,
         "end": 41,
-        "modifies": "available"
+        "modifies": "available",
+        "translation": "3つの言語で"
       }
     ],
     "grammar": [
@@ -323,32 +351,37 @@
         "role": "S",
         "label": "主語",
         "start": 0,
-        "end": 16
+        "end": 16,
+        "translation": "新しいやり方"
       },
       {
         "role": "V",
         "label": "動詞",
         "start": 17,
-        "end": 25
+        "end": 25,
+        "translation": "必要とする"
       },
       {
         "role": "O",
         "label": "比較を含む目的語",
         "start": 26,
         "end": 70,
+        "translation": "昨年使った方法より少ない水",
         "children": [
           {
             "role": "M",
             "label": "比較対象",
             "start": 37,
             "end": 70,
+            "translation": "私たちが昨年使った方法よりも",
             "children": [
               {
                 "role": "O",
                 "label": "先行詞",
                 "start": 42,
                 "end": 52,
-                "id": "method"
+                "id": "method",
+                "translation": "その方法"
               },
               {
                 "role": "M",
@@ -356,26 +389,30 @@
                 "start": 53,
                 "end": 70,
                 "modifies": "method",
+                "translation": "私たちが昨年使った",
                 "children": [
                   {
                     "role": "S",
                     "label": "節の主語",
                     "start": 53,
-                    "end": 55
+                    "end": 55,
+                    "translation": "私たち"
                   },
                   {
                     "role": "V",
                     "label": "節の動詞",
                     "start": 56,
                     "end": 60,
-                    "id": "used"
+                    "id": "used",
+                    "translation": "使った"
                   },
                   {
                     "role": "M",
                     "label": "時を表す修飾語",
                     "start": 61,
                     "end": 70,
-                    "modifies": "used"
+                    "modifies": "used",
+                    "translation": "昨年"
                   }
                 ]
               }
@@ -414,35 +451,40 @@
         "label": "過去分詞の分詞構文",
         "start": 0,
         "end": 17,
-        "modifies": "seedlings"
+        "modifies": "seedlings",
+        "translation": "日陰に置いておくと"
       },
       {
         "role": "S",
         "label": "主語",
         "start": 19,
         "end": 32,
-        "id": "seedlings"
+        "id": "seedlings",
+        "translation": "苗"
       },
       {
         "role": "V",
         "label": "動詞",
         "start": 33,
         "end": 40,
-        "id": "adapted"
+        "id": "adapted",
+        "translation": "適応した"
       },
       {
         "role": "M",
         "label": "適応先",
         "start": 41,
         "end": 62,
-        "modifies": "adapted"
+        "modifies": "adapted",
+        "translation": "乾燥した環境に"
       },
       {
         "role": "M",
         "label": "適応の速さ",
         "start": 63,
         "end": 75,
-        "modifies": "adapted"
+        "modifies": "adapted",
+        "translation": "より早く"
       }
     ],
     "grammar": [
@@ -471,24 +513,28 @@
         "label": "時の副詞節を含む限定表現",
         "start": 0,
         "end": 37,
+        "translation": "ファイルが利用できるようになって初めて",
         "children": [
           {
             "role": "S",
             "label": "節の主語",
             "start": 11,
-            "end": 20
+            "end": 20,
+            "translation": "ファイル"
           },
           {
             "role": "V",
             "label": "節の動詞",
             "start": 21,
-            "end": 27
+            "end": 27,
+            "translation": "〜になった"
           },
           {
             "role": "C",
             "label": "節の補語",
             "start": 28,
-            "end": 37
+            "end": 37,
+            "translation": "利用できる"
           }
         ]
       },
@@ -502,19 +548,22 @@
         "role": "S",
         "label": "主節の主語",
         "start": 42,
-        "end": 50
+        "end": 50,
+        "translation": "そのチーム"
       },
       {
         "role": "V",
         "label": "主節の動詞",
         "start": 51,
-        "end": 59
+        "end": 59,
+        "translation": "特定した"
       },
       {
         "role": "O",
         "label": "目的語",
         "start": 60,
-        "end": 79
+        "end": 79,
+        "translation": "見つかっていなかった記録"
       }
     ],
     "grammar": [
@@ -547,6 +596,7 @@
         "label": "主語の what 節",
         "start": 0,
         "end": 36,
+        "translation": "ドアが閉まるのを妨げていたもの",
         "children": [
           {
             "role": "S",
@@ -559,20 +609,23 @@
             "label": "節の動詞",
             "start": 5,
             "end": 14,
-            "id": "prevented"
+            "id": "prevented",
+            "translation": "妨げていた"
           },
           {
             "role": "O",
             "label": "節の目的語",
             "start": 15,
-            "end": 23
+            "end": 23,
+            "translation": "ドア"
           },
           {
             "role": "M",
             "label": "妨げられた動作",
             "start": 24,
             "end": 36,
-            "modifies": "prevented"
+            "modifies": "prevented",
+            "translation": "閉まること"
           }
         ]
       },
@@ -587,20 +640,23 @@
         "label": "主節の補語",
         "start": 41,
         "end": 63,
+        "translation": "ドアの下にあった小石",
         "children": [
           {
             "role": "C",
             "label": "物",
             "start": 41,
             "end": 54,
-            "id": "stone"
+            "id": "stone",
+            "translation": "小石"
           },
           {
             "role": "M",
             "label": "石の位置",
             "start": 55,
             "end": 63,
-            "modifies": "stone"
+            "modifies": "stone",
+            "translation": "ドアの下に"
           }
         ]
       }
@@ -635,13 +691,15 @@
         "label": "主語",
         "start": 0,
         "end": 41,
+        "translation": "8時まで開いているその図書館",
         "children": [
           {
             "role": "S",
             "label": "先行詞",
             "start": 0,
             "end": 11,
-            "id": "library"
+            "id": "library",
+            "translation": "その図書館"
           },
           {
             "role": "M",
@@ -649,6 +707,7 @@
             "start": 13,
             "end": 41,
             "modifies": "library",
+            "translation": "8時まで開いている",
             "children": [
               {
                 "role": "S",
@@ -661,20 +720,23 @@
                 "label": "節の動詞",
                 "start": 19,
                 "end": 24,
-                "id": "stays"
+                "id": "stays",
+                "translation": "〜のままでいる"
               },
               {
                 "role": "C",
                 "label": "節の補語",
                 "start": 25,
-                "end": 29
+                "end": 29,
+                "translation": "開いている"
               },
               {
                 "role": "M",
                 "label": "時刻",
                 "start": 30,
                 "end": 41,
-                "modifies": "stays"
+                "modifies": "stays",
+                "translation": "8時まで"
               }
             ]
           }
@@ -684,20 +746,23 @@
         "role": "V",
         "label": "主節の動詞",
         "start": 43,
-        "end": 51
+        "end": 51,
+        "translation": "役に立つ"
       },
       {
         "role": "O",
         "label": "目的語",
         "start": 52,
         "end": 85,
+        "translation": "自宅で勉強できない生徒たち",
         "children": [
           {
             "role": "O",
             "label": "先行詞",
             "start": 52,
             "end": 60,
-            "id": "students"
+            "id": "students",
+            "translation": "生徒たち"
           },
           {
             "role": "M",
@@ -705,6 +770,7 @@
             "start": 61,
             "end": 85,
             "modifies": "students",
+            "translation": "自宅で勉強できない",
             "children": [
               {
                 "role": "S",
@@ -717,14 +783,16 @@
                 "label": "節の動詞",
                 "start": 65,
                 "end": 77,
-                "id": "study"
+                "id": "study",
+                "translation": "勉強できない"
               },
               {
                 "role": "M",
                 "label": "場所",
                 "start": 78,
                 "end": 85,
-                "modifies": "study"
+                "modifies": "study",
+                "translation": "自宅で"
               }
             ]
           }
@@ -761,32 +829,37 @@
         "label": "条件節",
         "start": 0,
         "end": 48,
+        "translation": "町が冬の間もその小道を維持できれば",
         "children": [
           {
             "role": "S",
             "label": "節の主語",
             "start": 3,
-            "end": 11
+            "end": 11,
+            "translation": "町"
           },
           {
             "role": "V",
             "label": "節の動詞",
             "start": 12,
             "end": 24,
-            "id": "maintain"
+            "id": "maintain",
+            "translation": "維持できる"
           },
           {
             "role": "O",
             "label": "節の目的語",
             "start": 25,
-            "end": 33
+            "end": 33,
+            "translation": "その小道"
           },
           {
             "role": "M",
             "label": "期間",
             "start": 34,
             "end": 48,
-            "modifies": "maintain"
+            "modifies": "maintain",
+            "translation": "冬の間も"
           }
         ]
       },
@@ -794,28 +867,32 @@
         "role": "S",
         "label": "主節の主語",
         "start": 50,
-        "end": 61
+        "end": 61,
+        "translation": "より多くの人"
       },
       {
         "role": "V",
         "label": "主節の動詞",
         "start": 62,
         "end": 74,
-        "id": "benefit"
+        "id": "benefit",
+        "translation": "恩恵を受けるだろう"
       },
       {
         "role": "M",
         "label": "恩恵の出どころ",
         "start": 75,
         "end": 82,
-        "modifies": "benefit"
+        "modifies": "benefit",
+        "translation": "その小道から"
       },
       {
         "role": "M",
         "label": "時",
         "start": 83,
         "end": 92,
-        "modifies": "benefit"
+        "modifies": "benefit",
+        "translation": "春に"
       }
     ],
     "grammar": [

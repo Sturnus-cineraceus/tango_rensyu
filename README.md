@@ -22,6 +22,8 @@ node scripts/serve.mjs
 
 ```sh
 node scripts/validate-data.mjs
+node --test scripts/validate-data.test.mjs
 ```
 
 データの構造と学習スケジュールは [基本設計](docs/design.md) を参照してください。
+英文を追加するときは [生成プロンプト](prompts/generate-sentences.md) と [出力スキーマ](schemas/sentences.schema.json) を使用します。

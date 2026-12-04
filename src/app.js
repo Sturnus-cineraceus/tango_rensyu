@@ -156,6 +156,7 @@ function renderStructure(card) {
       phrase.lang = 'en';
       line.append(element('span', node.role, 'role'), element('span', node.label, 'node-label'), phrase);
       item.append(line);
+      if (node.translation) item.append(element('p', node.translation, 'phrase-translation'));
       if (node.modifies) {
         const target = index.get(node.modifies);
         const relation = element('p', '修飾先 ', 'muted modifier');
@@ -195,6 +196,7 @@ function revealAnswer() {
   const card = queue[position];
   const sentence = type === 'sentence';
   $('answer-title').textContent = sentence ? '模範和訳' : '単語の意味';
+  $('translation').parentElement.classList.toggle('model-answer', sentence);
   $('translation').textContent = sentence ? card.translation : card.meaning;
   $('sentence-detail').hidden = !sentence;
   if (sentence) {
