@@ -1,2 +1,3 @@
 /tango-backup-*.json
 /.venv/
+/tmp/
