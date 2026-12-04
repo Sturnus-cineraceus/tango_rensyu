@@ -19,34 +19,33 @@ function shareImage({ word, sentence, answers, streak, day }) {
   canvas.height = 630;
   const ctx = canvas.getContext('2d');
   if (!ctx) return Promise.resolve(null);
+  const theme = getComputedStyle(document.documentElement);
+  const color = name => theme.getPropertyValue(name).trim();
 
   function label(text, x, y, size, color, weight = 700, maxWidth = 1080) {
     ctx.fillStyle = color;
-    ctx.font = `${weight} ${size}px system-ui, "Yu Gothic", Meiryo, sans-serif`;
+    ctx.font = `${weight} ${size}px ${theme.fontFamily}`;
     ctx.fillText(text, x, y, maxWidth);
   }
 
-  const background = ctx.createLinearGradient(0, 0, 1200, 630);
-  background.addColorStop(0, '#172e40');
-  background.addColorStop(1, '#14584f');
-  ctx.fillStyle = background;
+  ctx.fillStyle = color('--background');
   ctx.fillRect(0, 0, 1200, 630);
-  label(heading, 60, 113, 59, '#ffffff');
+  label(heading, 60, 113, 59, color('--ink'));
 
-  for (const [x, title, value, unit] of [
-    [60, '累計習得単語数', word.total, '語'],
-    [612, '累計習得英文数', sentence.total, '文'],
+  for (const [x, title, value, unit, type] of [
+    [60, '累計習得単語数', word.total, '語', 'word'],
+    [612, '累計習得英文数', sentence.total, '文', 'sentence'],
   ]) {
-    ctx.fillStyle = x === 60 ? '#e4f4eb' : '#e8f0fc';
+    ctx.fillStyle = color(`--${type}-tint`);
     ctx.beginPath();
     ctx.roundRect(x, 165, 528, 276, 24);
     ctx.fill();
-    label(title, x + 36, 236, 39, '#182a3a');
-    label(`${formatNumber(value)} ${unit}`, x + 36, 377, 112, '#172e40', 800, 456);
+    label(title, x + 36, 236, 39, color('--ink'));
+    label(`${formatNumber(value)} ${unit}`, x + 36, 377, 112, color(`--${type}`), 800, 456);
   }
-  label(`累計解答 ${formatNumber(answers)}回`, 60, 517, 40, '#ffffff', 700, 510);
-  label(`連続学習 ${formatNumber(streak)}日`, 612, 517, 40, '#ffffff', 700, 528);
-  label(`${appName} ｜ ${day} 集計`, 60, 583, 33, '#d5eeeb', 600);
+  label(`累計解答 ${formatNumber(answers)}回`, 60, 517, 40, color('--ink'), 700, 510);
+  label(`連続学習 ${formatNumber(streak)}日`, 612, 517, 40, color('--ink'), 700, 528);
+  label(`${appName} ｜ ${day} 集計`, 60, 583, 33, color('--muted'), 600);
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }
 

@@ -1,8 +1,8 @@
 import { loadMaterials } from './materials.js';
 import { openDatabase, readData, restoreData, saveReview, saveSettings, validateBackup } from './storage.js';
 import { availableCards, defaultLimits, limits, localDay, ratings, studyQueue, types } from './study.js';
-import { masteryInterval, summarizeAchievements } from './achievements.js';
-import { renderChart } from './achievement-chart.js';
+import { dayOffset, weekStart, masteryInterval, summarizeAchievements } from './achievements.js';
+import { bindAchievementCharts } from './achievement-chart.js';
 import { bindShare, formatNumber } from './share.js';
 import { appVersion, loadDataVersions } from './version.js';
 
@@ -10,6 +10,8 @@ const $ = id => document.getElementById(id);
 const titles = { word: '単語練習', sentence: '英文和訳練習' };
 const ratingLabels = { again: '不正解', hard: '一部正解', good: '正解', easy: '簡単だった' };
 const modeLabels = { scheduled: '通常学習', free: '任意学習' };
+const typeLabels = { word: '単語', sentence: '英文' };
+const units = { word: '語', sentence: '文' };
 const tagLabels = {
   complement: '補語', concession: '譲歩', condition: '条件', comparison: '比較',
   embedded_question: '間接疑問', free_relative: '先行詞を含む関係詞', infinitive: '不定詞',
@@ -24,6 +26,7 @@ let page;
 let displayedDay;
 let session;
 let renderShare;
+let renderCharts;
 let busy = false;
 let persistenceRequested = false;
 
@@ -63,7 +66,8 @@ function show(name, moveFocus = true) {
   page = name;
   document.querySelectorAll('.page').forEach(section => { section.hidden = section.id !== name; });
   document.querySelectorAll('nav [data-page]').forEach(button => {
-    if (button.dataset.page === name) button.setAttribute('aria-current', 'page');
+    const current = name === 'study' || name === 'finished' ? 'home' : name;
+    if (button.dataset.page === current) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
   if (moveFocus) $(name).querySelector('h1').focus();
@@ -83,17 +87,45 @@ function recordsFor(type, now) {
 
 function renderHome() {
   const now = Date.now();
-  displayedDay = localDay(now);
+  const totals = summarizeAchievements(data, now);
+  displayedDay = totals.day;
   $('study-day').dateTime = displayedDay;
   $('study-day').textContent = dateFormat.format(now);
+  renderSummary($('home-achievements'), totals);
+  renderWeek(displayedDay);
   for (const type of types) {
     const { available, cards } = recordsFor(type, now);
     const panel = document.querySelector(`.mode[data-type="${type}"]`);
-    panel.querySelector('[data-count="new"]').textContent = available.newCount;
-    panel.querySelector('[data-count="review"]').textContent = available.reviewCount;
+    panel.querySelector('[data-count="new"]').textContent = formatNumber(available.newCount);
+    panel.querySelector('[data-count="review"]').textContent = formatNumber(available.reviewCount);
     panel.querySelector('[data-mode="scheduled"]').disabled = available.newCount + available.reviewCount === 0;
     panel.querySelector('[data-mode="free"]').disabled = cards.length === 0;
   }
+}
+
+function renderWeek(today) {
+  const start = weekStart(today);
+  const studyDays = new Set(data.review_logs.map(log => log.day));
+  let count = 0;
+  const days = Array.from('月火水木金土日', (weekday, index) => {
+    const day = dayOffset(start, index);
+    const studied = day <= today && studyDays.has(day);
+    if (studied) count++;
+    const item = element('li');
+    const time = element('time');
+    time.dateTime = day;
+    if (day === today) time.setAttribute('aria-current', 'date');
+    const dot = element('span', studied ? '✓' : '·', 'week-dot');
+    dot.dataset.studied = studied;
+    dot.setAttribute('aria-hidden', 'true');
+    const date = element('span', String(new Date(day).getUTCDate()));
+    const status = day > today ? 'これから' : studied ? '学習済み' : '学習の記録なし';
+    time.append(element('span', weekday), dot, date, element('span', status, 'sr-only'));
+    item.append(time);
+    return item;
+  });
+  $('study-week').replaceChildren(...days);
+  $('week-count').textContent = `${count}日 / 7日`;
 }
 
 function definition(label, value) {
@@ -109,28 +141,44 @@ function totalsRows({ word, sentence }) {
   ];
 }
 
+function renderSummary(list, totals) {
+  const rows = types.map(type => {
+    const { total, today } = totals[type];
+    const row = definition(`累計習得${typeLabels[type]}`);
+    row.dataset.type = type;
+    row.lastChild.append(element('strong', formatNumber(total)), element('span', units[type], 'metric-unit'));
+    row.lastChild.append(element('small', `今日 +${formatNumber(today)}${units[type]}`, 'metric-note'));
+    return row;
+  });
+  const streak = definition('連続学習');
+  streak.lastChild.append(element('strong', formatNumber(totals.streak)), element('span', '日', 'metric-unit'));
+  list.replaceChildren(...rows, streak);
+}
+
 async function renderAchievements() {
   const now = Date.now();
   const totals = summarizeAchievements(data, now);
-  const { word, sentence } = totals;
   displayedDay = totals.day;
   $('achievement-day').dateTime = totals.day;
   $('achievement-day').textContent = dateFormat.format(now);
-  $('achievement-totals').replaceChildren(...totalsRows(totals));
-  $('achievement-mastery').replaceChildren(
-    definition('現在の習得単語数', `${formatNumber(word.current)} 語`),
-    definition('現在の習得英文数', `${formatNumber(sentence.current)} 文`),
-    definition('学習済み単語数', `${formatNumber(word.studied)} 語`),
-    definition('学習済み英文数', `${formatNumber(sentence.studied)} 文`),
-    definition('本日の新規習得', `${formatNumber(word.today)} 語 / ${formatNumber(sentence.today)} 文`),
-  );
+  renderSummary($('achievement-totals'), totals);
+  $('achievement-mastery').replaceChildren(...types.map(type => {
+    const { current, studied } = totals[type];
+    const group = element('div');
+    group.dataset.type = type;
+    const stats = element('dl', undefined, 'stats');
+    stats.append(definition('現在の習得数', `${formatNumber(current)} ${units[type]}`),
+      definition('学習済み数', `${formatNumber(studied)} ${units[type]}`));
+    group.append(element('h3', typeLabels[type]), stats);
+    return group;
+  }));
   $('mastery-description').textContent = `通常学習の自己評価による復習間隔が ${masteryInterval} 日以上になると習得済みになります。`;
   $('achievement-activity').replaceChildren(
     definition('累計解答数', `${formatNumber(totals.answers)} 回`),
     definition('累計学習日数', `${formatNumber(totals.days)} 日`),
     definition('連続学習日数', `${formatNumber(totals.streak)} 日`),
   );
-  renderChart($('achievement-chart'), totals);
+  renderCharts(totals);
   await renderShare(totals);
 }
 
@@ -138,26 +186,34 @@ function renderDashboard() {
   const now = Date.now();
   const totals = summarizeAchievements(data, now);
   displayedDay = totals.day;
-  $('dashboard-achievements').replaceChildren(
-    ...totalsRows(totals),
-    definition('連続学習日数', `${formatNumber(totals.streak)} 日`),
-  );
+  renderSummary($('dashboard-achievements'), totals);
   const panels = types.map(type => {
     const { cards, progress, logs, today, available } = recordsFor(type, now);
     const tracked = new Set(progress.map(row => row.cardId));
     const studied = cards.filter(card => tracked.has(card.id)).length;
     const todayCount = logs.filter(log => log.day === today).length;
     const panel = element('article', undefined, 'panel');
+    panel.dataset.type = type;
     const stats = element('dl', undefined, 'stats');
-    stats.append(definition('教材総数', cards.length), definition('通常学習済み', studied),
-      definition('通常学習の未学習', cards.length - studied), definition('今日の回答', todayCount),
-      definition('今日の残り（新規 / 復習）', `${available.newCount} / ${available.reviewCount}`),
-      definition('累計回答', logs.length));
-    const distribution = element('dl', undefined, 'stats');
+    stats.append(definition('教材総数', formatNumber(cards.length)), definition('通常学習済み', formatNumber(studied)),
+      definition('通常学習の未学習', formatNumber(cards.length - studied)), definition('今日の回答', formatNumber(todayCount)),
+      definition('今日の残り（新規 / 復習）', `${formatNumber(available.newCount)} / ${formatNumber(available.reviewCount)}`),
+      definition('累計回答', formatNumber(logs.length)));
+    const distribution = element('dl', undefined, 'distribution');
     const counts = Object.fromEntries(ratings.map(rating => [rating, 0]));
     for (const log of logs) counts[log.rating]++;
-    for (const rating of ratings) distribution.append(definition(ratingLabels[rating], counts[rating]));
-    panel.append(element('h2', titles[type]), stats, element('h3', '自己評価の分布（累計）'), distribution);
+    for (const rating of ratings) {
+      const row = definition(ratingLabels[rating], formatNumber(counts[rating]));
+      const bar = element('span', undefined, 'distribution-track');
+      bar.setAttribute('aria-hidden', 'true');
+      const fill = element('span');
+      fill.style.width = `${100 * counts[rating] / (logs.length || 1)}%`;
+      bar.append(fill);
+      row.lastChild.append(bar);
+      distribution.append(row);
+    }
+    panel.append(element('h2', titles[type]), stats, element('h3', '自己評価の分布（累計）'),
+      logs.length ? distribution : element('p', 'まだ回答がありません。', 'muted'));
     return panel;
   });
   $('dashboard-content').replaceChildren(...panels);
@@ -233,6 +289,7 @@ function renderStructure(card) {
 function renderQuestion() {
   const { type, mode, queue, position } = session;
   const card = queue[position];
+  $('study').dataset.type = type;
   $('study-title').textContent = `${titles[type]} · ${modeLabels[mode]}`;
   $('counter').textContent = `問題 ${position + 1} / ${queue.length}`;
   $('progress').max = queue.length;
@@ -252,7 +309,6 @@ function revealAnswer() {
   const card = queue[position];
   const sentence = type === 'sentence';
   $('answer-title').textContent = sentence ? '模範和訳' : '単語の意味';
-  $('translation').parentElement.classList.toggle('model-answer', sentence);
   $('translation').textContent = sentence ? card.translation : card.meaning;
   $('sentence-detail').hidden = !sentence;
   if (sentence) {
@@ -306,6 +362,7 @@ async function rate(rating) {
       return;
     }
     $('finished-summary').textContent = `${titles[type]}の${modeLabels[mode]}`;
+    $('finished').dataset.type = type;
     const stats = $('finished-stats');
     stats.replaceChildren(
       definition('今回の解答数', `${formatNumber(queue.length)} 回`),
@@ -322,6 +379,7 @@ async function rate(rating) {
 
 function bind() {
   renderShare = bindShare($('achievement-share'));
+  renderCharts = bindAchievementCharts($('achievement-chart'), $('weekly-chart'));
   document.querySelectorAll('[data-page]').forEach(button => {
     button.disabled = false;
     button.addEventListener('click', () => navigate(button.dataset.page));
