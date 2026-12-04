@@ -337,7 +337,7 @@ async function start(type, mode) {
   await run(async () => {
     data = await readData(db);
     const { cards, today, available } = recordsFor(type, Date.now());
-    const queue = mode === 'scheduled' ? studyQueue(available) : cards;
+    const queue = mode === 'scheduled' ? studyQueue(available, type) : cards;
     if (queue.length === 0) {
       renderHome();
       tell('出題できる問題がありません。');
