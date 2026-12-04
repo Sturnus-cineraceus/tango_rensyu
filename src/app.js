@@ -1,6 +1,6 @@
 import { loadMaterials } from './materials.js';
 import { openDatabase, readData, restoreData, saveReview, saveSettings, validateBackup } from './storage.js';
-import { availableCards, defaultLimits, limits, localDay, ratings, studyQueue, types } from './study.js';
+import { availableCards, defaultLimits, limits, localDay, ratings, shuffledCards, studyQueue, types } from './study.js';
 import { dayOffset, weekStart, masteryInterval, summarizeAchievements } from './achievements.js';
 import { bindAchievementCharts } from './achievement-chart.js';
 import { bindShare, formatNumber } from './share.js';
@@ -172,7 +172,7 @@ async function renderAchievements() {
     group.append(element('h3', typeLabels[type]), stats);
     return group;
   }));
-  $('mastery-description').textContent = `通常学習の自己評価による復習間隔が ${masteryInterval} 日以上になると習得済みになります。`;
+  $('mastery-description').textContent = `通常学習・任意学習で共通の復習間隔が ${masteryInterval} 日以上になると習得済みになります。`;
   $('achievement-activity').replaceChildren(
     definition('累計解答数', `${formatNumber(totals.answers)} 回`),
     definition('累計学習日数', `${formatNumber(totals.days)} 日`),
@@ -195,9 +195,9 @@ function renderDashboard() {
     const panel = element('article', undefined, 'panel');
     panel.dataset.type = type;
     const stats = element('dl', undefined, 'stats');
-    stats.append(definition('教材総数', formatNumber(cards.length)), definition('通常学習済み', formatNumber(studied)),
-      definition('通常学習の未学習', formatNumber(cards.length - studied)), definition('今日の回答', formatNumber(todayCount)),
-      definition('今日の残り（新規 / 復習）', `${formatNumber(available.newCount)} / ${formatNumber(available.reviewCount)}`),
+    stats.append(definition('教材総数', formatNumber(cards.length)), definition('学習済み', formatNumber(studied)),
+      definition('未学習', formatNumber(cards.length - studied)), definition('今日の回答', formatNumber(todayCount)),
+      definition('今日の通常学習の残り（新規 / 復習）', `${formatNumber(available.newCount)} / ${formatNumber(available.reviewCount)}`),
       definition('累計回答', formatNumber(logs.length)));
     const distribution = element('dl', undefined, 'distribution');
     const counts = Object.fromEntries(ratings.map(rating => [rating, 0]));
@@ -337,13 +337,13 @@ async function start(type, mode) {
   await run(async () => {
     data = await readData(db);
     const { cards, today, available } = recordsFor(type, Date.now());
-    const queue = mode === 'scheduled' ? studyQueue(available, type) : cards;
+    const queue = mode === 'scheduled' ? studyQueue(available, type) : shuffledCards(cards);
     if (queue.length === 0) {
       renderHome();
       tell('出題できる問題がありません。');
       return;
     }
-    session = { type, mode, queue, day: today, position: 0, newlyMastered: { word: 0, sentence: 0 } };
+    session = { type, mode, queue, day: today, position: 0, newlyMastered: new Map() };
     renderQuestion();
   });
 }
@@ -354,7 +354,9 @@ async function rate(rating) {
   buttons.forEach(button => { button.disabled = true; });
   await run(async () => {
     const { type, mode, queue, day, position, newlyMastered } = session;
-    if (await saveReview(db, { type, cardId: queue[position].id, rating, mode, day })) newlyMastered[type]++;
+    const cardId = queue[position].id;
+    const firstMastered = await saveReview(db, { type, cardId, rating, mode, day });
+    if (firstMastered) newlyMastered.set(cardId, firstMastered);
     requestPersistence();
     session.position++;
     if (session.position < queue.length) {
@@ -363,16 +365,21 @@ async function rate(rating) {
     }
     $('finished-summary').textContent = `${titles[type]}の${modeLabels[mode]}`;
     $('finished').dataset.type = type;
-    const stats = $('finished-stats');
-    stats.replaceChildren(
-      definition('今回の解答数', `${formatNumber(queue.length)} 回`),
-      definition('今回新たに習得した単語', `${formatNumber(newlyMastered.word)} 語`),
-      definition('今回新たに習得した英文', `${formatNumber(newlyMastered.sentence)} 文`),
-    );
     session = undefined;
     show('finished');
     data = await readData(db);
-    stats.append(...totalsRows(summarizeAchievements(data)));
+    const confirmedMasteries = data.progress.filter(row => {
+      const first = newlyMastered.get(row.cardId);
+      return row.type === type && first && row.firstMastered?.reviewedAt === first.reviewedAt &&
+        row.firstMastered.day === first.day;
+    }).length;
+    const stats = $('finished-stats');
+    stats.replaceChildren(
+      definition('今回の解答数', `${formatNumber(queue.length)} 回`),
+      definition('今回新たに習得した単語', `${formatNumber(type === 'word' ? confirmedMasteries : 0)} 語`),
+      definition('今回新たに習得した英文', `${formatNumber(type === 'sentence' ? confirmedMasteries : 0)} 文`),
+      ...totalsRows(summarizeAchievements(data)),
+    );
   });
   buttons.forEach(button => { button.disabled = false; });
 }

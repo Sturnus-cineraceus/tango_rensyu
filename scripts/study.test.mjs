@@ -1,10 +1,28 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { availableCards, localDay, studyQueue } from '../src/study.js';
+import { availableCards, localDay, shuffledCards, studyQueue } from '../src/study.js';
 
 const now = new Date(2026, 0, 2, 12).getTime();
 const today = localDay(now);
 const ids = cards => cards.map(card => card.id);
+
+test('任意学習は全件をセッションごとにシャッフルし、元配列を保つ', ({ mock }) => {
+  const cards = Object.freeze(['first', 'middle', 'last'].map(id => ({ id })));
+  const draws = [0, 0, 0.9, 0];
+  const random = mock.method(Math, 'random', () => draws.shift());
+  const first = shuffledCards(cards);
+  const second = shuffledCards(cards);
+  assert.deepEqual(ids(first), ['middle', 'last', 'first']);
+  assert.deepEqual(ids(second), ['middle', 'first', 'last']);
+  for (const queue of [first, second]) {
+    assert.equal(new Set(queue).size, cards.length);
+    assert.ok(cards.every(card => queue.includes(card)));
+  }
+  assert.deepEqual(ids(cards), ['first', 'middle', 'last']);
+  assert.deepEqual(shuffledCards([]), []);
+  assert.deepEqual(shuffledCards(cards.slice(0, 1)), [cards[0]]);
+  assert.equal(random.mock.callCount(), 4);
+});
 
 test('新規単語の抽選は残り枠が1件でも未学習の全件を対象とする', ({ mock }) => {
   const cards = Object.freeze([{ id: 'first' }, { id: 'middle' }, { id: 'last' }]);

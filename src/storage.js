@@ -1,8 +1,8 @@
-import { defaultLimits, getDailyUsage, limits, localDay, nextProgress, ratings, types } from './study.js';
-import { applyMastery, recoverMastery } from './achievements.js';
+import { defaultLimits, getDailyUsage, limits, localDay, ratings, types } from './study.js';
+import { evaluateReview, migrateProgress } from './achievements.js';
 
 const stores = ['progress', 'review_logs', 'settings'];
-const version = 2;
+const version = 3;
 const positiveInteger = value => Number.isSafeInteger(value) && value > 0;
 const nonnegativeInteger = value => value === 0 || positiveInteger(value);
 const timestamp = value => positiveInteger(value) && Number.isFinite(new Date(value).getTime());
@@ -25,14 +25,12 @@ export function openDatabase() {
           .createIndex('day', ['type', 'day']);
         db.createObjectStore('settings', { keyPath: 'type' });
       }
-      if (oldVersion === 1) {
+      if (oldVersion === 1 || oldVersion === 2) {
         const progress = request.transaction.objectStore('progress');
         const rows = progress.getAll();
         const logs = request.transaction.objectStore('review_logs').getAll();
         logs.onsuccess = () => {
-          for (const row of recoverMastery(rows.result, logs.result)) {
-            if (row.firstMastered !== undefined) progress.put(row);
-          }
+          for (const row of migrateProgress(rows.result, logs.result, oldVersion)) progress.put(row);
         };
       }
     };
@@ -83,17 +81,24 @@ export function saveSettings(db, settings) {
 }
 
 export function saveReview(db, { type, cardId, rating, mode, day }, now = Date.now()) {
-  return transaction(db, stores, 'readwrite', (tx, done, abort) => {
+  const names = mode === 'scheduled' ? stores : ['progress', 'review_logs'];
+  return transaction(db, names, 'readwrite', (tx, done, abort) => {
     const logs = tx.objectStore('review_logs');
     const log = { type, cardId, rating, mode, reviewedAt: now, day: localDay(now) };
-    if (mode === 'free') {
+    const progress = tx.objectStore('progress');
+    // Read and update the shared state under the same write lock across tabs.
+    const current = progress.get([type, cardId]);
+    function save(previous) {
+      const next = evaluateReview(previous, log);
+      if (next !== previous) progress.put(next);
       logs.add(log);
-      done(false);
+      if (previous?.firstMastered === undefined) done(next.firstMastered);
+    }
+    if (mode === 'free') {
+      current.onsuccess = () => save(current.result);
       return;
     }
 
-    const progress = tx.objectStore('progress');
-    const current = progress.get([type, cardId]);
     const settings = tx.objectStore('settings').get(type);
     const dailyLogs = logs.index('day').getAll([type, log.day]);
     dailyLogs.onsuccess = () => {
@@ -105,10 +110,8 @@ export function saveReview(db, { type, cardId, rating, mode, day }, now = Date.n
         abort(new Error('出題状況が変わりました。ホームに戻り、学習を開始し直してください。'));
         return;
       }
-      const next = applyMastery(nextProgress(type, cardId, previous, rating, now), previous, log);
-      progress.put(next);
-      logs.add({ ...log, kind });
-      done(previous?.firstMastered === undefined && next.firstMastered !== undefined);
+      log.kind = kind;
+      save(previous);
     };
   });
 }
@@ -128,13 +131,18 @@ export function validateBackup(data) {
   const hasCard = row => types.includes(row.type) && cardId(row.cardId) && timestamp(row.reviewedAt);
   const validMastery = value => value === undefined || value === null ||
     (timestamp(value.reviewedAt) && calendarDay(value.day));
-  if (![1, version].includes(data?.version) ||
+  const validSchedule = row => row && nonnegativeInteger(row.repetitions) &&
+    Number.isFinite(row.ease) && row.ease >= 1.3 && positiveInteger(row.interval);
+  const validEvaluation = value => value && calendarDay(value.day) &&
+    (value.outcome === 'again' && value.before === undefined ||
+      value.outcome === 'advance' && (value.before === undefined || value.before === null || validSchedule(value.before)));
+  if (![1, 2, version].includes(data?.version) ||
       !valid('settings', row => types.includes(row.type) &&
         limits.every(limit => nonnegativeInteger(row[limit])), row => row.type) ||
       !valid('progress', row => hasCard(row) && timestamp(row.dueAt) &&
-        row.dueAt > row.reviewedAt && nonnegativeInteger(row.repetitions) &&
-        Number.isFinite(row.ease) && row.ease >= 1.3 && positiveInteger(row.interval) &&
-        (data.version === 1 || validMastery(row.firstMastered)),
+        row.dueAt > row.reviewedAt && validSchedule(row) &&
+        (data.version === 1 || validMastery(row.firstMastered)) &&
+        (data.version !== version || validEvaluation(row.evaluation)),
         row => JSON.stringify([row.type, row.cardId])) ||
       !valid('review_logs', row => hasCard(row) && positiveInteger(row.id) &&
         ratings.includes(row.rating) && calendarDay(row.day) &&
@@ -143,14 +151,21 @@ export function validateBackup(data) {
     throw new Error('対応していない形式か、学習データに不整合があります。');
   }
   // Keep only fields defined by this version of the backup format.
-  let progress = data.progress.map(({ type, cardId, dueAt, reviewedAt, repetitions, ease, interval, firstMastered }) => {
+  let progress = data.progress.map(({ type, cardId, dueAt, reviewedAt, repetitions, ease, interval, firstMastered, evaluation }) => {
     const row = { type, cardId, dueAt, reviewedAt, repetitions, ease, interval };
-    if (data.version === version && firstMastered !== undefined) {
+    if (data.version >= 2 && firstMastered !== undefined) {
       row.firstMastered = firstMastered && { reviewedAt: firstMastered.reviewedAt, day: firstMastered.day };
+    }
+    if (data.version === version) {
+      const { day, outcome, before } = evaluation;
+      row.evaluation = { day, outcome };
+      if (before !== undefined) {
+        row.evaluation.before = before && { repetitions: before.repetitions, ease: before.ease, interval: before.interval };
+      }
     }
     return row;
   });
-  if (data.version === 1) progress = recoverMastery(progress, data.review_logs);
+  if (data.version < version) progress = migrateProgress(progress, data.review_logs, data.version);
   return {
     version,
     settings: data.settings.map(({ type, newLimit, reviewLimit }) => ({ type, newLimit, reviewLimit })),
