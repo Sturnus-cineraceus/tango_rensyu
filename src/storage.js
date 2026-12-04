@@ -1,4 +1,4 @@
-import { getDailyUsage, limits, localDay, nextProgress, ratings, types } from './study.js';
+import { defaultLimits, getDailyUsage, limits, localDay, nextProgress, ratings, types } from './study.js';
 
 const stores = ['progress', 'review_logs', 'settings'];
 const version = 1;
@@ -87,7 +87,8 @@ export function saveReview(db, { type, cardId, rating, mode, day }, now = Date.n
     dailyLogs.onsuccess = () => {
       const previous = current.result;
       const kind = previous ? 'review' : 'new';
-      const limit = settings.result?.[kind === 'new' ? 'newLimit' : 'reviewLimit'] ?? 0;
+      const effectiveLimits = settings.result ?? defaultLimits[type];
+      const limit = effectiveLimits[kind === 'new' ? 'newLimit' : 'reviewLimit'];
       if (day !== log.day || previous?.dueAt > now || getDailyUsage(dailyLogs.result)[kind] >= limit) {
         abort(new Error('出題状況が変わりました。ホームに戻り、学習を開始し直してください。'));
         return;

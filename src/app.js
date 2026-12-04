@@ -1,6 +1,6 @@
 import { loadMaterials } from './materials.js';
 import { openDatabase, readData, restoreData, saveReview, saveSettings, validateBackup } from './storage.js';
-import { availableCards, limits, localDay, ratings, studyQueue, types } from './study.js';
+import { availableCards, defaultLimits, limits, localDay, ratings, studyQueue, types } from './study.js';
 
 const $ = id => document.getElementById(id);
 const titles = { word: '単語練習', sentence: '英文和訳練習' };
@@ -64,31 +64,30 @@ function show(name, moveFocus = true) {
   if (moveFocus) $(name).querySelector('h1').focus();
 }
 
+function settingsFor(type) {
+  return data.settings.find(row => row.type === type) ?? defaultLimits[type];
+}
+
 function recordsFor(type, now) {
   const progress = data.progress.filter(row => row.type === type);
   const logs = data.review_logs.filter(row => row.type === type);
-  const settings = data.settings.find(row => row.type === type);
   const cards = materials[type];
   const today = localDay(now);
-  return { cards, progress, logs, settings, today, available: availableCards(cards, progress, logs, settings, today, now) };
+  return { cards, progress, logs, today, available: availableCards(cards, progress, logs, settingsFor(type), today, now) };
 }
 
 function renderHome() {
   const now = Date.now();
   displayedDay = localDay(now);
   $('study-day').textContent = dateFormat.format(now);
-  let missingSettings = false;
   for (const type of types) {
-    const { settings, available, cards } = recordsFor(type, now);
+    const { available, cards } = recordsFor(type, now);
     const panel = document.querySelector(`.mode[data-type="${type}"]`);
-    panel.querySelector('[data-count="new"]').textContent = settings ? available.newCount : available.fresh.length;
-    panel.querySelector('[data-count="review"]').textContent = settings ? available.reviewCount : available.due.length;
-    panel.querySelector('[data-mode="scheduled"]').disabled =
-      !settings || available.newCount + available.reviewCount === 0;
+    panel.querySelector('[data-count="new"]').textContent = available.newCount;
+    panel.querySelector('[data-count="review"]').textContent = available.reviewCount;
+    panel.querySelector('[data-mode="scheduled"]').disabled = available.newCount + available.reviewCount === 0;
     panel.querySelector('[data-mode="free"]').disabled = cards.length === 0;
-    missingSettings ||= !settings;
   }
-  $('setup-hint').hidden = !missingSettings;
 }
 
 function definition(label, value) {
@@ -100,7 +99,7 @@ function definition(label, value) {
 function renderDashboard() {
   const now = Date.now();
   const panels = types.map(type => {
-    const { cards, progress, logs, today, settings, available } = recordsFor(type, now);
+    const { cards, progress, logs, today, available } = recordsFor(type, now);
     const tracked = new Set(progress.map(row => row.cardId));
     const studied = cards.filter(card => tracked.has(card.id)).length;
     const todayCount = logs.filter(log => log.day === today).length;
@@ -108,7 +107,7 @@ function renderDashboard() {
     const stats = element('dl', undefined, 'stats');
     stats.append(definition('教材総数', cards.length), definition('通常学習済み', studied),
       definition('通常学習の未学習', cards.length - studied), definition('今日の回答', todayCount),
-      definition('今日の残り（新規 / 復習）', settings ? `${available.newCount} / ${available.reviewCount}` : '出題数未設定'),
+      definition('今日の残り（新規 / 復習）', `${available.newCount} / ${available.reviewCount}`),
       definition('累計回答', logs.length));
     const distribution = element('dl', undefined, 'stats');
     const counts = Object.fromEntries(ratings.map(rating => [rating, 0]));
@@ -122,8 +121,8 @@ function renderDashboard() {
 
 function renderSettings() {
   for (const type of types) {
-    const record = data.settings.find(row => row.type === type);
-    for (const limit of limits) $('limit-form').elements[`${type}-${limit}`].value = record?.[limit] ?? '';
+    const settings = settingsFor(type);
+    for (const limit of limits) $('limit-form').elements[`${type}-${limit}`].value = settings[limit];
   }
 }
 

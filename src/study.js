@@ -1,6 +1,10 @@
 export const types = ['word', 'sentence'];
 export const ratings = ['again', 'hard', 'good', 'easy'];
 export const limits = ['newLimit', 'reviewLimit'];
+export const defaultLimits = {
+  word: { newLimit: 20, reviewLimit: 100 },
+  sentence: { newLimit: 5, reviewLimit: 20 },
+};
 
 export function localDay(time) {
   const date = new Date(time);
@@ -47,8 +51,8 @@ export function availableCards(cards, progress, logs, settings, today, now) {
   return {
     fresh,
     due,
-    newCount: settings ? Math.min(fresh.length, Math.max(0, settings.newLimit - usage.new)) : 0,
-    reviewCount: settings ? Math.min(due.length, Math.max(0, settings.reviewLimit - usage.review)) : 0,
+    newCount: Math.min(fresh.length, Math.max(0, settings.newLimit - usage.new)),
+    reviewCount: Math.min(due.length, Math.max(0, settings.reviewLimit - usage.review)),
   };
 }
 
