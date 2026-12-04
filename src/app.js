@@ -79,6 +79,7 @@ function recordsFor(type, now) {
 function renderHome() {
   const now = Date.now();
   displayedDay = localDay(now);
+  $('study-day').dateTime = displayedDay;
   $('study-day').textContent = dateFormat.format(now);
   for (const type of types) {
     const { available, cards } = recordsFor(type, now);
