@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": { "$ref": "#/$defs/sentence" },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "uniqueTexts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "sentence": {
+      "type": "object",
+      "required": ["id", "level", "word_ids", "sentence", "translation", "structure", "grammar", "grammar_tags", "explanation"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "level": { "$ref": "#/$defs/text" },
+        "word_ids": { "$ref": "#/$defs/uniqueTexts" },
+        "sentence": { "$ref": "#/$defs/text" },
+        "translation": { "$ref": "#/$defs/text" },
+        "structure": { "$ref": "#/$defs/structure" },
+        "grammar": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["point", "description"],
+            "properties": {
+              "point": { "$ref": "#/$defs/text" },
+              "description": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "grammar_tags": { "$ref": "#/$defs/uniqueTexts" },
+        "explanation": { "$ref": "#/$defs/text" }
+      }
+    },
+    "structure": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "node": {
+      "type": "object",
+      "required": ["role", "label", "start", "end"],
+      "properties": {
+        "role": { "enum": ["S", "V", "O", "C", "M"] },
+        "label": { "$ref": "#/$defs/text" },
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 1 },
+        "translation": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+        "id": { "$ref": "#/$defs/text" },
+        "modifies": { "$ref": "#/$defs/text" },
+        "children": { "$ref": "#/$defs/structure" }
+      }
+    }
+  }
+}

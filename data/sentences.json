@@ -1,0 +1,909 @@
+[
+  {
+    "id": "s000001",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000001",
+      "w000002"
+    ],
+    "sentence": "Although the evidence was limited, the researcher maintained that the changes which had occurred were significant.",
+    "translation": "証拠は限られていたものの、その研究者は、実際に起きた変化は重要だったと主張した。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "譲歩の副詞節",
+        "start": 0,
+        "end": 33,
+        "translation": "証拠は限られていたものの",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 9,
+            "end": 21,
+            "translation": "証拠"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 22,
+            "end": 25
+          },
+          {
+            "role": "C",
+            "label": "補語",
+            "start": 26,
+            "end": 33,
+            "translation": "限られていた"
+          }
+        ]
+      },
+      {
+        "role": "S",
+        "label": "主節の主語",
+        "start": 35,
+        "end": 49,
+        "translation": "その研究者"
+      },
+      {
+        "role": "V",
+        "label": "主節の動詞",
+        "start": 50,
+        "end": 60,
+        "translation": "主張した"
+      },
+      {
+        "role": "O",
+        "label": "目的語の that 節",
+        "start": 61,
+        "end": 113,
+        "translation": "実際に起きた変化は重要だったということ",
+        "children": [
+          {
+            "role": "S",
+            "label": "that 節の主語",
+            "start": 66,
+            "end": 96,
+            "translation": "実際に起きた変化",
+            "children": [
+              {
+                "role": "S",
+                "label": "先行詞",
+                "start": 66,
+                "end": 77,
+                "id": "changes",
+                "translation": "変化"
+              },
+              {
+                "role": "M",
+                "label": "関係詞節",
+                "start": 78,
+                "end": 96,
+                "modifies": "changes",
+                "translation": "実際に起きた",
+                "children": [
+                  {
+                    "role": "S",
+                    "label": "関係代名詞",
+                    "start": 78,
+                    "end": 83
+                  },
+                  {
+                    "role": "V",
+                    "label": "過去完了",
+                    "start": 84,
+                    "end": 96,
+                    "translation": "実際に起きた"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "role": "V",
+            "label": "that 節の動詞",
+            "start": 97,
+            "end": 101
+          },
+          {
+            "role": "C",
+            "label": "that 節の補語",
+            "start": 102,
+            "end": 113,
+            "translation": "重要だった"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "Although",
+        "description": "譲歩を導き、主節の内容に対する留保を示す。"
+      },
+      {
+        "point": "which had occurred",
+        "description": "先行詞は the changes。which は関係詞節の主語で、過去完了の had occurred は主張より前に起きた変化を示す。"
+      },
+      {
+        "point": "that",
+        "description": "maintained の目的語になる名詞節を導く。"
+      }
+    ],
+    "grammar_tags": [
+      "concession",
+      "relative_clause",
+      "past_perfect",
+      "that_clause"
+    ],
+    "explanation": "主節の maintained は「維持した」ではなく「主張した」の意味。"
+  },
+  {
+    "id": "s000002",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000003"
+    ],
+    "sentence": "The students observed how quickly the ice melted in sunlight.",
+    "translation": "生徒たちは、日光の下で氷がどれほど速く溶けるかを観察した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 12,
+        "translation": "生徒たち"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 13,
+        "end": 21,
+        "translation": "観察した"
+      },
+      {
+        "role": "O",
+        "label": "間接疑問節",
+        "start": 22,
+        "end": 60,
+        "translation": "日光の下で氷がどれほど速く溶けたか",
+        "children": [
+          {
+            "role": "M",
+            "label": "程度",
+            "start": 22,
+            "end": 33,
+            "modifies": "melted",
+            "translation": "どれほど速く"
+          },
+          {
+            "role": "S",
+            "label": "節の主語",
+            "start": 34,
+            "end": 41,
+            "translation": "氷"
+          },
+          {
+            "role": "V",
+            "label": "節の動詞",
+            "start": 42,
+            "end": 48,
+            "id": "melted",
+            "translation": "溶けた"
+          },
+          {
+            "role": "M",
+            "label": "環境",
+            "start": 49,
+            "end": 60,
+            "modifies": "melted",
+            "translation": "日光の下で"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "how quickly",
+        "description": "疑問詞 how が quickly の程度を尋ねる。節全体が observed の目的語になる。"
+      }
+    ],
+    "grammar_tags": [
+      "embedded_question"
+    ],
+    "explanation": "疑問の内容を含む節の中では、the ice が melted より前に置かれる。"
+  },
+  {
+    "id": "s000003",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000008"
+    ],
+    "sentence": "To identify the source of the noise, we turned off one machine at a time.",
+    "translation": "騒音の発生源を特定するため、私たちは機械の電源を一台ずつ切った。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "目的の不定詞",
+        "start": 0,
+        "end": 35,
+        "modifies": "turned",
+        "translation": "騒音の発生源を特定するために",
+        "children": [
+          {
+            "role": "V",
+            "label": "不定詞の動詞",
+            "start": 3,
+            "end": 11,
+            "translation": "特定する"
+          },
+          {
+            "role": "O",
+            "label": "不定詞の目的語",
+            "start": 12,
+            "end": 35,
+            "translation": "騒音の発生源"
+          }
+        ]
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 37,
+        "end": 39,
+        "translation": "私たち"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 40,
+        "end": 50,
+        "id": "turned",
+        "translation": "電源を切った"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 51,
+        "end": 62,
+        "translation": "機械1台"
+      },
+      {
+        "role": "M",
+        "label": "順番",
+        "start": 63,
+        "end": 72,
+        "modifies": "turned",
+        "translation": "一度に"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "To identify",
+        "description": "文頭の to 不定詞が電源を切った目的を示す。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "one machine at a time は「一度に一台」、ここでは「一台ずつ」と訳せる。"
+  },
+  {
+    "id": "s000004",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000007"
+    ],
+    "sentence": "The guide is available in three languages.",
+    "translation": "その案内は3つの言語で利用できる。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 9,
+        "translation": "その案内書"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 10,
+        "end": 12
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 13,
+        "end": 22,
+        "id": "available",
+        "translation": "利用できる"
+      },
+      {
+        "role": "M",
+        "label": "利用できる言語",
+        "start": 23,
+        "end": 41,
+        "modifies": "available",
+        "translation": "3つの言語で"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "is available",
+        "description": "be 動詞のあとに形容詞 available が置かれ、主語の状態を説明する。"
+      }
+    ],
+    "grammar_tags": [
+      "complement"
+    ],
+    "explanation": "in three languages は、案内がどの言語で提供されるかを示す。"
+  },
+  {
+    "id": "s000005",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000004",
+      "w000009"
+    ],
+    "sentence": "The new approach requires less water than the method we used last year.",
+    "translation": "その新しい方法では、昨年使った方法よりも必要な水が少ない。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 16,
+        "translation": "新しいやり方"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 17,
+        "end": 25,
+        "translation": "必要とする"
+      },
+      {
+        "role": "O",
+        "label": "比較を含む目的語",
+        "start": 26,
+        "end": 70,
+        "translation": "昨年使った方法より少ない水",
+        "children": [
+          {
+            "role": "M",
+            "label": "比較対象",
+            "start": 37,
+            "end": 70,
+            "translation": "私たちが昨年使った方法よりも",
+            "children": [
+              {
+                "role": "O",
+                "label": "先行詞",
+                "start": 42,
+                "end": 52,
+                "id": "method",
+                "translation": "その方法"
+              },
+              {
+                "role": "M",
+                "label": "関係詞節",
+                "start": 53,
+                "end": 70,
+                "modifies": "method",
+                "translation": "私たちが昨年使った",
+                "children": [
+                  {
+                    "role": "S",
+                    "label": "節の主語",
+                    "start": 53,
+                    "end": 55,
+                    "translation": "私たち"
+                  },
+                  {
+                    "role": "V",
+                    "label": "節の動詞",
+                    "start": 56,
+                    "end": 60,
+                    "id": "used",
+                    "translation": "使った"
+                  },
+                  {
+                    "role": "M",
+                    "label": "時を表す修飾語",
+                    "start": 61,
+                    "end": 70,
+                    "modifies": "used",
+                    "translation": "昨年"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "less water than",
+        "description": "必要な水の量を比較している。than 以下では、比較対象の方法が必要とする水の量を表す部分が省略されている。"
+      },
+      {
+        "point": "we used last year",
+        "description": "the method を修飾する。関係代名詞は used の目的語に当たるため省略されている。"
+      }
+    ],
+    "grammar_tags": [
+      "comparison",
+      "relative_clause"
+    ],
+    "explanation": "requires less water を「必要とする水がより少ない」と読むと、比較対象が明確になる。"
+  },
+  {
+    "id": "s000006",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000010"
+    ],
+    "sentence": "Kept in the shade, the seedlings adapted to the dry conditions more quickly.",
+    "translation": "日陰に置かれていた苗は、乾燥した環境により早く適応した。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "過去分詞の分詞構文",
+        "start": 0,
+        "end": 17,
+        "modifies": "seedlings",
+        "translation": "日陰に置いておくと"
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 19,
+        "end": 32,
+        "id": "seedlings",
+        "translation": "苗"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 33,
+        "end": 40,
+        "id": "adapted",
+        "translation": "適応した"
+      },
+      {
+        "role": "M",
+        "label": "適応先",
+        "start": 41,
+        "end": 62,
+        "modifies": "adapted",
+        "translation": "乾燥した環境に"
+      },
+      {
+        "role": "M",
+        "label": "適応の速さ",
+        "start": 63,
+        "end": 75,
+        "modifies": "adapted",
+        "translation": "より早く"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "Kept in the shade",
+        "description": "kept は過去分詞。苗が日陰に置かれていたという状況を添える。"
+      }
+    ],
+    "grammar_tags": [
+      "participial_clause"
+    ],
+    "explanation": "adapt to は「～に適応する」。more quickly の比較対象は文中では明示されていない。"
+  },
+  {
+    "id": "s000007",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000007",
+      "w000008"
+    ],
+    "sentence": "Only after the files became available did the team identify the missing records.",
+    "translation": "ファイルが利用できるようになって初めて、チームは欠けている記録を特定した。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "時の副詞節を含む限定表現",
+        "start": 0,
+        "end": 37,
+        "translation": "ファイルが利用できるようになって初めて",
+        "children": [
+          {
+            "role": "S",
+            "label": "節の主語",
+            "start": 11,
+            "end": 20,
+            "translation": "ファイル"
+          },
+          {
+            "role": "V",
+            "label": "節の動詞",
+            "start": 21,
+            "end": 27,
+            "translation": "〜になった"
+          },
+          {
+            "role": "C",
+            "label": "節の補語",
+            "start": 28,
+            "end": 37,
+            "translation": "利用できる"
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "倒置した助動詞",
+        "start": 38,
+        "end": 41
+      },
+      {
+        "role": "S",
+        "label": "主節の主語",
+        "start": 42,
+        "end": 50,
+        "translation": "そのチーム"
+      },
+      {
+        "role": "V",
+        "label": "主節の動詞",
+        "start": 51,
+        "end": 59,
+        "translation": "特定した"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 60,
+        "end": 79,
+        "translation": "見つかっていなかった記録"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "Only after",
+        "description": "限定を表す副詞句を文頭に置いたため、主節で did が主語の前に出る。"
+      },
+      {
+        "point": "became available",
+        "description": "became は状態の変化を示し、available が変化後の状態を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "inversion",
+      "complement"
+    ],
+    "explanation": "did が過去時制を担うため、identify は原形になる。"
+  },
+  {
+    "id": "s000008",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000005"
+    ],
+    "sentence": "What prevented the door from closing was a small stone under it.",
+    "translation": "ドアが閉まるのを妨げていたのは、その下にあった小さな石だった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語の what 節",
+        "start": 0,
+        "end": 36,
+        "translation": "ドアが閉まるのを妨げていたもの",
+        "children": [
+          {
+            "role": "S",
+            "label": "節の主語",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "role": "V",
+            "label": "節の動詞",
+            "start": 5,
+            "end": 14,
+            "id": "prevented",
+            "translation": "妨げていた"
+          },
+          {
+            "role": "O",
+            "label": "節の目的語",
+            "start": 15,
+            "end": 23,
+            "translation": "ドア"
+          },
+          {
+            "role": "M",
+            "label": "妨げられた動作",
+            "start": 24,
+            "end": 36,
+            "modifies": "prevented",
+            "translation": "閉まること"
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "主節の動詞",
+        "start": 37,
+        "end": 40
+      },
+      {
+        "role": "C",
+        "label": "主節の補語",
+        "start": 41,
+        "end": 63,
+        "translation": "ドアの下にあった小石",
+        "children": [
+          {
+            "role": "C",
+            "label": "物",
+            "start": 41,
+            "end": 54,
+            "id": "stone",
+            "translation": "小石"
+          },
+          {
+            "role": "M",
+            "label": "石の位置",
+            "start": 55,
+            "end": 63,
+            "modifies": "stone",
+            "translation": "ドアの下に"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "What",
+        "description": "ここでの what は「～するもの」を表し、節全体が was の主語になる。"
+      },
+      {
+        "point": "prevented the door from closing",
+        "description": "prevent A from doing は「A が～するのを妨げる」。"
+      }
+    ],
+    "grammar_tags": [
+      "free_relative",
+      "verb_pattern"
+    ],
+    "explanation": "it は the door を指す。"
+  },
+  {
+    "id": "s000009",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000006"
+    ],
+    "sentence": "The library, which stays open until eight, benefits students who cannot study at home.",
+    "translation": "その図書館は8時まで開いており、自宅で勉強できない生徒の役に立っている。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 41,
+        "translation": "8時まで開いているその図書館",
+        "children": [
+          {
+            "role": "S",
+            "label": "先行詞",
+            "start": 0,
+            "end": 11,
+            "id": "library",
+            "translation": "その図書館"
+          },
+          {
+            "role": "M",
+            "label": "補足の関係詞節",
+            "start": 13,
+            "end": 41,
+            "modifies": "library",
+            "translation": "8時まで開いている",
+            "children": [
+              {
+                "role": "S",
+                "label": "関係代名詞",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "role": "V",
+                "label": "節の動詞",
+                "start": 19,
+                "end": 24,
+                "id": "stays",
+                "translation": "〜のままでいる"
+              },
+              {
+                "role": "C",
+                "label": "節の補語",
+                "start": 25,
+                "end": 29,
+                "translation": "開いている"
+              },
+              {
+                "role": "M",
+                "label": "時刻",
+                "start": 30,
+                "end": 41,
+                "modifies": "stays",
+                "translation": "8時まで"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "主節の動詞",
+        "start": 43,
+        "end": 51,
+        "translation": "役に立つ"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 52,
+        "end": 85,
+        "translation": "自宅で勉強できない生徒たち",
+        "children": [
+          {
+            "role": "O",
+            "label": "先行詞",
+            "start": 52,
+            "end": 60,
+            "id": "students",
+            "translation": "生徒たち"
+          },
+          {
+            "role": "M",
+            "label": "生徒を限定する関係詞節",
+            "start": 61,
+            "end": 85,
+            "modifies": "students",
+            "translation": "自宅で勉強できない",
+            "children": [
+              {
+                "role": "S",
+                "label": "関係代名詞",
+                "start": 61,
+                "end": 64
+              },
+              {
+                "role": "V",
+                "label": "節の動詞",
+                "start": 65,
+                "end": 77,
+                "id": "study",
+                "translation": "勉強できない"
+              },
+              {
+                "role": "M",
+                "label": "場所",
+                "start": 78,
+                "end": 85,
+                "modifies": "study",
+                "translation": "自宅で"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "which stays open until eight",
+        "description": "コンマで区切られ、図書館について補足する。"
+      },
+      {
+        "point": "who cannot study at home",
+        "description": "どの生徒かを限定する関係詞節。"
+      }
+    ],
+    "grammar_tags": [
+      "relative_clause"
+    ],
+    "explanation": "benefit は他動詞で「～の役に立つ」。"
+  },
+  {
+    "id": "s000010",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000001",
+      "w000006"
+    ],
+    "sentence": "If the town can maintain the path through winter, more people will benefit from it in spring.",
+    "translation": "町が冬の間もその小道を維持できれば、春にはより多くの人がその恩恵を受けるだろう。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "条件節",
+        "start": 0,
+        "end": 48,
+        "translation": "町が冬の間もその小道を維持できれば",
+        "children": [
+          {
+            "role": "S",
+            "label": "節の主語",
+            "start": 3,
+            "end": 11,
+            "translation": "町"
+          },
+          {
+            "role": "V",
+            "label": "節の動詞",
+            "start": 12,
+            "end": 24,
+            "id": "maintain",
+            "translation": "維持できる"
+          },
+          {
+            "role": "O",
+            "label": "節の目的語",
+            "start": 25,
+            "end": 33,
+            "translation": "その小道"
+          },
+          {
+            "role": "M",
+            "label": "期間",
+            "start": 34,
+            "end": 48,
+            "modifies": "maintain",
+            "translation": "冬の間も"
+          }
+        ]
+      },
+      {
+        "role": "S",
+        "label": "主節の主語",
+        "start": 50,
+        "end": 61,
+        "translation": "より多くの人"
+      },
+      {
+        "role": "V",
+        "label": "主節の動詞",
+        "start": 62,
+        "end": 74,
+        "id": "benefit",
+        "translation": "恩恵を受けるだろう"
+      },
+      {
+        "role": "M",
+        "label": "恩恵の出どころ",
+        "start": 75,
+        "end": 82,
+        "modifies": "benefit",
+        "translation": "その小道から"
+      },
+      {
+        "role": "M",
+        "label": "時",
+        "start": 83,
+        "end": 92,
+        "modifies": "benefit",
+        "translation": "春に"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "If",
+        "description": "冬の間も小道を維持できることを、春の恩恵を見込むための条件として示す。"
+      }
+    ],
+    "grammar_tags": [
+      "condition"
+    ],
+    "explanation": "it は the path を指す。through winter は冬の期間全体を表す。"
+  }
+]
