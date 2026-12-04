@@ -1,7 +1,8 @@
 import { defaultLimits, getDailyUsage, limits, localDay, nextProgress, ratings, types } from './study.js';
+import { applyMastery, recoverMastery } from './achievements.js';
 
 const stores = ['progress', 'review_logs', 'settings'];
-const version = 1;
+const version = 2;
 const positiveInteger = value => Number.isSafeInteger(value) && value > 0;
 const nonnegativeInteger = value => value === 0 || positiveInteger(value);
 const timestamp = value => positiveInteger(value) && Number.isFinite(new Date(value).getTime());
@@ -23,6 +24,16 @@ export function openDatabase() {
         db.createObjectStore('review_logs', { keyPath: 'id', autoIncrement: true })
           .createIndex('day', ['type', 'day']);
         db.createObjectStore('settings', { keyPath: 'type' });
+      }
+      if (oldVersion === 1) {
+        const progress = request.transaction.objectStore('progress');
+        const rows = progress.getAll();
+        const logs = request.transaction.objectStore('review_logs').getAll();
+        logs.onsuccess = () => {
+          for (const row of recoverMastery(rows.result, logs.result)) {
+            if (row.firstMastered !== undefined) progress.put(row);
+          }
+        };
       }
     };
     request.onerror = () => reject(request.error);
@@ -77,6 +88,7 @@ export function saveReview(db, { type, cardId, rating, mode, day }, now = Date.n
     const log = { type, cardId, rating, mode, reviewedAt: now, day: localDay(now) };
     if (mode === 'free') {
       logs.add(log);
+      done(false);
       return;
     }
 
@@ -93,8 +105,10 @@ export function saveReview(db, { type, cardId, rating, mode, day }, now = Date.n
         abort(new Error('出題状況が変わりました。ホームに戻り、学習を開始し直してください。'));
         return;
       }
-      progress.put(nextProgress(type, cardId, previous, rating, now));
+      const next = applyMastery(nextProgress(type, cardId, previous, rating, now), previous, log);
+      progress.put(next);
       logs.add({ ...log, kind });
+      done(previous?.firstMastered === undefined && next.firstMastered !== undefined);
     };
   });
 }
@@ -112,12 +126,15 @@ export function validateBackup(data) {
     return true;
   };
   const hasCard = row => types.includes(row.type) && cardId(row.cardId) && timestamp(row.reviewedAt);
-  if (data?.version !== version ||
+  const validMastery = value => value === undefined || value === null ||
+    (timestamp(value.reviewedAt) && calendarDay(value.day));
+  if (![1, version].includes(data?.version) ||
       !valid('settings', row => types.includes(row.type) &&
         limits.every(limit => nonnegativeInteger(row[limit])), row => row.type) ||
       !valid('progress', row => hasCard(row) && timestamp(row.dueAt) &&
         row.dueAt > row.reviewedAt && nonnegativeInteger(row.repetitions) &&
-        Number.isFinite(row.ease) && row.ease >= 1.3 && positiveInteger(row.interval),
+        Number.isFinite(row.ease) && row.ease >= 1.3 && positiveInteger(row.interval) &&
+        (data.version === 1 || validMastery(row.firstMastered)),
         row => JSON.stringify([row.type, row.cardId])) ||
       !valid('review_logs', row => hasCard(row) && positiveInteger(row.id) &&
         ratings.includes(row.rating) && calendarDay(row.day) &&
@@ -126,11 +143,18 @@ export function validateBackup(data) {
     throw new Error('対応していない形式か、学習データに不整合があります。');
   }
   // Keep only fields defined by this version of the backup format.
+  let progress = data.progress.map(({ type, cardId, dueAt, reviewedAt, repetitions, ease, interval, firstMastered }) => {
+    const row = { type, cardId, dueAt, reviewedAt, repetitions, ease, interval };
+    if (data.version === version && firstMastered !== undefined) {
+      row.firstMastered = firstMastered && { reviewedAt: firstMastered.reviewedAt, day: firstMastered.day };
+    }
+    return row;
+  });
+  if (data.version === 1) progress = recoverMastery(progress, data.review_logs);
   return {
     version,
     settings: data.settings.map(({ type, newLimit, reviewLimit }) => ({ type, newLimit, reviewLimit })),
-    progress: data.progress.map(({ type, cardId, dueAt, reviewedAt, repetitions, ease, interval }) =>
-      ({ type, cardId, dueAt, reviewedAt, repetitions, ease, interval })),
+    progress,
     review_logs: data.review_logs.map(({ id, type, cardId, reviewedAt, day, rating, mode, kind }) =>
       ({ id, type, cardId, reviewedAt, day, rating, mode, ...(mode === 'scheduled' ? { kind } : {}) })),
   };
