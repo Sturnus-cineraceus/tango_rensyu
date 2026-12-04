@@ -30,7 +30,7 @@
 
 ```sh
 node scripts/validate-data.mjs
-node --test scripts/validate-data.test.mjs scripts/achievements.test.mjs scripts/version.test.mjs
+node --test scripts/*.test.mjs
 ```
 
 ## バージョンとリビジョン

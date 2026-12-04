@@ -13,33 +13,83 @@ export function applyMastery(next, previous, log) {
   return next;
 }
 
-export function recoverMastery(progress, logs) {
+function positiveEvaluation(day, previous) {
+  if (!previous) return { day, outcome: 'advance', before: null };
+  const { ease, interval, repetitions } = previous;
+  return { day, outcome: 'advance', before: { ease, interval, repetitions } };
+}
+
+export function evaluateReview(previous, log) {
+  const { type, cardId, rating, reviewedAt, day } = log;
+  const evaluation = previous?.evaluation;
+  const sameDay = evaluation?.day === day;
+  if (sameDay && evaluation.outcome === 'again') return previous;
+  if (rating !== 'again' && previous && (sameDay || previous.dueAt > reviewedAt)) return previous;
+
+  let baseline = previous;
+  if (rating === 'again' && sameDay && evaluation.before !== undefined) {
+    baseline = evaluation.before && { ...evaluation.before };
+    const first = previous.firstMastered;
+    // A first mastery from the superseded evaluation is provisional.
+    if (baseline && (first?.day !== day || first.reviewedAt !== previous.reviewedAt)) {
+      baseline.firstMastered = first;
+    }
+  }
+  const next = applyMastery(nextProgress(type, cardId, baseline, rating, reviewedAt), baseline, log);
+  next.evaluation = rating === 'again' ? { day, outcome: 'again' } : positiveEvaluation(day, previous);
+  return next;
+}
+
+export function migrateProgress(progress, logs, oldVersion) {
   const histories = new Map();
+  const firstFree = new Map();
+  const lastScheduled = new Map();
   // The auto-incremented IDs record commit order even if the device clock changes.
-  for (const log of logs.filter(row => row.mode === 'scheduled').sort((a, b) => a.id - b.id)) {
+  for (const log of logs.slice().sort((a, b) => a.id - b.id)) {
     const key = cardKey(log);
+    if (log.mode === 'free') {
+      if (!firstFree.has(key)) firstFree.set(key, log);
+      continue;
+    }
+    lastScheduled.set(key, log);
     const previous = histories.get(key);
     if ((previous === undefined ? 'new' : 'review') !== log.kind || previous === null) {
       histories.set(key, null);
       continue;
     }
-    const next = nextProgress(log.type, log.cardId, previous, log.rating, log.reviewedAt);
-    histories.set(key, applyMastery(next, previous, log));
+    const next = applyMastery(nextProgress(log.type, log.cardId, previous, log.rating, log.reviewedAt), previous, log);
+    next.evaluation = log.rating === 'again' ? { day: log.day, outcome: 'again' } : positiveEvaluation(log.day, previous);
+    histories.set(key, next);
   }
-  return progress.map(row => {
-    const replay = histories.get(cardKey(row));
+  const migrated = progress.map(row => {
+    const key = cardKey(row);
+    firstFree.delete(key);
+    const replay = histories.get(key);
     const matches = replay && ['interval', 'repetitions', 'ease', 'reviewedAt']
       .every(field => replay[field] === row[field]);
-    if (matches && replay.firstMastered) return { ...row, firstMastered: replay.firstMastered };
-    if (isMastered(row)) return { ...row, firstMastered: null };
-    return row;
+    const last = lastScheduled.get(key);
+    const day = last?.reviewedAt === row.reviewedAt ? last.day : localDay(row.reviewedAt);
+    const evaluation = matches ? replay.evaluation : { day, outcome: row.repetitions === 0 ? 'again' : 'advance' };
+    const updated = { ...row, evaluation };
+    if (oldVersion === 1) {
+      if (matches && replay.firstMastered) updated.firstMastered = replay.firstMastered;
+      else if (isMastered(row)) updated.firstMastered = null;
+    }
+    return updated;
   });
+  for (const log of firstFree.values()) migrated.push(evaluateReview(undefined, log));
+  return migrated;
 }
 
-function dayOffset(day, offset) {
+export function dayOffset(day, offset) {
   const date = new Date(day);
   date.setUTCDate(date.getUTCDate() + offset);
   return date.toISOString().slice(0, 10);
+}
+
+export function weekStart(day) {
+  const weekday = new Date(day).getUTCDay();
+  return dayOffset(day, -((weekday + 6) % 7));
 }
 
 export function summarizeAchievements({ progress, review_logs: logs }, now = Date.now()) {

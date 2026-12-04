@@ -56,8 +56,18 @@ export function availableCards(cards, progress, logs, settings, today, now) {
   };
 }
 
-export function studyQueue({ fresh, due, newCount, reviewCount }) {
-  const newCards = fresh.slice(0, newCount).reverse();
+export function shuffledCards(cards) {
+  const shuffled = cards.slice();
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+export function studyQueue({ fresh, due, newCount, reviewCount }, type) {
+  const newCandidates = type === 'word' && newCount > 0 ? shuffledCards(fresh) : fresh;
+  const newCards = newCandidates.slice(0, newCount).reverse();
   const reviews = due.slice(0, reviewCount).reverse();
   const queue = [];
   while (newCards.length && reviews.length) {
