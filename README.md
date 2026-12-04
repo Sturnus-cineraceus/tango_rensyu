@@ -27,11 +27,17 @@ node scripts/serve.mjs
 現在の習得数はその時点の復習間隔に応じて増減します。
 累計習得数はカードごとの初回習得を数えるため、降格や再習得を経ても変わりません。
 
+## バージョン管理
+
+設定画面の「アプリケーション情報」で、アプリケーションと収録教材のバージョンを確認できます。
+アプリケーションのバージョンは SemVer（`MAJOR.MINOR.PATCH`）で、単語教材と英文教材のバージョンはそれぞれ独立した整数のリビジョンで管理します。
+アプリケーションの変更内容は [変更履歴](CHANGELOG.md)、管理場所と更新手順は [開発ルール](AGENTS.md#バージョン更新) を参照してください。
+
 ## 開発時の検証
 
 ```sh
 node scripts/validate-data.mjs
-node --test scripts/validate-data.test.mjs scripts/achievements.test.mjs
+node --test scripts/validate-data.test.mjs scripts/achievements.test.mjs scripts/version.test.mjs
 ```
 
 データの構造と学習スケジュールは [基本設計](docs/design.md) を参照してください。

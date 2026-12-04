@@ -4,6 +4,7 @@ import { availableCards, defaultLimits, limits, localDay, ratings, studyQueue, t
 import { masteryInterval, summarizeAchievements } from './achievements.js';
 import { renderChart } from './achievement-chart.js';
 import { bindShare, formatNumber } from './share.js';
+import { appVersion, loadDataVersions } from './version.js';
 
 const $ = id => document.getElementById(id);
 const titles = { word: '単語練習', sentence: '英文和訳練習' };
@@ -160,6 +161,18 @@ function renderDashboard() {
     return panel;
   });
   $('dashboard-content').replaceChildren(...panels);
+}
+
+async function renderVersions() {
+  $('app-version').textContent = appVersion;
+  try {
+    const { vocabulary, sentences } = await loadDataVersions();
+    $('vocabulary-version').textContent = vocabulary;
+    $('sentences-version').textContent = sentences;
+  } catch {
+    $('vocabulary-version').textContent = '取得できませんでした';
+    $('sentences-version').textContent = '取得できませんでした';
+  }
 }
 
 function renderSettings() {
@@ -390,4 +403,5 @@ run(async () => {
   bind();
   renderHome();
   show('home', false);
+  void renderVersions();
 });
