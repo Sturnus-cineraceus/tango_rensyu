@@ -1,0 +1,1202 @@
+{
+  "version": 2,
+  "settings": [],
+  "progress": [
+    {
+      "type": "word",
+      "cardId": "w000011",
+      "repetitions": 4,
+      "ease": 1.8800000000000008,
+      "interval": 23,
+      "dueAt": 1796742000000,
+      "reviewedAt": 1794798000000,
+      "firstMastered": {
+        "reviewedAt": 1790132400000,
+        "day": "2026-09-23"
+      }
+    },
+    {
+      "type": "sentence",
+      "cardId": "s000001",
+      "repetitions": 5,
+      "ease": 2.3200000000000007,
+      "interval": 77,
+      "dueAt": 1799852400000,
+      "reviewedAt": 1793246400000,
+      "firstMastered": {
+        "reviewedAt": 1790395200000,
+        "day": "2026-09-26"
+      }
+    },
+    {
+      "type": "word",
+      "cardId": "w000012",
+      "repetitions": 2,
+      "ease": 1.4000000000000001,
+      "interval": 6,
+      "dueAt": 1796655600000,
+      "reviewedAt": 1796180460000
+    },
+    {
+      "type": "sentence",
+      "cardId": "s000002",
+      "repetitions": 5,
+      "ease": 2.16,
+      "interval": 59,
+      "dueAt": 1798038000000,
+      "reviewedAt": 1792987260000,
+      "firstMastered": {
+        "reviewedAt": 1792987260000,
+        "day": "2026-10-26"
+      }
+    },
+    {
+      "type": "word",
+      "cardId": "w000013",
+      "repetitions": 5,
+      "ease": 2.7,
+      "interval": 114,
+      "dueAt": 1804690800000,
+      "reviewedAt": 1794884520000,
+      "firstMastered": {
+        "reviewedAt": 1791255720000,
+        "day": "2026-10-06"
+      }
+    },
+    {
+      "type": "sentence",
+      "cardId": "s000003",
+      "repetitions": 5,
+      "ease": 2.7,
+      "interval": 114,
+      "dueAt": 1805036400000,
+      "reviewedAt": 1795233720000,
+      "firstMastered": {
+        "reviewedAt": 1791604920000,
+        "day": "2026-10-10"
+      }
+    },
+    {
+      "type": "word",
+      "cardId": "w000014",
+      "repetitions": 4,
+      "ease": 2.3200000000000007,
+      "interval": 33,
+      "dueAt": 1794668400000,
+      "reviewedAt": 1791860580000,
+      "firstMastered": {
+        "reviewedAt": 1791860580000,
+        "day": "2026-10-13"
+      }
+    },
+    {
+      "type": "sentence",
+      "cardId": "s000004",
+      "repetitions": 4,
+      "ease": 2.3200000000000007,
+      "interval": 33,
+      "dueAt": 1794841200000,
+      "reviewedAt": 1792036980000,
+      "firstMastered": {
+        "reviewedAt": 1792036980000,
+        "day": "2026-10-15"
+      }
+    },
+    {
+      "type": "word",
+      "cardId": "w000015",
+      "repetitions": 4,
+      "ease": 2.6,
+      "interval": 42,
+      "dueAt": 1796482800000,
+      "reviewedAt": 1792897440000,
+      "firstMastered": {
+        "reviewedAt": 1792897440000,
+        "day": "2026-10-25"
+      }
+    },
+    {
+      "type": "sentence",
+      "cardId": "s000005",
+      "repetitions": 4,
+      "ease": 2.6,
+      "interval": 42,
+      "dueAt": 1796742000000,
+      "reviewedAt": 1793160240000,
+      "firstMastered": {
+        "reviewedAt": 1793160240000,
+        "day": "2026-10-28"
+      }
+    },
+    {
+      "type": "word",
+      "cardId": "w000016",
+      "repetitions": 5,
+      "ease": 2.16,
+      "interval": 63,
+      "dueAt": 1801666800000,
+      "reviewedAt": 1796267100000,
+      "firstMastered": {
+        "reviewedAt": 1796267100000,
+        "day": "2026-12-03"
+      }
+    },
+    {
+      "type": "sentence",
+      "cardId": "s000006",
+      "repetitions": 4,
+      "ease": 1.62,
+      "interval": 17,
+      "dueAt": 1797260400000,
+      "reviewedAt": 1795838700000
+    },
+    {
+      "type": "word",
+      "cardId": "w000017",
+      "repetitions": 4,
+      "ease": 2.3200000000000007,
+      "interval": 33,
+      "dueAt": 1797778800000,
+      "reviewedAt": 1794971160000,
+      "firstMastered": {
+        "reviewedAt": 1794971160000,
+        "day": "2026-11-18"
+      }
+    },
+    {
+      "type": "sentence",
+      "cardId": "s000007",
+      "repetitions": 4,
+      "ease": 2.3200000000000007,
+      "interval": 33,
+      "dueAt": 1798038000000,
+      "reviewedAt": 1795233960000,
+      "firstMastered": {
+        "reviewedAt": 1795233960000,
+        "day": "2026-11-21"
+      }
+    },
+    {
+      "type": "word",
+      "cardId": "w000018",
+      "repetitions": 4,
+      "ease": 2.6,
+      "interval": 42,
+      "dueAt": 1799938800000,
+      "reviewedAt": 1796353620000,
+      "firstMastered": {
+        "reviewedAt": 1796353620000,
+        "day": "2026-12-04"
+      }
+    },
+    {
+      "type": "sentence",
+      "cardId": "s000008",
+      "repetitions": 4,
+      "ease": 2.6,
+      "interval": 42,
+      "dueAt": 1800025200000,
+      "reviewedAt": 1796443620000,
+      "firstMastered": {
+        "reviewedAt": 1796443620000,
+        "day": "2026-12-05"
+      }
+    },
+    {
+      "type": "word",
+      "cardId": "w000019",
+      "repetitions": 2,
+      "ease": 2.6,
+      "interval": 6,
+      "dueAt": 1796396400000,
+      "reviewedAt": 1795921680000
+    },
+    {
+      "type": "sentence",
+      "cardId": "s000009",
+      "repetitions": 2,
+      "ease": 2.6,
+      "interval": 6,
+      "dueAt": 1796655600000,
+      "reviewedAt": 1796184480000
+    }
+  ],
+  "review_logs": [
+    {
+      "id": 1,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1788231600000,
+      "day": "2026-09-01",
+      "kind": "new"
+    },
+    {
+      "id": 2,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1788318000000,
+      "day": "2026-09-02",
+      "kind": "review"
+    },
+    {
+      "id": 3,
+      "type": "sentence",
+      "cardId": "s000001",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1788408000000,
+      "day": "2026-09-03",
+      "kind": "new"
+    },
+    {
+      "id": 4,
+      "type": "sentence",
+      "cardId": "s000001",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1788580800000,
+      "day": "2026-09-05",
+      "kind": "review"
+    },
+    {
+      "id": 5,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "again",
+      "mode": "scheduled",
+      "reviewedAt": 1788663660000,
+      "day": "2026-09-06",
+      "kind": "new"
+    },
+    {
+      "id": 6,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1788750060000,
+      "day": "2026-09-07",
+      "kind": "review"
+    },
+    {
+      "id": 7,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1788836460000,
+      "day": "2026-09-08",
+      "kind": "review"
+    },
+    {
+      "id": 8,
+      "type": "sentence",
+      "cardId": "s000002",
+      "rating": "again",
+      "mode": "scheduled",
+      "reviewedAt": 1788840060000,
+      "day": "2026-09-08",
+      "kind": "new"
+    },
+    {
+      "id": 9,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1788922800000,
+      "day": "2026-09-09",
+      "kind": "review"
+    },
+    {
+      "id": 10,
+      "type": "sentence",
+      "cardId": "s000002",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1788926460000,
+      "day": "2026-09-09",
+      "kind": "review"
+    },
+    {
+      "id": 11,
+      "type": "sentence",
+      "cardId": "s000002",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1789012860000,
+      "day": "2026-09-10",
+      "kind": "review"
+    },
+    {
+      "id": 12,
+      "type": "sentence",
+      "cardId": "s000001",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1789185600000,
+      "day": "2026-09-12",
+      "kind": "review"
+    },
+    {
+      "id": 13,
+      "type": "word",
+      "cardId": "w000013",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1789268520000,
+      "day": "2026-09-13",
+      "kind": "new"
+    },
+    {
+      "id": 14,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1789354860000,
+      "day": "2026-09-14",
+      "kind": "review"
+    },
+    {
+      "id": 15,
+      "type": "word",
+      "cardId": "w000013",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1789354920000,
+      "day": "2026-09-14",
+      "kind": "review"
+    },
+    {
+      "id": 16,
+      "type": "sentence",
+      "cardId": "s000003",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1789444920000,
+      "day": "2026-09-15",
+      "kind": "new"
+    },
+    {
+      "id": 17,
+      "type": "sentence",
+      "cardId": "s000002",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1789531260000,
+      "day": "2026-09-16",
+      "kind": "review"
+    },
+    {
+      "id": 18,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "easy",
+      "mode": "free",
+      "reviewedAt": 1789534800000,
+      "day": "2026-09-16"
+    },
+    {
+      "id": 19,
+      "type": "sentence",
+      "cardId": "s000003",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1789617720000,
+      "day": "2026-09-17",
+      "kind": "review"
+    },
+    {
+      "id": 20,
+      "type": "word",
+      "cardId": "w000013",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1789873320000,
+      "day": "2026-09-20",
+      "kind": "review"
+    },
+    {
+      "id": 21,
+      "type": "word",
+      "cardId": "w000014",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1790046180000,
+      "day": "2026-09-22",
+      "kind": "new"
+    },
+    {
+      "id": 22,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1790132400000,
+      "day": "2026-09-23",
+      "kind": "review"
+    },
+    {
+      "id": 23,
+      "type": "word",
+      "cardId": "w000014",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1790132580000,
+      "day": "2026-09-23",
+      "kind": "review"
+    },
+    {
+      "id": 24,
+      "type": "sentence",
+      "cardId": "s000003",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1790222520000,
+      "day": "2026-09-24",
+      "kind": "review"
+    },
+    {
+      "id": 25,
+      "type": "sentence",
+      "cardId": "s000004",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1790222580000,
+      "day": "2026-09-24",
+      "kind": "new"
+    },
+    {
+      "id": 26,
+      "type": "sentence",
+      "cardId": "s000004",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1790308980000,
+      "day": "2026-09-25",
+      "kind": "review"
+    },
+    {
+      "id": 27,
+      "type": "sentence",
+      "cardId": "s000001",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1790395200000,
+      "day": "2026-09-26",
+      "kind": "review"
+    },
+    {
+      "id": 28,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1790478060000,
+      "day": "2026-09-27",
+      "kind": "review"
+    },
+    {
+      "id": 29,
+      "type": "word",
+      "cardId": "w000014",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1790650980000,
+      "day": "2026-09-29",
+      "kind": "review"
+    },
+    {
+      "id": 30,
+      "type": "sentence",
+      "cardId": "s000002",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1790654460000,
+      "day": "2026-09-29",
+      "kind": "review"
+    },
+    {
+      "id": 31,
+      "type": "word",
+      "cardId": "w000015",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1790823840000,
+      "day": "2026-10-01",
+      "kind": "new"
+    },
+    {
+      "id": 32,
+      "type": "sentence",
+      "cardId": "s000004",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1790827380000,
+      "day": "2026-10-01",
+      "kind": "review"
+    },
+    {
+      "id": 33,
+      "type": "word",
+      "cardId": "w000015",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1790910240000,
+      "day": "2026-10-02",
+      "kind": "review"
+    },
+    {
+      "id": 34,
+      "type": "sentence",
+      "cardId": "s000005",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1791173040000,
+      "day": "2026-10-05",
+      "kind": "new"
+    },
+    {
+      "id": 35,
+      "type": "word",
+      "cardId": "w000013",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1791255720000,
+      "day": "2026-10-06",
+      "kind": "review"
+    },
+    {
+      "id": 36,
+      "type": "sentence",
+      "cardId": "s000005",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1791259440000,
+      "day": "2026-10-06",
+      "kind": "review"
+    },
+    {
+      "id": 37,
+      "type": "word",
+      "cardId": "w000015",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1791515040000,
+      "day": "2026-10-09",
+      "kind": "review"
+    },
+    {
+      "id": 38,
+      "type": "sentence",
+      "cardId": "s000003",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1791604920000,
+      "day": "2026-10-10",
+      "kind": "review"
+    },
+    {
+      "id": 39,
+      "type": "sentence",
+      "cardId": "s000005",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1791777840000,
+      "day": "2026-10-12",
+      "kind": "review"
+    },
+    {
+      "id": 40,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "easy",
+      "mode": "free",
+      "reviewedAt": 1791781200000,
+      "day": "2026-10-12"
+    },
+    {
+      "id": 41,
+      "type": "word",
+      "cardId": "w000014",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1791860580000,
+      "day": "2026-10-13",
+      "kind": "review"
+    },
+    {
+      "id": 42,
+      "type": "word",
+      "cardId": "w000016",
+      "rating": "again",
+      "mode": "scheduled",
+      "reviewedAt": 1791947100000,
+      "day": "2026-10-14",
+      "kind": "new"
+    },
+    {
+      "id": 43,
+      "type": "word",
+      "cardId": "w000016",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1792033500000,
+      "day": "2026-10-15",
+      "kind": "review"
+    },
+    {
+      "id": 44,
+      "type": "sentence",
+      "cardId": "s000004",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1792036980000,
+      "day": "2026-10-15",
+      "kind": "review"
+    },
+    {
+      "id": 45,
+      "type": "word",
+      "cardId": "w000016",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1792119900000,
+      "day": "2026-10-16",
+      "kind": "review"
+    },
+    {
+      "id": 46,
+      "type": "sentence",
+      "cardId": "s000006",
+      "rating": "again",
+      "mode": "scheduled",
+      "reviewedAt": 1792123500000,
+      "day": "2026-10-16",
+      "kind": "new"
+    },
+    {
+      "id": 47,
+      "type": "sentence",
+      "cardId": "s000006",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1792209900000,
+      "day": "2026-10-17",
+      "kind": "review"
+    },
+    {
+      "id": 48,
+      "type": "sentence",
+      "cardId": "s000006",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1792469100000,
+      "day": "2026-10-20",
+      "kind": "review"
+    },
+    {
+      "id": 49,
+      "type": "word",
+      "cardId": "w000016",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1792638300000,
+      "day": "2026-10-22",
+      "kind": "review"
+    },
+    {
+      "id": 50,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "again",
+      "mode": "scheduled",
+      "reviewedAt": 1792897260000,
+      "day": "2026-10-25",
+      "kind": "review"
+    },
+    {
+      "id": 51,
+      "type": "word",
+      "cardId": "w000015",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1792897440000,
+      "day": "2026-10-25",
+      "kind": "review"
+    },
+    {
+      "id": 52,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "again",
+      "mode": "scheduled",
+      "reviewedAt": 1792983600000,
+      "day": "2026-10-26",
+      "kind": "review"
+    },
+    {
+      "id": 53,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1792983660000,
+      "day": "2026-10-26",
+      "kind": "review"
+    },
+    {
+      "id": 54,
+      "type": "sentence",
+      "cardId": "s000002",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1792987260000,
+      "day": "2026-10-26",
+      "kind": "review"
+    },
+    {
+      "id": 55,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1793070060000,
+      "day": "2026-10-27",
+      "kind": "review"
+    },
+    {
+      "id": 56,
+      "type": "sentence",
+      "cardId": "s000006",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1793073900000,
+      "day": "2026-10-27",
+      "kind": "review"
+    },
+    {
+      "id": 57,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1793156400000,
+      "day": "2026-10-28",
+      "kind": "review"
+    },
+    {
+      "id": 58,
+      "type": "word",
+      "cardId": "w000017",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1793156760000,
+      "day": "2026-10-28",
+      "kind": "new"
+    },
+    {
+      "id": 59,
+      "type": "sentence",
+      "cardId": "s000005",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1793160240000,
+      "day": "2026-10-28",
+      "kind": "review"
+    },
+    {
+      "id": 60,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1793242800000,
+      "day": "2026-10-29",
+      "kind": "review"
+    },
+    {
+      "id": 61,
+      "type": "word",
+      "cardId": "w000017",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1793243160000,
+      "day": "2026-10-29",
+      "kind": "review"
+    },
+    {
+      "id": 62,
+      "type": "sentence",
+      "cardId": "s000001",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1793246400000,
+      "day": "2026-10-29",
+      "kind": "review"
+    },
+    {
+      "id": 63,
+      "type": "sentence",
+      "cardId": "s000007",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1793333160000,
+      "day": "2026-10-30",
+      "kind": "new"
+    },
+    {
+      "id": 64,
+      "type": "sentence",
+      "cardId": "s000007",
+      "rating": "hard",
+      "mode": "scheduled",
+      "reviewedAt": 1793419560000,
+      "day": "2026-10-31",
+      "kind": "review"
+    },
+    {
+      "id": 65,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1793588460000,
+      "day": "2026-11-02",
+      "kind": "review"
+    },
+    {
+      "id": 66,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1793761200000,
+      "day": "2026-11-04",
+      "kind": "review"
+    },
+    {
+      "id": 67,
+      "type": "word",
+      "cardId": "w000016",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1793761500000,
+      "day": "2026-11-04",
+      "kind": "review"
+    },
+    {
+      "id": 68,
+      "type": "word",
+      "cardId": "w000017",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1793761560000,
+      "day": "2026-11-04",
+      "kind": "review"
+    },
+    {
+      "id": 69,
+      "type": "sentence",
+      "cardId": "s000007",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1794024360000,
+      "day": "2026-11-07",
+      "kind": "review"
+    },
+    {
+      "id": 70,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "easy",
+      "mode": "free",
+      "reviewedAt": 1794114000000,
+      "day": "2026-11-08"
+    },
+    {
+      "id": 71,
+      "type": "word",
+      "cardId": "w000018",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1794280020000,
+      "day": "2026-11-10",
+      "kind": "new"
+    },
+    {
+      "id": 72,
+      "type": "sentence",
+      "cardId": "s000006",
+      "rating": "again",
+      "mode": "scheduled",
+      "reviewedAt": 1794283500000,
+      "day": "2026-11-10",
+      "kind": "review"
+    },
+    {
+      "id": 73,
+      "type": "word",
+      "cardId": "w000018",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1794366420000,
+      "day": "2026-11-11",
+      "kind": "review"
+    },
+    {
+      "id": 74,
+      "type": "sentence",
+      "cardId": "s000006",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1794369900000,
+      "day": "2026-11-11",
+      "kind": "review"
+    },
+    {
+      "id": 75,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1794452460000,
+      "day": "2026-11-12",
+      "kind": "review"
+    },
+    {
+      "id": 76,
+      "type": "sentence",
+      "cardId": "s000006",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1794456300000,
+      "day": "2026-11-12",
+      "kind": "review"
+    },
+    {
+      "id": 77,
+      "type": "sentence",
+      "cardId": "s000008",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1794456420000,
+      "day": "2026-11-12",
+      "kind": "new"
+    },
+    {
+      "id": 78,
+      "type": "sentence",
+      "cardId": "s000008",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1794542820000,
+      "day": "2026-11-13",
+      "kind": "review"
+    },
+    {
+      "id": 79,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1794798000000,
+      "day": "2026-11-16",
+      "kind": "review"
+    },
+    {
+      "id": 80,
+      "type": "word",
+      "cardId": "w000013",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1794884520000,
+      "day": "2026-11-17",
+      "kind": "review"
+    },
+    {
+      "id": 81,
+      "type": "word",
+      "cardId": "w000017",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1794971160000,
+      "day": "2026-11-18",
+      "kind": "review"
+    },
+    {
+      "id": 82,
+      "type": "word",
+      "cardId": "w000018",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1794971220000,
+      "day": "2026-11-18",
+      "kind": "review"
+    },
+    {
+      "id": 83,
+      "type": "sentence",
+      "cardId": "s000006",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1794974700000,
+      "day": "2026-11-18",
+      "kind": "review"
+    },
+    {
+      "id": 84,
+      "type": "sentence",
+      "cardId": "s000008",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1795061220000,
+      "day": "2026-11-19",
+      "kind": "review"
+    },
+    {
+      "id": 85,
+      "type": "sentence",
+      "cardId": "s000003",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1795233720000,
+      "day": "2026-11-21",
+      "kind": "review"
+    },
+    {
+      "id": 86,
+      "type": "sentence",
+      "cardId": "s000007",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1795233960000,
+      "day": "2026-11-21",
+      "kind": "review"
+    },
+    {
+      "id": 87,
+      "type": "word",
+      "cardId": "w000019",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1795835280000,
+      "day": "2026-11-28",
+      "kind": "new"
+    },
+    {
+      "id": 88,
+      "type": "sentence",
+      "cardId": "s000006",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1795838700000,
+      "day": "2026-11-28",
+      "kind": "review"
+    },
+    {
+      "id": 89,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "again",
+      "mode": "scheduled",
+      "reviewedAt": 1795921260000,
+      "day": "2026-11-29",
+      "kind": "review"
+    },
+    {
+      "id": 90,
+      "type": "word",
+      "cardId": "w000019",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1795921680000,
+      "day": "2026-11-29",
+      "kind": "review"
+    },
+    {
+      "id": 91,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1796094060000,
+      "day": "2026-12-01",
+      "kind": "review"
+    },
+    {
+      "id": 92,
+      "type": "sentence",
+      "cardId": "s000009",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1796098080000,
+      "day": "2026-12-01",
+      "kind": "new"
+    },
+    {
+      "id": 93,
+      "type": "word",
+      "cardId": "w000012",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1796180460000,
+      "day": "2026-12-02",
+      "kind": "review"
+    },
+    {
+      "id": 94,
+      "type": "sentence",
+      "cardId": "s000009",
+      "rating": "easy",
+      "mode": "scheduled",
+      "reviewedAt": 1796184480000,
+      "day": "2026-12-02",
+      "kind": "review"
+    },
+    {
+      "id": 95,
+      "type": "word",
+      "cardId": "w000016",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1796267100000,
+      "day": "2026-12-03",
+      "kind": "review"
+    },
+    {
+      "id": 96,
+      "type": "word",
+      "cardId": "w000018",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1796353620000,
+      "day": "2026-12-04",
+      "kind": "review"
+    },
+    {
+      "id": 97,
+      "type": "word",
+      "cardId": "w000011",
+      "rating": "easy",
+      "mode": "free",
+      "reviewedAt": 1796360400000,
+      "day": "2026-12-04"
+    },
+    {
+      "id": 98,
+      "type": "sentence",
+      "cardId": "s000008",
+      "rating": "good",
+      "mode": "scheduled",
+      "reviewedAt": 1796443620000,
+      "day": "2026-12-05",
+      "kind": "review"
+    }
+  ]
+}
