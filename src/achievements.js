@@ -36,10 +36,15 @@ export function recoverMastery(progress, logs) {
   });
 }
 
-function dayOffset(day, offset) {
+export function dayOffset(day, offset) {
   const date = new Date(day);
   date.setUTCDate(date.getUTCDate() + offset);
   return date.toISOString().slice(0, 10);
+}
+
+export function weekStart(day) {
+  const weekday = new Date(day).getUTCDay();
+  return dayOffset(day, -((weekday + 6) % 7));
 }
 
 export function summarizeAchievements({ progress, review_logs: logs }, now = Date.now()) {

@@ -29,10 +29,14 @@
         <h1 tabindex="-1">今日の学習</h1>
         <p class="muted">学習日 <time id="study-day"></time></p>
       </div>
+      <dl id="home-achievements" class="summary"></dl>
+      <h2 class="section-title">学習を始める</h2>
       <div class="columns">
         <article class="panel mode" data-type="word">
-          <h2>単語練習</h2>
-          <p class="muted">英単語を見て、日本語の意味を思い出します。</p>
+          <div class="mode-heading">
+            <span class="symbol" aria-hidden="true">Aa</span>
+            <div><h3>単語練習</h3><p class="muted">英単語の意味を思い出す</p></div>
+          </div>
           <dl class="counts">
             <div><dt>新規</dt><dd data-count="new"></dd></div>
             <div><dt>復習</dt><dd data-count="review"></dd></div>
@@ -43,8 +47,10 @@
           </div>
         </article>
         <article class="panel mode" data-type="sentence">
-          <h2>英文和訳練習</h2>
-          <p class="muted">英文を日本語に訳し、模範和訳と構文を確認します。</p>
+          <div class="mode-heading">
+            <span class="symbol" aria-hidden="true">≡</span>
+            <div><h3>英文和訳練習</h3><p class="muted">英文を読み、構文と意味を理解する</p></div>
+          </div>
           <dl class="counts">
             <div><dt>新規</dt><dd data-count="new"></dd></div>
             <div><dt>復習</dt><dd data-count="review"></dd></div>
@@ -55,6 +61,15 @@
           </div>
         </article>
       </div>
+      <section class="panel">
+        <div class="panel-heading"><h2>今週の学習</h2><p id="week-count" class="muted"></p></div>
+        <ol id="study-week" class="study-week"></ol>
+      </section>
+      <button type="button" class="record-link" data-page="achievements">
+        <span class="symbol" aria-hidden="true">↗</span>
+        <span><strong>学習実績を見る</strong><small>習熟度の確認と学習実績の共有</small></span>
+        <span class="record-arrow" aria-hidden="true">›</span>
+      </button>
     </section>
 
     <section id="study" class="page" hidden>
@@ -68,7 +83,7 @@
         <h2 id="question" lang="en" tabindex="-1"></h2>
         <button id="reveal" type="button" class="primary" aria-controls="answer" aria-expanded="false">答えを見る</button>
         <div id="answer" hidden>
-          <section class="answer-section">
+          <section class="answer-section model-answer">
             <h3 id="answer-title" tabindex="-1"></h3>
             <p id="translation"></p>
           </section>
@@ -114,12 +129,9 @@
         <h1 tabindex="-1">学習記録</h1>
         <p class="muted">回答数と評価の分布には、通常学習と任意学習の自己評価を含みます。</p>
       </div>
-      <section class="panel">
-        <h2>学習実績</h2>
-        <dl id="dashboard-achievements" class="achievement-overview"></dl>
-        <div class="actions"><button type="button" data-page="achievements">習熟度を見る</button></div>
-      </section>
+      <dl id="dashboard-achievements" class="summary"></dl>
       <div id="dashboard-content" class="columns"></div>
+      <div class="actions"><button type="button" data-page="achievements">習熟度を見る</button></div>
     </section>
 
     <section id="achievements" class="page" hidden>
@@ -127,11 +139,42 @@
         <h1 tabindex="-1">習熟度</h1>
         <p class="muted"><time id="achievement-day"></time>時点の学習実績</p>
       </div>
-      <dl id="achievement-totals" class="achievement-totals"></dl>
+      <dl id="achievement-totals" class="summary"></dl>
+      <section id="achievement-chart" class="panel">
+        <div class="panel-heading">
+          <div><h2>累計習得数の推移</h2><p class="muted chart-subtitle">初回習得日の記録があるカードの累計</p></div>
+          <div class="period" role="group" aria-label="表示期間" hidden>
+            <button type="button" data-months="1" aria-pressed="false">1ヶ月</button>
+            <button type="button" data-months="3" aria-pressed="true">3ヶ月</button>
+            <button type="button" data-months="6" aria-pressed="false">半年</button>
+            <button type="button" data-months="0" aria-pressed="false">全期間</button>
+          </div>
+        </div>
+        <p class="muted" data-chart-empty>初回習得日の記録があると、ここに推移が表示されます。</p>
+        <div class="chart-plot" hidden>
+          <ul class="chart-legend">
+            <li data-type="word">単語</li><li data-type="sentence">英文</li>
+          </ul>
+          <svg role="group" aria-label="累計習得数の折れ線グラフ"></svg>
+          <p class="chart-detail"><span class="sr-only">左右の矢印キーで日付を移動できます。</span><span data-chart-detail aria-live="polite"></span></p>
+        </div>
+        <p class="muted" data-chart-unknown hidden></p>
+      </section>
+      <section id="weekly-chart" class="panel">
+        <div><h2>週間新規習得数</h2><p class="muted chart-subtitle">直近8週間の初回習得数（月曜始まり、今週は本日まで）</p></div>
+        <p class="muted" data-chart-empty hidden>直近8週間の初回習得はありません。</p>
+        <div class="chart-plot" hidden>
+          <ul class="chart-legend">
+            <li data-type="word">単語</li><li data-type="sentence">英文</li>
+          </ul>
+          <svg role="group" aria-label="週間新規習得数の棒グラフ"></svg>
+          <p class="chart-detail"><span class="sr-only">左右の矢印キーで週を移動できます。</span><span data-chart-detail aria-live="polite"></span></p>
+        </div>
+      </section>
       <div class="columns">
         <section class="panel">
           <h2>単語と英文の習得状況</h2>
-          <dl id="achievement-mastery" class="stats"></dl>
+          <div id="achievement-mastery" class="mastery-breakdown"></div>
           <p id="mastery-description" class="muted"></p>
         </section>
         <section class="panel">
@@ -139,23 +182,6 @@
           <dl id="achievement-activity" class="stats"></dl>
         </section>
       </div>
-      <section id="achievement-chart" class="panel">
-        <h2>累計習得数の推移</h2>
-        <p class="muted" data-chart-empty>初回習得日の記録があると、ここに推移が表示されます。</p>
-        <div class="achievement-chart" data-chart-plot hidden>
-          <ul class="chart-legend">
-            <li>単語</li><li>英文</li>
-          </ul>
-          <div class="chart-grid">
-            <div class="chart-scale" aria-hidden="true">
-              <span data-chart-top></span><span data-chart-middle></span><span>0</span>
-            </div>
-            <canvas width="900" height="280" role="img"></canvas>
-            <div class="chart-dates" aria-hidden="true"><span data-chart-start></span><span data-chart-end></span></div>
-          </div>
-        </div>
-        <p class="muted" data-chart-unknown hidden></p>
-      </section>
       <section id="achievement-share" class="panel">
         <h2>学習実績をシェア</h2>
         <img class="share-preview" width="1200" height="630" alt="" hidden>
@@ -180,12 +206,12 @@
         <p class="muted">学習日は午前0時に切り替わります。0を入力した項目は通常学習に出題されません。</p>
         <form id="limit-form">
           <div class="columns">
-            <fieldset>
+            <fieldset data-type="word">
               <legend>単語練習</legend>
               <label>新規の上限 <input name="word-newLimit" type="number" min="0" step="1" required></label>
               <label>復習の上限 <input name="word-reviewLimit" type="number" min="0" step="1" required></label>
             </fieldset>
-            <fieldset>
+            <fieldset data-type="sentence">
               <legend>英文和訳練習</legend>
               <label>新規の上限 <input name="sentence-newLimit" type="number" min="0" step="1" required></label>
               <label>復習の上限 <input name="sentence-reviewLimit" type="number" min="0" step="1" required></label>
