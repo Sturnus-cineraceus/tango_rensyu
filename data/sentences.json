@@ -6,6 +6,9 @@
       "w000001",
       "w000002"
     ],
+    "word_forms": {
+      "w000001": "maintained"
+    },
     "sentence": "Although the evidence was limited, the researcher maintained that the changes which had occurred were significant.",
     "translation": "証拠は限られていたものの、その研究者は、実際に起きた変化は重要だったと主張した。",
     "structure": [
@@ -143,6 +146,9 @@
     "word_ids": [
       "w000003"
     ],
+    "word_forms": {
+      "w000003": "observed"
+    },
     "sentence": "The students observed how quickly the ice melted in sunlight.",
     "translation": "生徒たちは、日光の下で氷がどれほど速く溶けるかを観察した。",
     "structure": [
@@ -342,8 +348,11 @@
     "level": "university_entrance",
     "word_ids": [
       "w000004",
-      "w000009"
+      "w002938"
     ],
+    "word_forms": {
+      "w000004": "requires"
+    },
     "sentence": "The new approach requires less water than the method we used last year.",
     "translation": "その新しい方法では、昨年使った方法よりも必要な水が少ない。",
     "structure": [
@@ -441,8 +450,11 @@
     "id": "s000006",
     "level": "university_entrance",
     "word_ids": [
-      "w000010"
+      "w003992"
     ],
+    "word_forms": {
+      "w003992": "adapted"
+    },
     "sentence": "Kept in the shade, the seedlings adapted to the dry conditions more quickly.",
     "translation": "日陰に置かれていた苗は、乾燥した環境により早く適応した。",
     "structure": [
@@ -588,6 +600,9 @@
     "word_ids": [
       "w000005"
     ],
+    "word_forms": {
+      "w000005": "prevented"
+    },
     "sentence": "What prevented the door from closing was a small stone under it.",
     "translation": "ドアが閉まるのを妨げていたのは、その下にあった小さな石だった。",
     "structure": [
@@ -681,8 +696,11 @@
     "id": "s000009",
     "level": "university_entrance",
     "word_ids": [
-      "w000006"
+      "w003454"
     ],
+    "word_forms": {
+      "w003454": "benefits"
+    },
     "sentence": "The library, which stays open until eight, benefits students who cannot study at home.",
     "translation": "その図書館は8時まで開いており、自宅で勉強できない生徒の役に立っている。",
     "structure": [
@@ -819,7 +837,7 @@
     "level": "university_entrance",
     "word_ids": [
       "w000001",
-      "w000006"
+      "w003454"
     ],
     "sentence": "If the town can maintain the path through winter, more people will benefit from it in spring.",
     "translation": "町が冬の間もその小道を維持できれば、春にはより多くの人がその恩恵を受けるだろう。",

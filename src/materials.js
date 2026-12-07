@@ -46,11 +46,12 @@ function validateStructure(card) {
 }
 
 export function validateMaterials(words, sentences) {
-  const wordMap = uniqueIds(words, '単語教材');
+  const allWordsById = uniqueIds(words, '単語教材');
   uniqueIds(sentences, '英文教材');
   for (const word of words) {
-    if (!isText(word.word) || !isText(word.meaning) ||
-        (word.forms !== undefined && (!Array.isArray(word.forms) || !word.forms.every(isText)))) {
+    if (!isText(word.word) || !isText(word.pos) || !isText(word.meaning) ||
+        typeof word.duplicate !== 'boolean' || typeof word.priority !== 'boolean' ||
+        !Number.isFinite(word.score)) {
       throw new Error(`${word.id} の単語データが不正です。`);
     }
   }
@@ -72,12 +73,16 @@ export function validateMaterials(words, sentences) {
       const normalized = tokens.join(' ');
       if (seen.has(normalized)) throw new Error('同じ英文があります。');
       seen.add(normalized);
+      const forms = card.word_forms;
+      if (forms !== undefined && (!forms || typeof forms !== 'object' || Array.isArray(forms) ||
+          Object.entries(forms).some(([id, form]) => !card.word_ids.includes(id) || !isText(form)))) {
+        throw new Error('対象単語の出現形は word_ids に含まれるIDごとに指定してください。');
+      }
       for (const id of card.word_ids) {
-        const word = wordMap.get(id);
-        if (!word || ![word.word, ...(word.forms ?? [])].some(form => {
-          const target = form.toLowerCase().match(/[a-z]+/g);
-          return target && ` ${normalized} `.includes(` ${target.join(' ')} `);
-        })) {
+        const word = allWordsById.get(id);
+        const form = forms && Object.hasOwn(forms, id) ? forms[id] : word?.word;
+        const target = form?.toLowerCase().match(/[a-z]+/g);
+        if (!word || !target || !` ${normalized} `.includes(` ${target.join(' ')} `)) {
           throw new Error(`対象単語 ${id} の参照または出現箇所が不正です。`);
         }
       }
@@ -86,7 +91,8 @@ export function validateMaterials(words, sentences) {
       throw new Error(`${card.id} … ${error.message}`);
     }
   }
-  return { word: words, sentence: sentences, wordMap };
+  const word = words.filter(card => card.priority === true);
+  return { word, sentence: sentences, wordMap: new Map(word.map(card => [card.id, card])) };
 }
 
 export async function loadMaterials() {
