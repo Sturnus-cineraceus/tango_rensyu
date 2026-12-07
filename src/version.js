@@ -1,4 +1,4 @@
-export const appVersion = '0.4.0';
+export const appVersion = '0.5.0';
 
 export async function loadDataVersions() {
   const response = await fetch(new URL('../data/versions.json', import.meta.url));
