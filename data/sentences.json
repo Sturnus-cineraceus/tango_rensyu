@@ -923,5 +923,668 @@
       "condition"
     ],
     "explanation": "it は the path を指す。through winter は冬の期間全体を表す。"
+  },
+  {
+    "id": "s000011",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000032",
+      "w002209",
+      "w002170",
+      "w001638"
+    ],
+    "word_forms": {
+      "w002209": "decided"
+    },
+    "sentence": "Although it was raining, we decided to walk anyway.",
+    "translation": "雨が降っていたが、私たちはとにかく歩くことに決めた。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "譲歩の副詞節",
+        "start": 0,
+        "end": 23,
+        "translation": "雨が降っていたが",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 9,
+            "end": 11
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 12,
+            "end": 23,
+            "translation": "雨が降っていた"
+          }
+        ]
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 25,
+        "end": 27,
+        "translation": "私たちは"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 28,
+        "end": 35,
+        "translation": "決めた"
+      },
+      {
+        "role": "O",
+        "label": "不定詞",
+        "start": 36,
+        "end": 43,
+        "translation": "歩くことを"
+      },
+      {
+        "role": "M",
+        "label": "副詞",
+        "start": 44,
+        "end": 50,
+        "translation": "とにかく"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "Although it was raining",
+        "description": "Although は譲歩を表し、「雨が降っていたが」と訳す。"
+      }
+    ],
+    "grammar_tags": [
+      "concession"
+    ],
+    "explanation": "雨にもかかわらず歩くことに決めた、という主節との関係をつかむ。"
+  },
+  {
+    "id": "s000012",
+    "level": "university_entrance",
+    "word_ids": [
+      "w004316",
+      "w002552",
+      "w001023",
+      "w002130",
+      "w002083",
+      "w003153",
+      "w002479"
+    ],
+    "word_forms": {
+      "w002552": "faced"
+    },
+    "sentence": "The village faced a shortage of water after the dry summer.",
+    "translation": "その村は雨の少ない夏の後、水不足に直面した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 11,
+        "translation": "その村は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 12,
+        "end": 17,
+        "translation": "直面した"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 18,
+        "end": 37,
+        "translation": "水不足に"
+      },
+      {
+        "role": "M",
+        "label": "時を表す修飾語",
+        "start": 38,
+        "end": 58,
+        "translation": "雨の少ない夏の後"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "faced a shortage of water",
+        "description": "face は「〜に直面する」という意味の他動詞で、不足を表す a shortage of water を目的語に取る。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "faced の目的語は a shortage of water である。"
+  },
+  {
+    "id": "s000013",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002122",
+      "w002964",
+      "w008007",
+      "w002159",
+      "w006137"
+    ],
+    "sentence": "A small mistake can result in a long delay.",
+    "translation": "小さな間違いが長い遅れを引き起こすことがある。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 15,
+        "translation": "小さな間違いが"
+      },
+      {
+        "role": "V",
+        "label": "動詞句",
+        "start": 16,
+        "end": 29,
+        "translation": "引き起こすことがある"
+      },
+      {
+        "role": "O",
+        "label": "前置詞の目的語",
+        "start": 30,
+        "end": 42,
+        "translation": "長い遅れを"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "result in a long delay",
+        "description": "result in は後ろに結果を置き、「〜を引き起こす」を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "mistake が原因、delay が結果を表す。"
+  },
+  {
+    "id": "s000014",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002246",
+      "w002353",
+      "w000315",
+      "w002036",
+      "w002755",
+      "w002111"
+    ],
+    "word_forms": {
+      "w002353": "explained",
+      "w002036": "using"
+    },
+    "sentence": "The teacher explained the concept using a simple example.",
+    "translation": "先生は簡単な例を使ってその概念を説明した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 11,
+        "translation": "先生は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 12,
+        "end": 21,
+        "translation": "説明した"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 22,
+        "end": 33,
+        "translation": "その概念を"
+      },
+      {
+        "role": "M",
+        "label": "分詞構文",
+        "start": 34,
+        "end": 56,
+        "translation": "簡単な例を使って"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "using a simple example",
+        "description": "using は主節の動作に伴う手段を表す分詞構文である。"
+      }
+    ],
+    "grammar_tags": [
+      "participial_clause"
+    ],
+    "explanation": "先生がどのように概念を説明したかを using 以下が示す。"
+  },
+  {
+    "id": "s000015",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002537",
+      "w002828",
+      "w002014",
+      "w006714",
+      "w002824"
+    ],
+    "sentence": "We will discuss the plan at a later meeting.",
+    "translation": "私たちは後の会議でその計画について話し合う。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 2,
+        "translation": "私たちは"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 3,
+        "end": 15,
+        "translation": "話し合う"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 16,
+        "end": 24,
+        "translation": "その計画について"
+      },
+      {
+        "role": "M",
+        "label": "時を表す修飾語",
+        "start": 25,
+        "end": 43,
+        "translation": "後の会議で"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "discuss the plan",
+        "description": "discuss は前置詞を介さずに話題を目的語に取る。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "later は名詞 meeting を修飾し、後に開かれる会議を表す。"
+  },
+  {
+    "id": "s000016",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000011",
+      "w002263",
+      "w003581",
+      "w002680"
+    ],
+    "sentence": "It is important to choose an appropriate response.",
+    "translation": "適切な対応を選ぶことは大切だ。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "形式主語",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 3,
+        "end": 5
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 6,
+        "end": 15,
+        "translation": "大切だ"
+      },
+      {
+        "role": "S",
+        "label": "真主語",
+        "start": 16,
+        "end": 49,
+        "translation": "適切な対応を選ぶこと"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "It is important to choose",
+        "description": "It は形式主語で、to choose 以下が内容上の主語を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "文末の不定詞句を「〜すること」と捉える。"
+  },
+  {
+    "id": "s000017",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002042",
+      "w003130",
+      "w002526",
+      "w002904",
+      "w002071",
+      "w002344"
+    ],
+    "word_forms": {
+      "w002526": "stronger",
+      "w002904": "leaves"
+    },
+    "sentence": "If the wind grows stronger, the leaves may fall.",
+    "translation": "風がさらに強くなれば、葉が落ちるかもしれない。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "条件の副詞節",
+        "start": 0,
+        "end": 26,
+        "translation": "風がさらに強くなれば",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 3,
+            "end": 11,
+            "translation": "風が"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 12,
+            "end": 17,
+            "translation": "なる"
+          },
+          {
+            "role": "C",
+            "label": "補語",
+            "start": 18,
+            "end": 26,
+            "translation": "さらに強く"
+          }
+        ]
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 28,
+        "end": 38,
+        "translation": "葉が"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 39,
+        "end": 47,
+        "translation": "落ちるかもしれない"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "If the wind grows stronger",
+        "description": "If は条件を表し、未来のことでも条件節には現在形を使う。"
+      }
+    ],
+    "grammar_tags": [
+      "condition"
+    ],
+    "explanation": "風が強くなるという条件と、葉が落ちる可能性を結び付ける。"
+  },
+  {
+    "id": "s000018",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002487",
+      "w002239",
+      "w002444",
+      "w002394",
+      "w002621",
+      "w002077"
+    ],
+    "word_forms": {
+      "w002487": "planned",
+      "w002444": "mountains",
+      "w002621": "finished"
+    },
+    "sentence": "She planned a trip to the mountains after she finished school.",
+    "translation": "彼女は学校を終えた後、山への旅行を計画した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 3,
+        "translation": "彼女は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 4,
+        "end": 11,
+        "translation": "計画した"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 12,
+        "end": 35,
+        "translation": "山への旅行を"
+      },
+      {
+        "role": "M",
+        "label": "時を表す副詞節",
+        "start": 36,
+        "end": 61,
+        "translation": "学校を終えた後に",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 42,
+            "end": 45,
+            "translation": "彼女が"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 46,
+            "end": 54,
+            "translation": "終えた"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 55,
+            "end": 61,
+            "translation": "学校を"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "planned a trip",
+        "description": "plan は名詞を目的語に取って「〜を計画する」を表す。after 節は計画した時を示す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "彼女が学校を終えた後に旅行を計画したと捉える。"
+  },
+  {
+    "id": "s000019",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002806",
+      "w002352",
+      "w002262",
+      "w002167",
+      "w002231"
+    ],
+    "sentence": "Please close the window before you leave the room.",
+    "translation": "部屋を出る前に窓を閉めてください。",
+    "structure": [
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 7,
+        "end": 12,
+        "translation": "閉めてください"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 13,
+        "end": 23,
+        "translation": "窓を"
+      },
+      {
+        "role": "M",
+        "label": "時を表す副詞節",
+        "start": 24,
+        "end": 49,
+        "translation": "部屋を出る前に",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 31,
+            "end": 34,
+            "translation": "あなたが"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 35,
+            "end": 40,
+            "translation": "出る"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 41,
+            "end": 49,
+            "translation": "部屋を"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "leave the room",
+        "description": "leave は場所を直接目的語に取り、「〜を出る」を表す。before 節は窓を閉める時を示す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "命令文の動作を before 以下の出来事より前に行う。"
+  },
+  {
+    "id": "s000020",
+    "level": "university_entrance",
+    "word_ids": [
+      "w007958",
+      "w002440",
+      "w002194",
+      "w002011",
+      "w002792",
+      "w002030",
+      "w003532",
+      "w000030"
+    ],
+    "word_forms": {
+      "w002030": "makes"
+    },
+    "sentence": "It is common to hear that practice makes progress possible.",
+    "translation": "練習によって上達が可能になると耳にすることはよくある。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "形式主語",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 3,
+        "end": 5
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 6,
+        "end": 12,
+        "translation": "よくある"
+      },
+      {
+        "role": "S",
+        "label": "真主語",
+        "start": 13,
+        "end": 58,
+        "translation": "練習によって上達が可能になると耳にすること",
+        "children": [
+          {
+            "role": "O",
+            "label": "that節",
+            "start": 21,
+            "end": 58,
+            "translation": "練習によって上達が可能になるということ",
+            "children": [
+              {
+                "role": "S",
+                "label": "主語",
+                "start": 26,
+                "end": 34,
+                "translation": "練習が"
+              },
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 35,
+                "end": 40,
+                "translation": "する"
+              },
+              {
+                "role": "O",
+                "label": "目的語",
+                "start": 41,
+                "end": 49,
+                "translation": "上達を"
+              },
+              {
+                "role": "C",
+                "label": "補語",
+                "start": 50,
+                "end": 58,
+                "translation": "可能に"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "that practice makes progress possible",
+        "description": "that は hear の内容を表す名詞節を導く。節内は make O C の形である。"
+      }
+    ],
+    "grammar_tags": [
+      "that_clause"
+    ],
+    "explanation": "形式主語 It の内容は to hear 以下で、that 節が耳にする内容を示す。"
   }
 ]
