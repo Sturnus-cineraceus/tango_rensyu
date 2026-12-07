@@ -5,6 +5,7 @@ import { dayOffset, weekStart, masteryInterval, summarizeAchievements } from './
 import { bindAchievementCharts } from './achievement-chart.js';
 import { bindShare, formatNumber } from './share.js';
 import { appVersion, loadDataVersions } from './version.js';
+import { wordAnswer } from './word-answer.js';
 
 const $ = id => document.getElementById(id);
 const titles = { word: '単語練習', sentence: '英文和訳練習' };
@@ -328,7 +329,11 @@ function revealAnswer() {
   const card = queue[position];
   const sentence = type === 'sentence';
   $('answer-title').textContent = sentence ? '模範和訳' : '単語の意味';
-  $('translation').textContent = sentence ? card.translation : card.meaning;
+  $('translation').hidden = !sentence;
+  $('word-answer').hidden = sentence;
+  if (sentence) $('translation').textContent = card.translation;
+  else $('word-answer').replaceChildren(...wordAnswer(card, materials.word)
+    .map(({ pos, meaning }) => definition(pos, meaning)));
   $('sentence-detail').hidden = !sentence;
   if (sentence) {
     $('explanation').textContent = card.explanation;
