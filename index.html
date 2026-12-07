@@ -89,17 +89,7 @@
             <dl id="word-answer"></dl>
           </section>
           <div id="sentence-detail" hidden>
-            <section class="answer-section">
-              <h3>構文解析</h3>
-              <p class="muted">S 主語 / V 動詞 / O 目的語 / C 補語 / M 修飾語</p>
-              <div id="structure"></div>
-            </section>
-            <section class="answer-section">
-              <h3>文法解説</h3>
-              <p id="explanation"></p>
-              <dl id="grammar"></dl>
-              <ul id="grammar-tags" class="tags" aria-label="文法タグ"></ul>
-            </section>
+            <div id="sentence-analysis" class="sentence-analysis"></div>
             <section class="answer-section">
               <h3>対象単語</h3>
               <dl id="target-words"></dl>
@@ -222,6 +212,13 @@
         </form>
       </section>
       <section class="panel">
+        <h2>登録教材</h2>
+        <div class="actions">
+          <button type="button" data-page="word-index" disabled>単語一覧</button>
+          <button type="button" data-page="sentence-index" data-type="sentence" disabled>英文一覧</button>
+        </div>
+      </section>
+      <section class="panel">
         <h2>バックアップ</h2>
         <p class="muted">別の端末に移行するときや、ブラウザのデータを消去する前に、学習記録と設定をJSONで保存できます。</p>
         <button id="export" type="button">バックアップを保存</button>
@@ -240,6 +237,62 @@
         </dl>
       </section>
     </section>
+    <section id="word-index" class="page material-index" data-type="word" hidden>
+      <div class="page-header">
+        <h1 tabindex="-1">単語一覧</h1>
+        <p class="muted"><span data-material-count></span> 件</p>
+      </div>
+      <div data-pagination></div>
+      <div class="panel word-index-panel">
+        <table class="word-index-table" aria-label="単語・熟語">
+          <thead>
+            <tr><th scope="col">見出し語</th><th scope="col">品詞</th><th scope="col">意味</th></tr>
+          </thead>
+          <tbody data-material-entries></tbody>
+        </table>
+      </div>
+      <p class="muted" data-material-empty hidden>表示できる単語・熟語がありません。</p>
+      <div data-pagination></div>
+      <div class="actions"><button type="button" data-page="settings">設定に戻る</button></div>
+    </section>
+
+    <section id="sentence-index" class="page material-index" data-type="sentence" hidden>
+      <div class="page-header">
+        <h1 tabindex="-1">英文一覧</h1>
+        <p class="muted">登録英文 <span data-material-count></span> 件</p>
+      </div>
+      <div data-pagination></div>
+      <div class="sentence-index-entries" data-material-entries></div>
+      <p class="muted" data-material-empty hidden>登録されている英文がありません。</p>
+      <div data-pagination></div>
+      <div class="actions"><button type="button" data-page="settings">設定に戻る</button></div>
+    </section>
+
+    <template id="material-pagination">
+      <div class="material-pagination" role="group" aria-label="ページ移動">
+        <p class="muted" data-page-status></p>
+        <div class="material-page-buttons">
+          <button type="button" data-step="first">最初</button>
+          <button type="button" data-step="previous">前へ</button>
+          <button type="button" data-step="next">次へ</button>
+          <button type="button" data-step="last">最後</button>
+        </div>
+      </div>
+    </template>
+
+    <template id="sentence-analysis-template">
+      <section class="answer-section">
+        <h3>構文解析</h3>
+        <p class="muted">S 主語 / V 動詞 / O 目的語 / C 補語 / M 修飾語</p>
+        <div data-structure></div>
+      </section>
+      <section class="answer-section">
+        <h3>文法解説</h3>
+        <p data-explanation></p>
+        <dl data-grammar></dl>
+        <ul data-grammar-tags class="tags" aria-label="文法タグ"></ul>
+      </section>
+    </template>
   </main>
 </body>
 </html>

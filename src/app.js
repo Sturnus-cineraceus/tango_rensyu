@@ -6,6 +6,9 @@ import { bindAchievementCharts } from './achievement-chart.js';
 import { bindShare, formatNumber } from './share.js';
 import { appVersion, loadDataVersions } from './version.js';
 import { wordAnswer } from './word-answer.js';
+import { definition, element } from './dom.js';
+import { renderSentenceAnalysis } from './sentence-analysis.js';
+import { bindMaterialIndexes } from './material-index.js';
 
 const $ = id => document.getElementById(id);
 const titles = { word: '単語練習', sentence: '英文和訳練習' };
@@ -13,12 +16,6 @@ const ratingLabels = { again: '不正解', hard: '一部正解', good: '正解',
 const modeLabels = { scheduled: '通常学習', free: '任意学習' };
 const typeLabels = { word: '単語', sentence: '英文' };
 const units = { word: '語', sentence: '文' };
-const tagLabels = {
-  complement: '補語', concession: '譲歩', condition: '条件', comparison: '比較',
-  embedded_question: '間接疑問', free_relative: '先行詞を含む関係詞', infinitive: '不定詞',
-  inversion: '倒置', participial_clause: '分詞構文', past_perfect: '過去完了',
-  relative_clause: '関係詞節', that_clause: 'that節', verb_pattern: '動詞の語法',
-};
 const dateFormat = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long' });
 let materials;
 let db;
@@ -28,17 +25,11 @@ let displayedDay;
 let session;
 let renderShare;
 let renderCharts;
+let renderIndexes;
 let busy = false;
 let persistenceRequested = false;
 let pendingHistory;
-const regularPages = ['home', 'dashboard', 'achievements', 'settings'];
-
-function element(tag, text, className) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
+const regularPages = ['home', 'dashboard', 'achievements', 'settings', 'word-index', 'sentence-index'];
 
 function tell(message, error = false) {
   $('notice').textContent = message;
@@ -76,8 +67,8 @@ function show(name, moveFocus = true, record = true) {
   }
   page = name;
   document.querySelectorAll('.page').forEach(section => { section.hidden = section.id !== name; });
+  const current = name === 'study' || name === 'finished' ? 'home' : name in renderIndexes ? 'settings' : name;
   document.querySelectorAll('nav [data-page]').forEach(button => {
-    const current = name === 'study' || name === 'finished' ? 'home' : name;
     if (button.dataset.page === current) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
@@ -137,12 +128,6 @@ function renderWeek(today) {
   });
   $('study-week').replaceChildren(...days);
   $('week-count').textContent = `${count}日 / 7日`;
-}
-
-function definition(label, value) {
-  const row = element('div');
-  row.append(element('dt', label), element('dd', value));
-  return row;
 }
 
 function totalsRows({ word, sentence }) {
@@ -248,13 +233,21 @@ function renderSettings() {
   }
 }
 
-async function navigate(name, record = true) {
+async function renderPage(name, indexPage) {
+  if (name in renderIndexes) {
+    renderIndexes[name](indexPage);
+    return;
+  }
+  data = await readData(db);
+  if (name === 'home') renderHome();
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'achievements') await renderAchievements();
+  if (name === 'settings') renderSettings();
+}
+
+async function navigate(name, record = true, indexPage) {
   await run(async () => {
-    data = await readData(db);
-    if (name === 'home') renderHome();
-    if (name === 'dashboard') renderDashboard();
-    if (name === 'achievements') await renderAchievements();
-    if (name === 'settings') renderSettings();
+    await renderPage(name, indexPage);
     session = undefined;
     show(name, true, record);
   });
@@ -267,43 +260,7 @@ function restoreHistory(state) {
   }
   const name = regularPages.includes(state?.tangoPage) ? state.tangoPage : 'home';
   if (name !== state?.tangoPage) history.replaceState({ tangoPage: name }, '');
-  return navigate(name, false);
-}
-
-function renderStructure(card) {
-  const index = new Map();
-  function visit(nodes) {
-    for (const node of nodes) {
-      if (node.id) index.set(node.id, node);
-      if (node.children) visit(node.children);
-    }
-  }
-  function render(nodes) {
-    const list = element('ul', undefined, 'structure');
-    for (const node of nodes) {
-      const item = element('li', undefined, 'structure-node');
-      item.dataset.role = node.role;
-      const line = element('div', undefined, 'structure-line');
-      const phrase = element('span', card.sentence.slice(node.start, node.end), 'phrase');
-      phrase.lang = 'en';
-      line.append(element('span', node.role, 'role'), element('span', node.label, 'node-label'), phrase);
-      item.append(line);
-      if (node.translation) item.append(element('p', node.translation, 'phrase-translation'));
-      if (node.modifies) {
-        const target = index.get(node.modifies);
-        const relation = element('p', '修飾先 ', 'muted modifier');
-        const targetText = element('span', card.sentence.slice(target.start, target.end));
-        targetText.lang = 'en';
-        relation.append(targetText);
-        item.append(relation);
-      }
-      if (node.children) item.append(render(node.children));
-      list.append(item);
-    }
-    return list;
-  }
-  visit(card.structure);
-  $('structure').replaceChildren(render(card.structure));
+  return navigate(name, false, state?.indexPage);
 }
 
 function renderQuestion() {
@@ -336,13 +293,7 @@ function revealAnswer() {
     .map(({ pos, meaning }) => definition(pos, meaning)));
   $('sentence-detail').hidden = !sentence;
   if (sentence) {
-    $('explanation').textContent = card.explanation;
-    $('grammar').replaceChildren(...card.grammar.map(({ point, description }) => {
-      const row = definition(point, description);
-      row.firstChild.lang = 'en';
-      return row;
-    }));
-    $('grammar-tags').replaceChildren(...card.grammar_tags.map(tag => element('li', tagLabels[tag] ?? tag)));
+    $('sentence-analysis').replaceChildren(renderSentenceAnalysis(card));
     const targetWords = $('target-words');
     const words = card.word_ids.map(id => materials.wordMap.get(id)).filter(Boolean);
     targetWords.parentElement.hidden = words.length === 0;
@@ -351,7 +302,6 @@ function revealAnswer() {
       row.firstChild.lang = 'en';
       return row;
     }));
-    renderStructure(card);
   }
   $('answer').hidden = false;
   $('reveal').setAttribute('aria-expanded', 'true');
@@ -413,6 +363,9 @@ async function rate(rating) {
 function bind() {
   renderShare = bindShare($('achievement-share'));
   renderCharts = bindAchievementCharts($('achievement-chart'), $('weekly-chart'));
+  renderIndexes = bindMaterialIndexes(materials, indexPage => {
+    history.replaceState({ tangoPage: page, indexPage }, '');
+  });
   document.querySelectorAll('[data-page]').forEach(button => {
     button.disabled = false;
     button.addEventListener('click', () => navigate(button.dataset.page));
@@ -491,14 +444,11 @@ function bind() {
 
 run(async () => {
   [materials, db] = await Promise.all([loadMaterials(), openDatabase()]);
-  data = await readData(db);
   bind();
-  const initialPage = regularPages.includes(history.state?.tangoPage) ? history.state.tangoPage : 'home';
-  history.replaceState({ tangoPage: initialPage }, '');
-  if (initialPage === 'home') renderHome();
-  if (initialPage === 'dashboard') renderDashboard();
-  if (initialPage === 'achievements') await renderAchievements();
-  if (initialPage === 'settings') renderSettings();
+  const state = history.state;
+  const initialPage = regularPages.includes(state?.tangoPage) ? state.tangoPage : 'home';
+  if (initialPage !== state?.tangoPage) history.replaceState({ tangoPage: initialPage }, '');
+  await renderPage(initialPage, state?.indexPage);
   show(initialPage, false, false);
   void renderVersions();
 });

@@ -208,7 +208,7 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 }
 #study[data-type="word"] #question { font-size: clamp(2rem, 6vw, 3rem); }
 #reveal, #export, form button { justify-self: start; }
-#answer, .answer-section, #sentence-detail { display: grid; gap: var(--gap); }
+#answer, .answer-section, #sentence-detail, .sentence-analysis { display: grid; gap: var(--gap); }
 .answer-section { padding-top: var(--gap); border-top: 1px solid var(--line); }
 .model-answer {
   gap: 0.35rem;
@@ -254,6 +254,49 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 .answer-section dl > div + div { margin-top: 0.6rem; }
 .answer-section dt { font-weight: 700; }
 .ratings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+
+.material-index h1 { color: var(--accent); }
+.material-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem var(--gap);
+}
+.material-page-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(44px, 1fr));
+  gap: 0.35rem;
+}
+.material-page-buttons button { padding-inline: clamp(0.35rem, 2vw, 0.85rem); }
+.word-index-panel { padding: 0; }
+.word-index-table { width: 100%; table-layout: fixed; border-spacing: 0; text-align: start; }
+.word-index-table :is(th, td) {
+  padding: 0.55rem clamp(0.35rem, 2.5vw, 1rem);
+  vertical-align: top;
+  text-align: start;
+}
+.word-index-table thead th { background: var(--tint); color: var(--accent); }
+.word-index-table thead th:first-child { width: 30%; border-start-start-radius: var(--radius); }
+.word-index-table thead th:nth-child(2) { width: clamp(4.75rem, 18%, 9rem); }
+.word-index-table thead th:last-child { border-start-end-radius: var(--radius); }
+.word-index-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+.word-index-table tbody td:nth-child(2) { color: var(--muted); }
+.sentence-index-entries { display: grid; gap: var(--gap); }
+.index-sentence {
+  font: 600 clamp(1.2rem, 3vw, 1.55rem)/1.45 Georgia, Cambria, serif;
+}
+.index-analysis summary {
+  min-height: 44px;
+  align-content: center;
+  padding-inline: 0.75rem;
+  border-radius: var(--control-radius);
+  color: var(--accent);
+  background: var(--tint);
+  cursor: pointer;
+  font-weight: 700;
+}
+.index-analysis[open] > .sentence-analysis { margin-top: var(--gap); }
 
 .stats > div {
   display: grid;

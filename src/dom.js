@@ -1,0 +1,12 @@
+export function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+export function definition(label, value) {
+  const row = element('div');
+  row.append(element('dt', label), element('dd', value));
+  return row;
+}
