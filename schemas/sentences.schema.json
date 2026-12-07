@@ -17,6 +17,11 @@
         "id": { "$ref": "#/$defs/text" },
         "level": { "$ref": "#/$defs/text" },
         "word_ids": { "$ref": "#/$defs/uniqueTexts" },
+        "word_forms": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/text" },
+          "additionalProperties": { "$ref": "#/$defs/text" }
+        },
         "sentence": { "$ref": "#/$defs/text" },
         "translation": { "$ref": "#/$defs/text" },
         "structure": { "$ref": "#/$defs/structure" },
