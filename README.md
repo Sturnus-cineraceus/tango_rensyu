@@ -42,7 +42,7 @@ node --test scripts/*.test.mjs
 ```
 
 データの構造と学習スケジュールは [基本設計](docs/design.md) を参照してください。
-英文を追加するときは [生成プロンプト](prompts/generate-sentences.md) と [出力スキーマ](schemas/sentences.schema.json) を使用します。
+英文を追加するときは [AIによる英文教材の追加](docs/sentence-generation.md) に従います。
 ブランチ、PR、リリースの運用は [開発・リリース手順](CONTRIBUTING.md)、AIエージェント向けのルールは [AGENTS.md](AGENTS.md) を参照してください。
 
 ### テスト用サンプル学習データ
