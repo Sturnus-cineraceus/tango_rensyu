@@ -220,6 +220,10 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 }
 .model-answer h3 { color: var(--accent); }
 .model-answer #translation { font-size: clamp(1.15rem, 1rem + 1vw, 1.55rem); font-weight: 650; line-height: 1.75; }
+#word-answer { display: grid; gap: 0.65rem; }
+#word-answer > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.65rem; }
+#word-answer dt { color: var(--accent); font-size: 0.875rem; font-weight: 700; }
+#word-answer dd { flex: 1 1 12rem; font-size: clamp(1.15rem, 1rem + 1vw, 1.55rem); font-weight: 650; line-height: 1.75; }
 .structure {
   list-style: none;
   margin: 0;
