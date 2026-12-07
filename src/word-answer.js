@@ -4,7 +4,11 @@ const posLabels = {
   PART: '不変化詞', PRON: '代名詞', SCONJ: '従属接続詞', VERB: '動詞',
 };
 
+export function partOfSpeechLabel(pos) {
+  return posLabels[pos] ?? '品詞不明';
+}
+
 export function wordAnswer(card, words) {
   return [card, ...words.filter(word => word.word === card.word && word.id !== card.id)]
-    .map(word => ({ pos: posLabels[word.pos] ?? '品詞不明', meaning: word.meaning }));
+    .map(word => ({ pos: partOfSpeechLabel(word.pos), meaning: word.meaning }));
 }
