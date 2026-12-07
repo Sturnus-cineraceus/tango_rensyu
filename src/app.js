@@ -29,6 +29,8 @@ let renderShare;
 let renderCharts;
 let busy = false;
 let persistenceRequested = false;
+let pendingHistory;
+const regularPages = ['home', 'dashboard', 'achievements', 'settings'];
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -59,10 +61,18 @@ async function run(action) {
     tell(error.message || '学習データを処理できませんでした。', true);
   } finally {
     busy = false;
+    if (pendingHistory) {
+      const state = pendingHistory;
+      pendingHistory = undefined;
+      void restoreHistory(state.state);
+    }
   }
 }
 
-function show(name, moveFocus = true) {
+function show(name, moveFocus = true, record = true) {
+  if (record && name !== page && !pendingHistory) {
+    history.pushState({ tangoPage: name }, '');
+  }
   page = name;
   document.querySelectorAll('.page').forEach(section => { section.hidden = section.id !== name; });
   document.querySelectorAll('nav [data-page]').forEach(button => {
@@ -82,7 +92,7 @@ function recordsFor(type, now) {
   const logs = data.review_logs.filter(row => row.type === type);
   const cards = materials[type];
   const today = localDay(now);
-  return { cards, progress, logs, today, available: availableCards(cards, progress, logs, settingsFor(type), today, now) };
+  return { cards, logs, today, available: availableCards(cards, progress, logs, settingsFor(type), today, now) };
 }
 
 function renderHome() {
@@ -157,7 +167,7 @@ function renderSummary(list, totals) {
 
 async function renderAchievements() {
   const now = Date.now();
-  const totals = summarizeAchievements(data, now);
+  const totals = summarizeAchievements(data, now, materials);
   displayedDay = totals.day;
   $('achievement-day').dateTime = totals.day;
   $('achievement-day').textContent = dateFormat.format(now);
@@ -184,13 +194,12 @@ async function renderAchievements() {
 
 function renderDashboard() {
   const now = Date.now();
-  const totals = summarizeAchievements(data, now);
+  const totals = summarizeAchievements(data, now, materials);
   displayedDay = totals.day;
   renderSummary($('dashboard-achievements'), totals);
   const panels = types.map(type => {
-    const { cards, progress, logs, today, available } = recordsFor(type, now);
-    const tracked = new Set(progress.map(row => row.cardId));
-    const studied = cards.filter(card => tracked.has(card.id)).length;
+    const { cards, logs, today, available } = recordsFor(type, now);
+    const { studied } = totals[type];
     const todayCount = logs.filter(log => log.day === today).length;
     const panel = element('article', undefined, 'panel');
     panel.dataset.type = type;
@@ -238,7 +247,7 @@ function renderSettings() {
   }
 }
 
-async function navigate(name) {
+async function navigate(name, record = true) {
   await run(async () => {
     data = await readData(db);
     if (name === 'home') renderHome();
@@ -246,8 +255,18 @@ async function navigate(name) {
     if (name === 'achievements') await renderAchievements();
     if (name === 'settings') renderSettings();
     session = undefined;
-    show(name);
+    show(name, true, record);
   });
+}
+
+function restoreHistory(state) {
+  if (busy) {
+    pendingHistory = { state };
+    return;
+  }
+  const name = regularPages.includes(state?.tangoPage) ? state.tangoPage : 'home';
+  if (name !== state?.tangoPage) history.replaceState({ tangoPage: name }, '');
+  return navigate(name, false);
 }
 
 function renderStructure(card) {
@@ -319,8 +338,10 @@ function revealAnswer() {
       return row;
     }));
     $('grammar-tags').replaceChildren(...card.grammar_tags.map(tag => element('li', tagLabels[tag] ?? tag)));
-    $('target-words').replaceChildren(...card.word_ids.map(id => {
-      const word = materials.wordMap.get(id);
+    const targetWords = $('target-words');
+    const words = card.word_ids.map(id => materials.wordMap.get(id)).filter(Boolean);
+    targetWords.parentElement.hidden = words.length === 0;
+    targetWords.replaceChildren(...words.map(word => {
       const row = definition(word.word, word.meaning);
       row.firstChild.lang = 'en';
       return row;
@@ -457,6 +478,7 @@ function bind() {
     });
   }
   window.addEventListener('focus', refreshPage);
+  window.addEventListener('popstate', event => { void restoreHistory(event.state); });
   setInterval(() => {
     if (displayedDay !== localDay(Date.now())) refreshPage();
   }, 15000);
@@ -466,7 +488,12 @@ run(async () => {
   [materials, db] = await Promise.all([loadMaterials(), openDatabase()]);
   data = await readData(db);
   bind();
-  renderHome();
-  show('home', false);
+  const initialPage = regularPages.includes(history.state?.tangoPage) ? history.state.tangoPage : 'home';
+  history.replaceState({ tangoPage: initialPage }, '');
+  if (initialPage === 'home') renderHome();
+  if (initialPage === 'dashboard') renderDashboard();
+  if (initialPage === 'achievements') await renderAchievements();
+  if (initialPage === 'settings') renderSettings();
+  show(initialPage, false, false);
   void renderVersions();
 });

@@ -92,7 +92,7 @@ export function weekStart(day) {
   return dayOffset(day, -((weekday + 6) % 7));
 }
 
-export function summarizeAchievements({ progress, review_logs: logs }, now = Date.now()) {
+export function summarizeAchievements({ progress, review_logs: logs }, now = Date.now(), materials) {
   const day = localDay(now);
   const days = new Set(logs.map(log => log.day));
   let streak = 0;
@@ -105,12 +105,21 @@ export function summarizeAchievements({ progress, review_logs: logs }, now = Dat
   const sentence = counts();
   const byType = { word, sentence };
   const studied = { word: new Set(), sentence: new Set() };
+  const currentIds = materials && {
+    word: materials.wordMap,
+    sentence: new Set(materials.sentence.map(card => card.id)),
+  };
+  const isCurrent = row => !currentIds || currentIds[row.type].has(row.cardId);
   const byDay = new Map();
-  for (const log of logs) studied[log.type].add(log.cardId);
+  for (const log of logs) {
+    if (isCurrent(log)) studied[log.type].add(log.cardId);
+  }
   for (const row of progress) {
-    studied[row.type].add(row.cardId);
     const count = byType[row.type];
-    if (isMastered(row)) count.current++;
+    if (isCurrent(row)) {
+      studied[row.type].add(row.cardId);
+      if (isMastered(row)) count.current++;
+    }
     if (row.firstMastered === undefined) continue;
     count.total++;
     if (row.firstMastered === null) {
