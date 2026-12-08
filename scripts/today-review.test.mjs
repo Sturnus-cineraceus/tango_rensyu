@@ -73,8 +73,30 @@ test('周回ごとにシャッフルし、復習の解答履歴が増えても�
   assert.deepEqual(getDailyUsage(logs), { new: 1, review: 1 });
   const totals = summarizeAchievements({ progress, review_logs: logs }, now);
   assert.equal(totals.answers, 11);
+  assert.equal(totals.word.answers, 11);
   assert.equal(totals.word.studied, 3);
   assert.equal(totals.word.today, 0);
+});
+
+test('過去の履歴を含む全モードの延べ解答数を単語と英文で独立して数える', () => {
+  const old = new Date(2025, 11, 31, 12).getTime();
+  const logs = [
+    answer('same-id', { reviewedAt: old, rating: 'again' }),
+    answer('same-id', { kind: 'review' }),
+    answer('same-id', { mode: 'free', rating: 'hard' }),
+    answer('same-id', { mode: 'today', rating: 'easy' }),
+    answer('same-id', { mode: 'today', rating: 'again' }),
+    answer('same-id', { type: 'sentence' }),
+    answer('same-id', { type: 'sentence', mode: 'today' }),
+    answer('retired', { type: 'sentence', mode: 'free', reviewedAt: old }),
+  ];
+  const materials = { wordMap: new Map(), sentence: [{ id: 'same-id' }] };
+  const totals = summarizeAchievements({ progress: [], review_logs: logs }, now, materials);
+  assert.equal(totals.word.answers, 5);
+  assert.equal(totals.sentence.answers, 3);
+  assert.equal(totals.answers, 8);
+  assert.equal(totals.word.studied, 0);
+  assert.equal(totals.sentence.studied, 1);
 });
 
 test('当日の繰り返し正解は進行せず、不正解は通常学習の同日評価を置き換える', () => {
