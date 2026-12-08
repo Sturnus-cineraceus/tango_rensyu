@@ -1586,5 +1586,717 @@
       "that_clause"
     ],
     "explanation": "形式主語 It の内容は to hear 以下で、that 節が耳にする内容を示す。"
+  },
+  {
+    "id": "s000021",
+    "level": "university_entrance",
+    "word_ids": [
+      "w001876",
+      "w002637",
+      "w002267",
+      "w002334",
+      "w002083",
+      "w002271",
+      "w001539",
+      "w002003"
+    ],
+    "sentence": "Both sides reached a settlement after months of negotiation.",
+    "translation": "双方は数か月に及ぶ交渉の後、和解に達した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 10,
+        "translation": "双方"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 11,
+        "end": 18
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 19,
+        "end": 31,
+        "translation": "和解"
+      },
+      {
+        "role": "M",
+        "label": "時を表す句",
+        "start": 32,
+        "end": 59,
+        "translation": "数か月の交渉の後"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "reached a settlement",
+        "description": "reach a settlement は「和解に達する」という目的語を伴う表現。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "双方が交渉の末に和解したことを述べている。",
+    "word_forms": {
+      "w002267": "sides",
+      "w002334": "reached",
+      "w002271": "months"
+    }
+  },
+  {
+    "id": "s000022",
+    "level": "university_entrance",
+    "word_ids": [
+      "w005047",
+      "w002246",
+      "w002058",
+      "w002167",
+      "w002483",
+      "w002004"
+    ],
+    "sentence": "The teacher directed the students to leave the building.",
+    "translation": "先生は生徒たちに建物から出るよう指示した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 11,
+        "translation": "先生は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 12,
+        "end": 20
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 21,
+        "end": 33,
+        "translation": "生徒たちに"
+      },
+      {
+        "role": "C",
+        "label": "目的格補語",
+        "start": 34,
+        "end": 55,
+        "translation": "建物から出るように",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 37,
+            "end": 42
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 43,
+            "end": 55,
+            "translation": "建物を"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "directed the students to leave",
+        "description": "direct A to do は「Aに～するよう指示する」という形。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "先生が指示した内容は、生徒たちが建物から出ること。",
+    "word_forms": {
+      "w005047": "directed",
+      "w002058": "students"
+    }
+  },
+  {
+    "id": "s000023",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000746",
+      "w000086",
+      "w002360",
+      "w001101",
+      "w002001",
+      "w002016"
+    ],
+    "sentence": "The female scientist who won the prize is from Canada.",
+    "translation": "その賞を受賞した女性科学者はカナダ出身だ。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 38,
+        "translation": "その賞を受賞した女性科学者",
+        "children": [
+          {
+            "role": "M",
+            "label": "関係詞節",
+            "start": 21,
+            "end": 38,
+            "translation": "その賞を受賞した",
+            "children": [
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 25,
+                "end": 28
+              },
+              {
+                "role": "O",
+                "label": "目的語",
+                "start": 29,
+                "end": 38,
+                "translation": "その賞を"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 39,
+        "end": 41
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 42,
+        "end": 53,
+        "translation": "カナダ出身"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "who won the prize",
+        "description": "who は先行詞 the female scientist を修飾する関係詞節の主語。"
+      }
+    ],
+    "grammar_tags": [
+      "relative_clause"
+    ],
+    "explanation": "who 以下がどの科学者かを説明している。",
+    "word_forms": {
+      "w002360": "won",
+      "w002001": "is"
+    }
+  },
+  {
+    "id": "s000024",
+    "level": "university_entrance",
+    "word_ids": [
+      "w001040",
+      "w002226",
+      "w002493",
+      "w002331",
+      "w002375"
+    ],
+    "sentence": "The discussion continued until everyone agreed.",
+    "translation": "全員が同意するまで、議論は続いた。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 14,
+        "translation": "議論は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 15,
+        "end": 24,
+        "translation": "続いた"
+      },
+      {
+        "role": "M",
+        "label": "時を表す副詞節",
+        "start": 25,
+        "end": 46,
+        "translation": "全員が同意するまで",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 31,
+            "end": 39,
+            "translation": "全員が"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 40,
+            "end": 46,
+            "translation": "同意した"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "continued until everyone agreed",
+        "description": "continue はここでは自動詞で、until 節が動作の続く終点を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "議論が続いた時点の終わりを until 節が示す。",
+    "word_forms": {
+      "w002226": "continued",
+      "w002375": "agreed"
+    }
+  },
+  {
+    "id": "s000025",
+    "level": "university_entrance",
+    "word_ids": [
+      "w005776",
+      "w000031",
+      "w002050",
+      "w002767",
+      "w002003"
+    ],
+    "sentence": "As a matter of fact, I already knew the answer.",
+    "translation": "実は、私はすでにその答えを知っていた。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "挿入句",
+        "start": 0,
+        "end": 19,
+        "translation": "実は"
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 21,
+        "end": 22,
+        "translation": "私は"
+      },
+      {
+        "role": "M",
+        "label": "副詞",
+        "start": 23,
+        "end": 30,
+        "translation": "すでに"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 31,
+        "end": 35,
+        "translation": "知っていた"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 36,
+        "end": 46,
+        "translation": "その答えを"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "knew the answer",
+        "description": "know はここでは状態を表し、過去形 knew で過去の時点の知識を述べる。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "冒頭の句は、話し手が実際の事情を明かすことを示す。",
+    "word_forms": {
+      "w005776": "As a matter of fact",
+      "w002050": "knew"
+    }
+  },
+  {
+    "id": "s000026",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002699",
+      "w002494",
+      "w002256",
+      "w001688",
+      "w002656",
+      "w003805"
+    ],
+    "sentence": "Whether we hold the party outdoors depends on the weather.",
+    "translation": "パーティーを屋外で開くかどうかは天気次第だ。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語となる名詞節",
+        "start": 0,
+        "end": 34,
+        "translation": "パーティーを屋外で開くかどうか",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 8,
+            "end": 10,
+            "translation": "私たちが"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 11,
+            "end": 15,
+            "translation": "開く"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 16,
+            "end": 25,
+            "translation": "パーティーを"
+          },
+          {
+            "role": "M",
+            "label": "副詞",
+            "start": 26,
+            "end": 34,
+            "translation": "屋外で"
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 35,
+        "end": 42
+      },
+      {
+        "role": "M",
+        "label": "前置詞句",
+        "start": 43,
+        "end": 57,
+        "translation": "天気次第で"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "Whether we hold the party outdoors",
+        "description": "whether が導く「～かどうか」という節が文全体の主語になっている。"
+      }
+    ],
+    "grammar_tags": [
+      "embedded_question"
+    ],
+    "explanation": "主語の whether 節に続き、depend on で判断が天気次第であると述べる。",
+    "word_forms": {
+      "w002699": "depends",
+      "w002494": "Whether",
+      "w003805": "depends on"
+    }
+  },
+  {
+    "id": "s000027",
+    "level": "university_entrance",
+    "word_ids": [
+      "w001688",
+      "w002183",
+      "w000385",
+      "w002083",
+      "w001496"
+    ],
+    "sentence": "The party changed its policy after the election.",
+    "translation": "その政党は選挙後に方針を変更した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 9,
+        "translation": "その政党は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 10,
+        "end": 17,
+        "translation": "変更した"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 18,
+        "end": 28,
+        "translation": "その方針を"
+      },
+      {
+        "role": "M",
+        "label": "時を表す句",
+        "start": 29,
+        "end": 47,
+        "translation": "選挙後に"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "changed its policy",
+        "description": "change はここでは目的語を取る他動詞で、「方針を変更する」という意味。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "party は文脈上「政党」、its はその政党を指す。",
+    "word_forms": {
+      "w002183": "changed"
+    }
+  },
+  {
+    "id": "s000028",
+    "level": "university_entrance",
+    "word_ids": [
+      "w005594",
+      "w002082",
+      "w002262",
+      "w003857"
+    ],
+    "sentence": "She felt tense before the interview began.",
+    "translation": "面接が始まる前、彼女は緊張していた。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 3,
+        "translation": "彼女は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 4,
+        "end": 8
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 9,
+        "end": 14,
+        "translation": "緊張して"
+      },
+      {
+        "role": "M",
+        "label": "時を表す副詞節",
+        "start": 15,
+        "end": 41,
+        "translation": "面接が始まる前に",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 22,
+            "end": 35,
+            "translation": "面接が"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 36,
+            "end": 41,
+            "translation": "始まった"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "felt tense",
+        "description": "feel に形容詞が続き、主語の状態を表す第2文型。"
+      }
+    ],
+    "grammar_tags": [
+      "complement"
+    ],
+    "explanation": "tense は彼女の状態を表し、before 節がその時点を示す。",
+    "word_forms": {
+      "w002082": "felt"
+    }
+  },
+  {
+    "id": "s000029",
+    "level": "university_entrance",
+    "word_ids": [
+      "w004885",
+      "w002415",
+      "w002210",
+      "w002186",
+      "w002271",
+      "w002182",
+      "w002339",
+      "w007298",
+      "w002004"
+    ],
+    "sentence": "She set aside money every month to buy a bicycle.",
+    "translation": "彼女は自転車を買うために毎月お金を取っておいた。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 3,
+        "translation": "彼女は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 4,
+        "end": 13,
+        "translation": "取っておいた"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 14,
+        "end": 19,
+        "translation": "お金を"
+      },
+      {
+        "role": "M",
+        "label": "頻度を表す句",
+        "start": 20,
+        "end": 31,
+        "translation": "毎月"
+      },
+      {
+        "role": "M",
+        "label": "目的を表す不定詞",
+        "start": 32,
+        "end": 48,
+        "translation": "自転車を買うために",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 35,
+            "end": 38
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 39,
+            "end": 48,
+            "translation": "自転車を"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "to buy a bicycle",
+        "description": "to 不定詞が、毎月お金を取っておく目的を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "set aside はここでは「取っておく」という意味。"
+  },
+  {
+    "id": "s000030",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002554",
+      "w002274",
+      "w002098",
+      "w002138",
+      "w002215",
+      "w002180",
+      "w002171",
+      "w002006"
+    ],
+    "sentence": "I visit my friends less often since I moved to the city.",
+    "translation": "私はその都市に引っ越して以来、友人たちを訪ねる頻度が減った。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 1,
+        "translation": "私は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 2,
+        "end": 7,
+        "translation": "訪ねる"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 8,
+        "end": 18,
+        "translation": "友人たちを"
+      },
+      {
+        "role": "M",
+        "label": "比較を表す副詞句",
+        "start": 19,
+        "end": 29,
+        "translation": "以前より少ない頻度で"
+      },
+      {
+        "role": "M",
+        "label": "起点を表す副詞節",
+        "start": 30,
+        "end": 55,
+        "translation": "その都市に引っ越して以来",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 36,
+            "end": 37,
+            "translation": "私が"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 38,
+            "end": 43,
+            "translation": "引っ越した"
+          },
+          {
+            "role": "M",
+            "label": "方向を表す句",
+            "start": 44,
+            "end": 55,
+            "translation": "その都市へ"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "less often",
+        "description": "less が副詞 often を修飾し、以前より頻度が低いことを表す。"
+      }
+    ],
+    "grammar_tags": [
+      "comparison"
+    ],
+    "explanation": "since 節が頻度の変化の起点を示す。",
+    "word_forms": {
+      "w002098": "friends",
+      "w002180": "moved"
+    }
   }
 ]
