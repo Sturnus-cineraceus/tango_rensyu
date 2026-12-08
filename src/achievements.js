@@ -94,13 +94,8 @@ export function weekStart(day) {
 
 export function summarizeAchievements({ progress, review_logs: logs }, now = Date.now(), materials) {
   const day = localDay(now);
-  const days = new Set(logs.map(log => log.day));
-  let streak = 0;
-  // Before the first answer today, yesterday's streak is still active.
-  for (let date = days.has(day) ? day : dayOffset(day, -1); days.has(date); date = dayOffset(date, -1)) {
-    streak++;
-  }
-  const counts = () => ({ current: 0, total: 0, studied: 0, today: 0, undated: 0 });
+  const days = new Set();
+  const counts = () => ({ current: 0, total: 0, studied: 0, today: 0, undated: 0, answers: 0 });
   const word = counts();
   const sentence = counts();
   const byType = { word, sentence };
@@ -112,7 +107,14 @@ export function summarizeAchievements({ progress, review_logs: logs }, now = Dat
   const isCurrent = row => !currentIds || currentIds[row.type].has(row.cardId);
   const byDay = new Map();
   for (const log of logs) {
+    days.add(log.day);
+    byType[log.type].answers++;
     if (log.mode !== 'today' && isCurrent(log)) studied[log.type].add(log.cardId);
+  }
+  let streak = 0;
+  // Before the first answer today, yesterday's streak is still active.
+  for (let date = days.has(day) ? day : dayOffset(day, -1); days.has(date); date = dayOffset(date, -1)) {
+    streak++;
   }
   for (const row of progress) {
     const count = byType[row.type];

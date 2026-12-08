@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { applyMastery, summarizeAchievements } from '../src/achievements.js';
-import { shareText } from '../src/share.js';
+import { formatNumber, shareText } from '../src/share.js';
 import { validateBackup } from '../src/storage.js';
 import { localDay, nextProgress } from '../src/study.js';
 
@@ -43,8 +43,8 @@ test('初回学習と通常復習を経て初回習得し、降格と再習得�
   assert.equal(word.interval >= 30, true);
   assert.equal(first.reviewedAt, word.reviewedAt);
   let totals = summarizeAchievements(data, sentence.reviewedAt);
-  assert.deepEqual(totals.word, { current: 1, total: 1, studied: 1, today: 0, undated: 0 });
-  assert.deepEqual(totals.sentence, { current: 1, total: 1, studied: 1, today: 1, undated: 0 });
+  assert.deepEqual(totals.word, { current: 1, total: 1, studied: 1, today: 0, undated: 0, answers: 4 });
+  assert.deepEqual(totals.sentence, { current: 1, total: 1, studied: 1, today: 1, undated: 0, answers: 4 });
   assert.deepEqual(totals.series.slice(1), [
     { day: first.day, word: 1, sentence: 0 },
     { day: sentence.firstMastered.day, word: 1, sentence: 1 },
@@ -57,7 +57,7 @@ test('初回学習と通常復習を経て初回習得し、降格と再習得�
   while (word.interval < 30) word = scheduled(data, 'word', 'same-id', 'easy', word);
   assert.deepEqual(word.firstMastered, first);
   totals = summarizeAchievements(data, word.reviewedAt);
-  assert.deepEqual(totals.word, { current: 1, total: 1, studied: 1, today: 0, undated: 0 });
+  assert.deepEqual(totals.word, { current: 1, total: 1, studied: 1, today: 0, undated: 0, answers: 9 });
   assert.equal(totals.series.at(-1).word, 1);
 });
 
@@ -112,13 +112,21 @@ test('旧バックアップから初回習得を復元し、履歴に欠落が�
 test('教材追加や教材の掲載終了で集計が変わらず、学習履歴が空なら全件0になる', () => {
   const data = blank();
   const empty = summarizeAchievements(data, time(1));
-  assert.deepEqual(empty.word, { current: 0, total: 0, studied: 0, today: 0, undated: 0 });
+  assert.deepEqual(empty.word, { current: 0, total: 0, studied: 0, today: 0, undated: 0, answers: 0 });
   assert.deepEqual(empty.sentence, empty.word);
   assert.deepEqual([empty.answers, empty.days, empty.streak, empty.series.length], [0, 0, 0, 0]);
   const word = master(data, 'word', 'archived');
   const before = summarizeAchievements(data, word.reviewedAt);
   data.materials = { word: [{ id: 'new' }], sentence: [{ id: 'new' }] };
   assert.deepEqual(summarizeAchievements(data, word.reviewedAt), before);
+});
+
+test('累計解答数を桁数にかかわらず3桁区切りで表示する', () => {
+  const cases = [
+    [0, '0'], [999, '999'], [1000, '1,000'], [99999, '99,999'],
+    [100000, '100,000'], [1000000, '1,000,000'], [10000000, '10,000,000'],
+  ];
+  for (const [count, expected] of cases) assert.equal(formatNumber(count), expected);
 });
 
 test('投稿文には累計習得数、解答数、連続日数、集計日とアプリ名を含める', () => {
