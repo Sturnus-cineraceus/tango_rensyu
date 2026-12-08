@@ -1,6 +1,6 @@
 import { loadMaterials } from './materials.js';
 import { openDatabase, readData, restoreData, saveReview, saveSettings, validateBackup } from './storage.js';
-import { availableCards, defaultLimits, limits, localDay, ratings, shuffledCards, studyQueue, types } from './study.js';
+import { availableCards, dailyStudy, defaultLimits, limits, localDay, ratings, shuffledCards, studyQueue, types } from './study.js';
 import { dayOffset, weekStart, masteryInterval, summarizeAchievements } from './achievements.js';
 import { bindAchievementCharts } from './achievement-chart.js';
 import { bindShare, formatNumber } from './share.js';
@@ -13,7 +13,7 @@ import { bindMaterialIndexes } from './material-index.js';
 const $ = id => document.getElementById(id);
 const titles = { word: '単語練習', sentence: '英文和訳練習' };
 const ratingLabels = { again: '不正解', hard: '一部正解', good: '正解', easy: '簡単だった' };
-const modeLabels = { scheduled: '通常学習', free: '任意学習' };
+const modeLabels = { scheduled: '通常学習', free: '任意学習', today: '今日の復習' };
 const typeLabels = { word: '単語', sentence: '英文' };
 const units = { word: '語', sentence: '文' };
 const dateFormat = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long' });
@@ -100,11 +100,15 @@ function renderHome() {
   renderSummary($('home-achievements'), totals);
   renderWeek(displayedDay);
   for (const type of types) {
-    const { available, cards } = recordsFor(type, now);
+    const records = recordsFor(type, now);
+    const { available, cards } = records;
     const panel = document.querySelector(`.mode[data-type="${type}"]`);
     panel.querySelector('[data-count="new"]').textContent = formatNumber(available.newCount);
     panel.querySelector('[data-count="review"]').textContent = formatNumber(available.reviewCount);
-    panel.querySelector('[data-mode="scheduled"]').disabled = available.newCount + available.reviewCount === 0;
+    const button = panel.querySelector('[data-daily-study]');
+    const daily = dailyStudy(records, type);
+    button.textContent = modeLabels[daily.mode];
+    button.disabled = !daily.enabled;
     panel.querySelector('[data-mode="free"]').disabled = cards.length === 0;
   }
 }
@@ -345,13 +349,32 @@ function revealAnswer() {
   $('answer-title').focus();
 }
 
-async function start(type, mode) {
+function renderFinishedReview() {
+  const now = Date.now();
+  displayedDay = localDay(now);
+  const { type, mode } = $('finished').dataset;
+  const button = $('finished-today-review');
+  button.hidden = true;
+  if (mode === 'free') return;
+  const daily = dailyStudy(recordsFor(type, now), type);
+  button.hidden = daily.mode !== 'today' || !daily.enabled;
+}
+
+async function start(type, requestedMode) {
   await run(async () => {
     data = await readData(db);
-    const { cards, today, available } = recordsFor(type, Date.now());
-    const queue = mode === 'scheduled' ? studyQueue(available, type) : shuffledCards(cards);
+    const records = recordsFor(type, Date.now());
+    const { cards, today, available } = records;
+    const daily = requestedMode === 'free' ? undefined : dailyStudy(records, type);
+    const mode = requestedMode ?? daily.mode;
+    let queue = [];
+    if (mode === 'free') queue = shuffledCards(cards);
+    else if (daily.enabled && mode === daily.mode) {
+      queue = mode === 'scheduled' ? studyQueue(available, type) : shuffledCards(daily.reviewCards);
+    }
     if (queue.length === 0) {
-      renderHome();
+      if (page === 'finished') renderFinishedReview();
+      else renderHome();
       tell('出題できる問題がありません。');
       return;
     }
@@ -377,6 +400,8 @@ async function rate(rating) {
     }
     $('finished-summary').textContent = `${titles[type]}の${modeLabels[mode]}`;
     $('finished').dataset.type = type;
+    $('finished').dataset.mode = mode;
+    $('finished-today-review').hidden = true;
     session = undefined;
     show('finished');
     data = await readData(db);
@@ -392,6 +417,7 @@ async function rate(rating) {
       definition('今回新たに習得した英文', `${formatNumber(type === 'sentence' ? confirmedMasteries : 0)} 文`),
       ...totalsRows(summarizeAchievements(data)),
     );
+    renderFinishedReview();
   });
   buttons.forEach(button => { button.disabled = false; });
 }
@@ -409,6 +435,10 @@ function bind() {
   document.querySelectorAll('.mode [data-mode]').forEach(button => {
     button.addEventListener('click', () => start(button.closest('.mode').dataset.type, button.dataset.mode));
   });
+  document.querySelectorAll('[data-daily-study]').forEach(button => {
+    button.addEventListener('click', () => start(button.closest('.mode').dataset.type));
+  });
+  $('finished-today-review').addEventListener('click', () => start($('finished').dataset.type, 'today'));
   $('reveal').addEventListener('click', revealAnswer);
   if (canReadSentence) {
     $('read-sentence').addEventListener('click', toggleReading);
@@ -470,12 +500,13 @@ function bind() {
     });
   });
   function refreshPage() {
-    if (!['home', 'dashboard', 'achievements'].includes(page)) return;
+    if (!['home', 'dashboard', 'achievements', 'finished'].includes(page)) return;
     run(async () => {
       data = await readData(db);
       if (page === 'home') renderHome();
       if (page === 'dashboard') renderDashboard();
       if (page === 'achievements') await renderAchievements();
+      if (page === 'finished') renderFinishedReview();
     });
   }
   window.addEventListener('focus', refreshPage);
