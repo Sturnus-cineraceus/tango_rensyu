@@ -209,6 +209,7 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: 1re
 progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 
 #study .page-header h1, #finished-summary { color: var(--accent); }
+.question-row { display: flex; align-items: flex-start; gap: var(--gap); }
 #question {
   font-family: Georgia, Cambria, serif;
   font-size: clamp(1.6rem, 4vw, 2.4rem);
@@ -216,6 +217,16 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
   max-width: 64ch;
 }
 #study[data-type="word"] #question { font-size: clamp(2rem, 6vw, 3rem); }
+#read-sentence {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+#read-sentence:not([data-reading]) .stop-icon,
+#read-sentence[data-reading] .speaker-icon { display: none; }
 #reveal, #export, form button { justify-self: start; }
 #answer, .answer-section, #sentence-detail, .sentence-analysis { display: grid; gap: var(--gap); }
 .answer-section { padding-top: var(--gap); border-top: 1px solid var(--line); }

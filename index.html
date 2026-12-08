@@ -80,7 +80,17 @@
       <progress id="progress" aria-label="回答済みの問題数"></progress>
       <article class="panel">
         <p id="instruction" class="muted"></p>
-        <h2 id="question" lang="en" tabindex="-1"></h2>
+        <div class="question-row">
+          <h2 id="question" lang="en" tabindex="-1"></h2>
+          <button id="read-sentence" type="button" aria-label="英文を読み上げる" hidden>
+            <svg class="speaker-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="stop-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
         <button id="reveal" type="button" class="primary" aria-controls="answer" aria-expanded="false">答えを見る</button>
         <div id="answer" hidden>
           <section class="answer-section model-answer">
