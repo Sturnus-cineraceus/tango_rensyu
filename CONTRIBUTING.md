@@ -33,6 +33,15 @@ node scripts/validate-data.mjs
 node --test scripts/*.test.mjs
 ```
 
+### 動詞の和訳の編集
+
+`node scripts/edit_verbs.mjs count` で、優先学習フラグを問わず `VERB` の件数を確認する。
+`node scripts/edit_verbs.mjs extract --offset 0 --count 100` で、動詞だけを教材順に抽出する。開始位置は動詞一覧の先頭を0とし、省略時は先頭から100件を出力する。
+抽出結果はヘッダーなしのUTF-8 TSVで、各行に見出し語、品詞、和訳をこの順で記載する。
+
+変更する行だけを同じ3列のTSVとして `tmp/` に保存し、`node scripts/edit_verbs.mjs update tmp/verb-translations.tsv` を実行する。
+スクリプトは見出し語と品詞でカードを照合し、入力全体の検証に成功した場合に和訳を更新する。
+
 ## バージョンとリビジョン
 
 以下の3種類を独立して管理する。IndexedDBのスキーマやバックアップ形式のバージョンとは別である。
