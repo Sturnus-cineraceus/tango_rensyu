@@ -1,8 +1,9 @@
-import { defaultLimits, getDailyUsage, limits, localDay, ratings, types } from './study.js';
+import { defaultLimits, getDailyUsage, isScheduledAnswer, limits, localDay, ratings, types } from './study.js';
 import { evaluateReview, migrateProgress } from './achievements.js';
 
 const stores = ['progress', 'review_logs', 'settings'];
-const version = 3;
+const databaseVersion = 3;
+const backupVersion = 4;
 const positiveInteger = value => Number.isSafeInteger(value) && value > 0;
 const nonnegativeInteger = value => value === 0 || positiveInteger(value);
 const timestamp = value => positiveInteger(value) && Number.isFinite(new Date(value).getTime());
@@ -15,7 +16,7 @@ function calendarDay(value) {
 
 export function openDatabase() {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open('tango-rensyu', version);
+    const request = indexedDB.open('tango-rensyu', databaseVersion);
     request.onupgradeneeded = ({ oldVersion }) => {
       if (oldVersion < 1) {
         const db = request.result;
@@ -65,7 +66,7 @@ function transaction(db, names, mode, run) {
 
 export function readData(db) {
   return transaction(db, stores, 'readonly', (tx, done) => {
-    const data = { version };
+    const data = { version: backupVersion };
     for (const name of stores) {
       const request = tx.objectStore(name).getAll();
       request.onsuccess = () => { data[name] = request.result; };
@@ -89,25 +90,39 @@ export function saveReview(db, { type, cardId, rating, mode, day }, now = Date.n
     // Read and update the shared state under the same write lock across tabs.
     const current = progress.get([type, cardId]);
     function save(previous) {
-      const next = evaluateReview(previous, log);
+      // Today's review already has a scheduled answer for this card and day.
+      const next = mode === 'today' && rating !== 'again' ? previous : evaluateReview(previous, log);
       if (next !== previous) progress.put(next);
       logs.add(log);
-      if (previous?.firstMastered === undefined) done(next.firstMastered);
+      if (previous?.firstMastered === undefined) done(next?.firstMastered);
     }
     if (mode === 'free') {
       current.onsuccess = () => save(current.result);
       return;
     }
 
-    const settings = tx.objectStore('settings').get(type);
+    const changed = () => abort(new Error('出題状況が変わりました。ホームに戻り、学習を開始し直してください。'));
+    if (day !== log.day) {
+      changed();
+      return;
+    }
+    const settings = mode === 'scheduled' ? tx.objectStore('settings').get(type) : undefined;
     const dailyLogs = logs.index('day').getAll([type, log.day]);
     dailyLogs.onsuccess = () => {
       const previous = current.result;
+      if (mode === 'today') {
+        if (dailyLogs.result.some(row => isScheduledAnswer(row, type, log.day) && row.cardId === cardId)) {
+          save(previous);
+        } else {
+          changed();
+        }
+        return;
+      }
       const kind = previous ? 'review' : 'new';
       const effectiveLimits = settings.result ?? defaultLimits[type];
       const limit = effectiveLimits[kind === 'new' ? 'newLimit' : 'reviewLimit'];
-      if (day !== log.day || previous?.dueAt > now || getDailyUsage(dailyLogs.result)[kind] >= limit) {
-        abort(new Error('出題状況が変わりました。ホームに戻り、学習を開始し直してください。'));
+      if (previous?.dueAt > now || getDailyUsage(dailyLogs.result)[kind] >= limit) {
+        changed();
         return;
       }
       log.kind = kind;
@@ -136,18 +151,18 @@ export function validateBackup(data) {
   const validEvaluation = value => value && calendarDay(value.day) &&
     (value.outcome === 'again' && value.before === undefined ||
       value.outcome === 'advance' && (value.before === undefined || value.before === null || validSchedule(value.before)));
-  if (![1, 2, version].includes(data?.version) ||
+  if (![1, 2, 3, backupVersion].includes(data?.version) ||
       !valid('settings', row => types.includes(row.type) &&
         limits.every(limit => nonnegativeInteger(row[limit])), row => row.type) ||
       !valid('progress', row => hasCard(row) && timestamp(row.dueAt) &&
         row.dueAt > row.reviewedAt && validSchedule(row) &&
         (data.version === 1 || validMastery(row.firstMastered)) &&
-        (data.version !== version || validEvaluation(row.evaluation)),
+        (data.version < 3 || validEvaluation(row.evaluation)),
         row => JSON.stringify([row.type, row.cardId])) ||
       !valid('review_logs', row => hasCard(row) && positiveInteger(row.id) &&
         ratings.includes(row.rating) && calendarDay(row.day) &&
-        (row.mode === 'free' && row.kind === undefined ||
-          row.mode === 'scheduled' && ['new', 'review'].includes(row.kind)), row => row.id)) {
+        (row.mode === 'scheduled' ? ['new', 'review'].includes(row.kind) :
+          row.kind === undefined && (row.mode === 'free' || data.version >= 4 && row.mode === 'today')), row => row.id)) {
     throw new Error('対応していない形式か、学習データに不整合があります。');
   }
   // Keep only fields defined by this version of the backup format.
@@ -156,7 +171,7 @@ export function validateBackup(data) {
     if (data.version >= 2 && firstMastered !== undefined) {
       row.firstMastered = firstMastered && { reviewedAt: firstMastered.reviewedAt, day: firstMastered.day };
     }
-    if (data.version === version) {
+    if (data.version >= 3) {
       const { day, outcome, before } = evaluation;
       row.evaluation = { day, outcome };
       if (before !== undefined) {
@@ -165,9 +180,9 @@ export function validateBackup(data) {
     }
     return row;
   });
-  if (data.version < version) progress = migrateProgress(progress, data.review_logs, data.version);
+  if (data.version < 3) progress = migrateProgress(progress, data.review_logs, data.version);
   return {
-    version,
+    version: backupVersion,
     settings: data.settings.map(({ type, newLimit, reviewLimit }) => ({ type, newLimit, reviewLimit })),
     progress,
     review_logs: data.review_logs.map(({ id, type, cardId, reviewedAt, day, rating, mode, kind }) =>

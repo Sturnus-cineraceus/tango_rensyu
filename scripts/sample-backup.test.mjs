@@ -12,7 +12,7 @@ test('sample backup matches its learning history and existing materials', async 
   const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url)));
   const data = await read('../samples/learning-backup.json');
   const migrated = validateBackup(data);
-  assert.equal(migrated.version, 3);
+  assert.equal(migrated.version, 4);
   assert.deepEqual(validateBackup(migrated), migrated);
   assert.deepEqual(migrated.review_logs, data.review_logs);
   assert.deepEqual(migrated.settings, data.settings);

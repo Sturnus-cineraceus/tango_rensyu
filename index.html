@@ -42,7 +42,7 @@
             <div><dt>復習</dt><dd data-count="review"></dd></div>
           </dl>
           <div class="actions">
-            <button type="button" class="primary" data-mode="scheduled">通常学習</button>
+            <button type="button" class="primary" data-daily-study>通常学習</button>
             <button type="button" data-mode="free">任意学習</button>
           </div>
         </article>
@@ -56,7 +56,7 @@
             <div><dt>復習</dt><dd data-count="review"></dd></div>
           </dl>
           <div class="actions">
-            <button type="button" class="primary" data-mode="scheduled">通常学習</button>
+            <button type="button" class="primary" data-daily-study>通常学習</button>
             <button type="button" data-mode="free">任意学習</button>
           </div>
         </article>
@@ -119,6 +119,7 @@
         <p id="finished-summary"></p>
         <dl id="finished-stats" class="stats"></dl>
         <div class="actions">
+          <button type="button" id="finished-today-review" hidden>今日の復習</button>
           <button type="button" class="primary" data-page="achievements">習熟度を見る</button>
           <button type="button" data-page="home">ホームに戻る</button>
         </div>
@@ -128,7 +129,7 @@
     <section id="dashboard" class="page" hidden>
       <div class="page-header">
         <h1 tabindex="-1">学習記録</h1>
-        <p class="muted">回答数と評価の分布には、通常学習と任意学習の自己評価を含みます。</p>
+        <p class="muted">回答数と評価の分布には、通常学習、任意学習、今日の復習の自己評価を含みます。</p>
       </div>
       <dl id="dashboard-achievements" class="summary"></dl>
       <div id="dashboard-content" class="columns"></div>
