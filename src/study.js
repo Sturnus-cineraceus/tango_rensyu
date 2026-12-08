@@ -65,6 +65,19 @@ export function shuffledCards(cards) {
   return shuffled;
 }
 
+export function isScheduledAnswer(log, type, day) {
+  return log.mode === 'scheduled' && log.type === type && log.day === day;
+}
+
+export function dailyStudy({ cards, logs, today, available }, type) {
+  if (available.newCount + available.reviewCount > 0) {
+    return { mode: 'scheduled', enabled: true };
+  }
+  const ids = new Set(logs.filter(log => isScheduledAnswer(log, type, today)).map(log => log.cardId));
+  const reviewCards = cards.filter(card => ids.has(card.id));
+  return { mode: 'today', enabled: reviewCards.length > 0, reviewCards };
+}
+
 export function studyQueue({ fresh, due, newCount, reviewCount }, type) {
   const newCandidates = type === 'word' && newCount > 0 ? shuffledCards(fresh) : fresh;
   const newCards = newCandidates.slice(0, newCount).reverse();

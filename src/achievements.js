@@ -112,7 +112,7 @@ export function summarizeAchievements({ progress, review_logs: logs }, now = Dat
   const isCurrent = row => !currentIds || currentIds[row.type].has(row.cardId);
   const byDay = new Map();
   for (const log of logs) {
-    if (isCurrent(log)) studied[log.type].add(log.cardId);
+    if (log.mode !== 'today' && isCurrent(log)) studied[log.type].add(log.cardId);
   }
   for (const row of progress) {
     const count = byType[row.type];
