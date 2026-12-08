@@ -57,7 +57,7 @@ test('同日の不正解は正解前の状態から計算し、その日に初�
 
   const logs = [{ ...passing, kind: 'review' }, failure];
   const totals = summarizeAchievements({ progress: [failed], review_logs: logs }, failure.reviewedAt);
-  assert.deepEqual(totals.word, { current: 0, total: 0, studied: 1, today: 0, undated: 0 });
+  assert.deepEqual(totals.word, { current: 0, total: 0, studied: 1, today: 0, undated: 0, answers: 2 });
   assert.equal(totals.answers, 2);
   assert.equal(totals.series.length, 0);
   assert.match(shareText(totals), /習得単語数：0語\n習得英文数：0文\n累計解答数：2回/);

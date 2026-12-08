@@ -98,6 +98,9 @@ function renderHome() {
   $('study-day').dateTime = displayedDay;
   $('study-day').textContent = dateFormat.format(now);
   renderSummary($('home-achievements'), totals);
+  $('home-answer-totals').replaceChildren(...types.map(type =>
+    metric(`${typeLabels[type]}の累計解答数`, totals[type].answers, '回', type),
+  ));
   renderWeek(displayedDay);
   for (const type of types) {
     const records = recordsFor(type, now);
@@ -145,18 +148,21 @@ function totalsRows({ word, sentence }) {
   ];
 }
 
+function metric(label, value, unit, type) {
+  const row = definition(label);
+  if (type) row.dataset.type = type;
+  row.lastChild.append(element('strong', formatNumber(value)), element('span', unit, 'metric-unit'));
+  return row;
+}
+
 function renderSummary(list, totals) {
   const rows = types.map(type => {
     const { total, today } = totals[type];
-    const row = definition(`累計習得${typeLabels[type]}`);
-    row.dataset.type = type;
-    row.lastChild.append(element('strong', formatNumber(total)), element('span', units[type], 'metric-unit'));
+    const row = metric(`累計習得${typeLabels[type]}`, total, units[type], type);
     row.lastChild.append(element('small', `今日 +${formatNumber(today)}${units[type]}`, 'metric-note'));
     return row;
   });
-  const streak = definition('連続学習');
-  streak.lastChild.append(element('strong', formatNumber(totals.streak)), element('span', '日', 'metric-unit'));
-  list.replaceChildren(...rows, streak);
+  list.replaceChildren(...rows, metric('連続学習', totals.streak, '日'));
 }
 
 async function renderAchievements() {
@@ -193,7 +199,7 @@ function renderDashboard() {
   renderSummary($('dashboard-achievements'), totals);
   const panels = types.map(type => {
     const { cards, logs, today, available } = recordsFor(type, now);
-    const { studied } = totals[type];
+    const { studied, answers } = totals[type];
     const todayCount = logs.filter(log => log.day === today).length;
     const panel = element('article', undefined, 'panel');
     panel.dataset.type = type;
@@ -201,7 +207,7 @@ function renderDashboard() {
     stats.append(definition('教材総数', formatNumber(cards.length)), definition('学習済み', formatNumber(studied)),
       definition('未学習', formatNumber(cards.length - studied)), definition('今日の回答', formatNumber(todayCount)),
       definition('今日の通常学習の残り（新規 / 復習）', `${formatNumber(available.newCount)} / ${formatNumber(available.reviewCount)}`),
-      definition('累計回答', formatNumber(logs.length)));
+      definition('累計回答', formatNumber(answers)));
     const distribution = element('dl', undefined, 'distribution');
     const counts = Object.fromEntries(ratings.map(rating => [rating, 0]));
     for (const log of logs) counts[log.rating]++;
@@ -210,13 +216,13 @@ function renderDashboard() {
       const bar = element('span', undefined, 'distribution-track');
       bar.setAttribute('aria-hidden', 'true');
       const fill = element('span');
-      fill.style.width = `${100 * counts[rating] / (logs.length || 1)}%`;
+      fill.style.width = `${100 * counts[rating] / (answers || 1)}%`;
       bar.append(fill);
       row.lastChild.append(bar);
       distribution.append(row);
     }
     panel.append(element('h2', titles[type]), stats, element('h3', '自己評価の分布（累計）'),
-      logs.length ? distribution : element('p', 'まだ回答がありません。', 'muted'));
+      answers ? distribution : element('p', 'まだ回答がありません。', 'muted'));
     return panel;
   });
   $('dashboard-content').replaceChildren(...panels);
