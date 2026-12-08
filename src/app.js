@@ -30,6 +30,9 @@ let busy = false;
 let persistenceRequested = false;
 let pendingHistory;
 const regularPages = ['home', 'dashboard', 'achievements', 'settings', 'word-index', 'sentence-index'];
+const speech = window.speechSynthesis;
+const canReadSentence = !!speech && typeof window.SpeechSynthesisUtterance === 'function';
+let reading;
 
 function tell(message, error = false) {
   $('notice').textContent = message;
@@ -62,6 +65,7 @@ async function run(action) {
 }
 
 function show(name, moveFocus = true, record = true) {
+  if (name !== 'study') stopReading();
   if (record && name !== page && !pendingHistory) {
     history.pushState({ tangoPage: name }, '');
   }
@@ -263,7 +267,38 @@ function restoreHistory(state) {
   return navigate(name, false, state?.indexPage);
 }
 
+function setReading(utterance) {
+  reading = utterance;
+  const button = $('read-sentence');
+  button.toggleAttribute('data-reading', !!reading);
+  button.setAttribute('aria-label', reading ? '英文の読み上げを停止する' : '英文を読み上げる');
+}
+
+function stopReading() {
+  if (!reading) return;
+  setReading(null);
+  speech.cancel();
+}
+
+function toggleReading() {
+  if (reading) {
+    stopReading();
+    return;
+  }
+  if (busy || page !== 'study' || $('read-sentence').hidden) return;
+
+  const utterance = new window.SpeechSynthesisUtterance($('question').textContent);
+  utterance.lang = 'en-US';
+  utterance.rate = 1;
+  utterance.onend = utterance.onerror = () => {
+    if (reading === utterance) setReading(null);
+  };
+  setReading(utterance);
+  speech.speak(utterance);
+}
+
 function renderQuestion() {
+  stopReading();
   const { type, mode, queue, position } = session;
   const card = queue[position];
   $('study').dataset.type = type;
@@ -277,6 +312,7 @@ function renderQuestion() {
   $('instruction').textContent = type === 'word' ?
     '次の英単語の意味を思い出してください。' : '次の英文を日本語に訳してください。';
   $('question').textContent = type === 'word' ? card.word : card.sentence;
+  $('read-sentence').hidden = type !== 'sentence' || !canReadSentence;
   show('study', false);
   $('question').focus();
 }
@@ -374,6 +410,13 @@ function bind() {
     button.addEventListener('click', () => start(button.closest('.mode').dataset.type, button.dataset.mode));
   });
   $('reveal').addEventListener('click', revealAnswer);
+  if (canReadSentence) {
+    $('read-sentence').addEventListener('click', toggleReading);
+    window.addEventListener('pagehide', stopReading);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopReading();
+    });
+  }
   $('ratings').replaceChildren(...ratings.map(rating => {
     const button = element('button', ratingLabels[rating]);
     button.type = 'button';
