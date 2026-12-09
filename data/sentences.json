@@ -2298,5 +2298,1227 @@
       "w002098": "friends",
       "w002180": "moved"
     }
+  },
+  {
+    "id": "s000031",
+    "level": "university_entrance",
+    "word_ids": [
+      "w006410",
+      "w002001",
+      "w004301",
+      "w002072"
+    ],
+    "sentence": "Forty is more than thirty.",
+    "translation": "40は30より大きい。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "Forty",
+        "start": 0,
+        "end": 5
+      },
+      {
+        "role": "V",
+        "label": "is",
+        "start": 6,
+        "end": 8
+      },
+      {
+        "role": "C",
+        "label": "more than thirty",
+        "start": 9,
+        "end": 25
+      }
+    ],
+    "grammar": [
+      {
+        "point": "more than thirty",
+        "description": "more than は「～より多い」を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "comparison"
+    ],
+    "explanation": "more than は「～より多い」を表す。",
+    "word_forms": {
+      "w002001": "is"
+    }
+  },
+  {
+    "id": "s000032",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000569",
+      "w001474",
+      "w003339",
+      "w002021",
+      "w002419"
+    ],
+    "sentence": "Please refer to the chart when you answer.",
+    "translation": "答えるときは、その図を参照してください。",
+    "structure": [
+      {
+        "role": "V",
+        "label": "Please refer to",
+        "start": 0,
+        "end": 15
+      },
+      {
+        "role": "O",
+        "label": "the chart",
+        "start": 16,
+        "end": 25
+      },
+      {
+        "role": "M",
+        "label": "when you answer",
+        "start": 26,
+        "end": 41,
+        "children": [
+          {
+            "role": "M",
+            "label": "when",
+            "start": 26,
+            "end": 30
+          },
+          {
+            "role": "S",
+            "label": "you",
+            "start": 31,
+            "end": 34
+          },
+          {
+            "role": "V",
+            "label": "answer",
+            "start": 35,
+            "end": 41
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "when you answer",
+        "description": "when は「～するとき」という時を表す節を導く。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "when は「～するとき」という時を表す節を導く。"
+  },
+  {
+    "id": "s000033",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002128",
+      "w003274",
+      "w003190",
+      "w002004"
+    ],
+    "word_forms": {
+      "w002128": "plays"
+    },
+    "sentence": "She plays the piano to relax.",
+    "translation": "彼女はくつろぐためにピアノを弾く。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "She",
+        "start": 0,
+        "end": 3
+      },
+      {
+        "role": "V",
+        "label": "plays",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "role": "O",
+        "label": "the piano",
+        "start": 10,
+        "end": 19
+      },
+      {
+        "role": "M",
+        "label": "to relax",
+        "start": 20,
+        "end": 28
+      }
+    ],
+    "grammar": [
+      {
+        "point": "to relax",
+        "description": "to 不定詞が目的を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "to 不定詞が目的を表す。"
+  },
+  {
+    "id": "s000034",
+    "level": "university_entrance",
+    "word_ids": [
+      "w003541",
+      "w000800",
+      "w002262"
+    ],
+    "sentence": "The senior editor checked the article before it went online.",
+    "translation": "上級編集者は、その記事が公開される前に確認した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "The senior editor",
+        "start": 0,
+        "end": 17
+      },
+      {
+        "role": "V",
+        "label": "checked",
+        "start": 18,
+        "end": 25
+      },
+      {
+        "role": "O",
+        "label": "the article",
+        "start": 26,
+        "end": 37
+      },
+      {
+        "role": "M",
+        "label": "before it went online",
+        "start": 38,
+        "end": 59,
+        "children": [
+          {
+            "role": "M",
+            "label": "before",
+            "start": 38,
+            "end": 44
+          },
+          {
+            "role": "S",
+            "label": "it",
+            "start": 45,
+            "end": 47
+          },
+          {
+            "role": "V",
+            "label": "went",
+            "start": 48,
+            "end": 52
+          },
+          {
+            "role": "C",
+            "label": "online",
+            "start": 53,
+            "end": 59
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "before it went online",
+        "description": "before は「～する前に」という時を表す節を導く。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "before は「～する前に」という時を表す節を導く。"
+  },
+  {
+    "id": "s000035",
+    "level": "university_entrance",
+    "word_ids": [
+      "w001404",
+      "w002001",
+      "w003863",
+      "w002010",
+      "w002199"
+    ],
+    "sentence": "Apparently, the key was left on the table.",
+    "translation": "どうやら鍵はテーブルの上に置き忘れられたようだ。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "Apparently",
+        "start": 0,
+        "end": 10
+      },
+      {
+        "role": "S",
+        "label": "the key",
+        "start": 12,
+        "end": 19
+      },
+      {
+        "role": "V",
+        "label": "was left",
+        "start": 20,
+        "end": 28
+      },
+      {
+        "role": "M",
+        "label": "on the table",
+        "start": 29,
+        "end": 41
+      }
+    ],
+    "grammar": [
+      {
+        "point": "was left",
+        "description": "be 動詞と過去分詞による受動態である。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "be 動詞と過去分詞による受動態である。",
+    "word_forms": {
+      "w002001": "was"
+    }
+  },
+  {
+    "id": "s000036",
+    "level": "university_entrance",
+    "word_ids": [
+      "w006437",
+      "w003228",
+      "w002130",
+      "w002001",
+      "w002006",
+      "w002389",
+      "w002622"
+    ],
+    "sentence": "Clean water is fundamental to human health.",
+    "translation": "きれいな水は人間の健康にとって基本的に重要だ。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "Clean water",
+        "start": 0,
+        "end": 11
+      },
+      {
+        "role": "V",
+        "label": "is",
+        "start": 12,
+        "end": 14
+      },
+      {
+        "role": "C",
+        "label": "fundamental to human health",
+        "start": 15,
+        "end": 42
+      }
+    ],
+    "grammar": [
+      {
+        "point": "fundamental to human health",
+        "description": "fundamental to は「～にとって基本的に重要な」を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "complement"
+    ],
+    "explanation": "fundamental to は「～にとって基本的に重要な」を表す。",
+    "word_forms": {
+      "w002001": "is"
+    }
+  },
+  {
+    "id": "s000037",
+    "level": "university_entrance",
+    "word_ids": [
+      "w003034",
+      "w002833",
+      "w002040",
+      "w002700"
+    ],
+    "sentence": "The sky became more and more cloudy as evening approached.",
+    "translation": "夕方が近づくにつれて、空はますます曇ってきた。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "The sky",
+        "start": 0,
+        "end": 7
+      },
+      {
+        "role": "V",
+        "label": "became",
+        "start": 8,
+        "end": 14
+      },
+      {
+        "role": "C",
+        "label": "more and more cloudy",
+        "start": 15,
+        "end": 35
+      },
+      {
+        "role": "M",
+        "label": "as evening approached",
+        "start": 36,
+        "end": 57,
+        "children": [
+          {
+            "role": "M",
+            "label": "as",
+            "start": 36,
+            "end": 38
+          },
+          {
+            "role": "S",
+            "label": "evening",
+            "start": 39,
+            "end": 46
+          },
+          {
+            "role": "V",
+            "label": "approached",
+            "start": 47,
+            "end": 57
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "more and more cloudy",
+        "description": "more and more は形容詞を修飾し、変化が進むことを表す。"
+      }
+    ],
+    "grammar_tags": [
+      "comparison"
+    ],
+    "explanation": "more and more は形容詞を修飾し、変化が進むことを表す。"
+  },
+  {
+    "id": "s000038",
+    "level": "university_entrance",
+    "word_ids": [
+      "w004334",
+      "w002547",
+      "w002006",
+      "w002449",
+      "w002064",
+      "w002001",
+      "w003344"
+    ],
+    "word_forms": {
+      "w004334": "accompanied",
+      "w002001": "was"
+    },
+    "sentence": "Her brother accompanied her to the station because it was dark.",
+    "translation": "暗かったので、彼女の兄は駅まで彼女に同行した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "Her brother",
+        "start": 0,
+        "end": 11
+      },
+      {
+        "role": "V",
+        "label": "accompanied",
+        "start": 12,
+        "end": 23
+      },
+      {
+        "role": "O",
+        "label": "her",
+        "start": 24,
+        "end": 27
+      },
+      {
+        "role": "M",
+        "label": "to the station",
+        "start": 28,
+        "end": 42
+      },
+      {
+        "role": "M",
+        "label": "because it was dark",
+        "start": 43,
+        "end": 62,
+        "children": [
+          {
+            "role": "M",
+            "label": "because",
+            "start": 43,
+            "end": 50
+          },
+          {
+            "role": "S",
+            "label": "it",
+            "start": 51,
+            "end": 53
+          },
+          {
+            "role": "V",
+            "label": "was",
+            "start": 54,
+            "end": 57
+          },
+          {
+            "role": "C",
+            "label": "dark",
+            "start": 58,
+            "end": 62
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "because it was dark",
+        "description": "because は理由を表す節を導く。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "because は理由を表す節を導く。"
+  },
+  {
+    "id": "s000039",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002956",
+      "w002003",
+      "w002436",
+      "w002001",
+      "w002373"
+    ],
+    "sentence": "The growth of the tree was slower than we expected.",
+    "translation": "その木の成長は私たちが予想したより遅かった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "The growth of the tree",
+        "start": 0,
+        "end": 22
+      },
+      {
+        "role": "V",
+        "label": "was",
+        "start": 23,
+        "end": 26
+      },
+      {
+        "role": "C",
+        "label": "slower than we expected",
+        "start": 27,
+        "end": 50
+      }
+    ],
+    "grammar": [
+      {
+        "point": "slower than we expected",
+        "description": "比較級と than を使い、予想との比較を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "comparison"
+    ],
+    "explanation": "比較級と than を使い、予想との比較を表す。",
+    "word_forms": {
+      "w002001": "was"
+    }
+  },
+  {
+    "id": "s000040",
+    "level": "university_entrance",
+    "word_ids": [
+      "w001265",
+      "w002394"
+    ],
+    "word_forms": {
+      "w001265": "recovered"
+    },
+    "sentence": "He recovered his strength after he rested.",
+    "translation": "彼は休んだ後、体力を取り戻した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "He",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "role": "V",
+        "label": "recovered",
+        "start": 3,
+        "end": 12
+      },
+      {
+        "role": "O",
+        "label": "his strength",
+        "start": 13,
+        "end": 25
+      },
+      {
+        "role": "M",
+        "label": "after he rested",
+        "start": 26,
+        "end": 41,
+        "children": [
+          {
+            "role": "M",
+            "label": "after",
+            "start": 26,
+            "end": 31
+          },
+          {
+            "role": "S",
+            "label": "he",
+            "start": 32,
+            "end": 34
+          },
+          {
+            "role": "V",
+            "label": "rested",
+            "start": 35,
+            "end": 41
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "after he rested",
+        "description": "after は「～した後に」という時を表す節を導く。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "after は「～した後に」という時を表す節を導く。"
+  },
+  {
+    "id": "s000041",
+    "level": "university_entrance",
+    "word_ids": [
+      "w007905",
+      "w002503",
+      "w002182",
+      "w002068"
+    ],
+    "sentence": "The donation helped the library buy new books.",
+    "translation": "その寄付金は図書館が新しい本を買う助けになった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "The donation",
+        "start": 0,
+        "end": 12
+      },
+      {
+        "role": "V",
+        "label": "helped",
+        "start": 13,
+        "end": 19
+      },
+      {
+        "role": "O",
+        "label": "the library",
+        "start": 20,
+        "end": 31
+      },
+      {
+        "role": "C",
+        "label": "buy new books",
+        "start": 32,
+        "end": 45
+      }
+    ],
+    "grammar": [
+      {
+        "point": "helped the library buy",
+        "description": "help O do は「Oが～するのを助ける」を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "help O do は「Oが～するのを助ける」を表す。"
+  },
+  {
+    "id": "s000042",
+    "level": "university_entrance",
+    "word_ids": [
+      "w004328",
+      "w002001",
+      "w002011",
+      "w002299",
+      "w002142",
+      "w002453"
+    ],
+    "sentence": "Her greatest worry was that the train might be late.",
+    "translation": "彼女の最大の心配は、列車が遅れるかもしれないことだった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "Her greatest worry",
+        "start": 0,
+        "end": 18
+      },
+      {
+        "role": "V",
+        "label": "was",
+        "start": 19,
+        "end": 22
+      },
+      {
+        "role": "C",
+        "label": "that the train might be late",
+        "start": 23,
+        "end": 51,
+        "children": [
+          {
+            "role": "M",
+            "label": "that",
+            "start": 23,
+            "end": 27
+          },
+          {
+            "role": "S",
+            "label": "the train",
+            "start": 28,
+            "end": 37
+          },
+          {
+            "role": "V",
+            "label": "might be",
+            "start": 38,
+            "end": 46
+          },
+          {
+            "role": "C",
+            "label": "late",
+            "start": 47,
+            "end": 51
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "that the train might be late",
+        "description": "that 節が補語となり、心配の内容を示す。"
+      }
+    ],
+    "grammar_tags": [
+      "that_clause"
+    ],
+    "explanation": "that 節が補語となり、心配の内容を示す。",
+    "word_forms": {
+      "w002001": "was"
+    }
+  },
+  {
+    "id": "s000043",
+    "level": "university_entrance",
+    "word_ids": [
+      "w005343",
+      "w002086",
+      "w004024",
+      "w002047",
+      "w002015",
+      "w000043"
+    ],
+    "sentence": "The old bridge is no more, but its stones remain.",
+    "translation": "古い橋はもはや存在しないが、その石は残っている。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "The old bridge",
+        "start": 0,
+        "end": 14
+      },
+      {
+        "role": "V",
+        "label": "is",
+        "start": 15,
+        "end": 17
+      },
+      {
+        "role": "C",
+        "label": "no more",
+        "start": 18,
+        "end": 25
+      },
+      {
+        "role": "M",
+        "label": "but its stones remain",
+        "start": 27,
+        "end": 48
+      }
+    ],
+    "grammar": [
+      {
+        "point": "is no more",
+        "description": "be no more は「もはや存在しない」を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "complement"
+    ],
+    "explanation": "be no more は「もはや存在しない」を表す。",
+    "word_forms": {
+      "w002047": "is"
+    }
+  },
+  {
+    "id": "s000044",
+    "level": "university_entrance",
+    "word_ids": [
+      "w003190",
+      "w002020",
+      "w002132",
+      "w002083",
+      "w002143"
+    ],
+    "sentence": "I relax by listening to music after work.",
+    "translation": "私は仕事の後、音楽を聴いてくつろぐ。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "I",
+        "start": 0,
+        "end": 1
+      },
+      {
+        "role": "V",
+        "label": "relax",
+        "start": 2,
+        "end": 7
+      },
+      {
+        "role": "M",
+        "label": "by listening to music",
+        "start": 8,
+        "end": 29
+      },
+      {
+        "role": "M",
+        "label": "after work",
+        "start": 30,
+        "end": 40
+      }
+    ],
+    "grammar": [
+      {
+        "point": "by listening to music",
+        "description": "by の後に動名詞を置き、手段を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "by の後に動名詞を置き、手段を表す。"
+  },
+  {
+    "id": "s000045",
+    "level": "university_entrance",
+    "word_ids": [
+      "w001989",
+      "w002001",
+      "w002003",
+      "w002004",
+      "w002718",
+      "w002048",
+      "w002210"
+    ],
+    "sentence": "It was sensible of her to save some money.",
+    "translation": "彼女がお金を少し貯めたのは分別のあることだった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "It",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "role": "V",
+        "label": "was",
+        "start": 3,
+        "end": 6
+      },
+      {
+        "role": "C",
+        "label": "sensible",
+        "start": 7,
+        "end": 15
+      },
+      {
+        "role": "M",
+        "label": "of her",
+        "start": 16,
+        "end": 22
+      },
+      {
+        "role": "S",
+        "label": "to save some money",
+        "start": 23,
+        "end": 41
+      }
+    ],
+    "grammar": [
+      {
+        "point": "It was sensible of her to save",
+        "description": "形式主語 It が、不定詞で表す内容を受ける。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "形式主語 It が、不定詞で表す内容を受ける。",
+    "word_forms": {
+      "w002001": "was"
+    }
+  },
+  {
+    "id": "s000046",
+    "level": "university_entrance",
+    "word_ids": [
+      "w003075",
+      "w002006",
+      "w000042",
+      "w002262"
+    ],
+    "sentence": "Connect the cable to the device before you turn it on.",
+    "translation": "電源を入れる前に、ケーブルを機器につないでください。",
+    "structure": [
+      {
+        "role": "V",
+        "label": "Connect",
+        "start": 0,
+        "end": 7
+      },
+      {
+        "role": "O",
+        "label": "the cable",
+        "start": 8,
+        "end": 17
+      },
+      {
+        "role": "M",
+        "label": "to the device",
+        "start": 18,
+        "end": 31
+      },
+      {
+        "role": "M",
+        "label": "before you turn it on",
+        "start": 32,
+        "end": 53,
+        "children": [
+          {
+            "role": "M",
+            "label": "before",
+            "start": 32,
+            "end": 38
+          },
+          {
+            "role": "S",
+            "label": "you",
+            "start": 39,
+            "end": 42
+          },
+          {
+            "role": "V",
+            "label": "turn",
+            "start": 43,
+            "end": 47
+          },
+          {
+            "role": "O",
+            "label": "it",
+            "start": 48,
+            "end": 50
+          },
+          {
+            "role": "M",
+            "label": "on",
+            "start": 51,
+            "end": 53
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "Connect the cable to the device",
+        "description": "connect A to B は「AをBにつなぐ」を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "connect A to B は「AをBにつなぐ」を表す。"
+  },
+  {
+    "id": "s000047",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002808",
+      "w002394"
+    ],
+    "sentence": "We had dinner after the guests arrived.",
+    "translation": "客が到着した後、私たちは夕食をとった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "We",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "role": "V",
+        "label": "had",
+        "start": 3,
+        "end": 6
+      },
+      {
+        "role": "O",
+        "label": "dinner",
+        "start": 7,
+        "end": 13
+      },
+      {
+        "role": "M",
+        "label": "after the guests arrived",
+        "start": 14,
+        "end": 38,
+        "children": [
+          {
+            "role": "M",
+            "label": "after",
+            "start": 14,
+            "end": 19
+          },
+          {
+            "role": "S",
+            "label": "the guests",
+            "start": 20,
+            "end": 30
+          },
+          {
+            "role": "V",
+            "label": "arrived",
+            "start": 31,
+            "end": 38
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "after the guests arrived",
+        "description": "after が導く節は、主節の出来事の時を示す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "after が導く節は、主節の出来事の時を示す。"
+  },
+  {
+    "id": "s000048",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002865",
+      "w002644",
+      "w002315",
+      "w002001",
+      "w002020",
+      "w003134"
+    ],
+    "sentence": "The letter inside the box was written by my aunt.",
+    "translation": "箱の中の手紙は私のおばが書いたものだった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "The letter inside the box",
+        "start": 0,
+        "end": 25
+      },
+      {
+        "role": "V",
+        "label": "was written",
+        "start": 26,
+        "end": 37
+      },
+      {
+        "role": "M",
+        "label": "by my aunt",
+        "start": 38,
+        "end": 48
+      }
+    ],
+    "grammar": [
+      {
+        "point": "was written by my aunt",
+        "description": "受動態で手紙を書いた人を by で示す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "受動態で手紙を書いた人を by で示す。",
+    "word_forms": {
+      "w002001": "was"
+    }
+  },
+  {
+    "id": "s000049",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002461",
+      "w002028",
+      "w002145",
+      "w002005",
+      "w002042",
+      "w002013",
+      "w002023"
+    ],
+    "sentence": "I will call you in the afternoon if I have time.",
+    "translation": "時間があれば、午後にあなたに電話します。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "I",
+        "start": 0,
+        "end": 1
+      },
+      {
+        "role": "V",
+        "label": "will call",
+        "start": 2,
+        "end": 11
+      },
+      {
+        "role": "O",
+        "label": "you",
+        "start": 12,
+        "end": 15
+      },
+      {
+        "role": "M",
+        "label": "in the afternoon",
+        "start": 16,
+        "end": 32
+      },
+      {
+        "role": "M",
+        "label": "if I have time",
+        "start": 33,
+        "end": 47,
+        "children": [
+          {
+            "role": "M",
+            "label": "if",
+            "start": 33,
+            "end": 35
+          },
+          {
+            "role": "S",
+            "label": "I",
+            "start": 36,
+            "end": 37
+          },
+          {
+            "role": "V",
+            "label": "have",
+            "start": 38,
+            "end": 42
+          },
+          {
+            "role": "O",
+            "label": "time",
+            "start": 43,
+            "end": 47
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "if I have time",
+        "description": "if が導く条件節では、未来のことにも現在形を使う。"
+      }
+    ],
+    "grammar_tags": [
+      "condition"
+    ],
+    "explanation": "if が導く条件節では、未来のことにも現在形を使う。"
+  },
+  {
+    "id": "s000050",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002990",
+      "w002001",
+      "w003644",
+      "w002665",
+      "w002004",
+      "w002364"
+    ],
+    "sentence": "The backpack that she chose was light enough to carry.",
+    "translation": "彼女が選んだリュックサックは、持ち運ぶのに十分軽かった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "The backpack that she chose",
+        "start": 0,
+        "end": 27,
+        "children": [
+          {
+            "role": "S",
+            "label": "The backpack",
+            "start": 0,
+            "end": 12
+          },
+          {
+            "role": "M",
+            "label": "that she chose",
+            "start": 13,
+            "end": 27
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "was",
+        "start": 28,
+        "end": 31
+      },
+      {
+        "role": "C",
+        "label": "light enough to carry",
+        "start": 32,
+        "end": 53
+      }
+    ],
+    "grammar": [
+      {
+        "point": "that she chose",
+        "description": "関係代名詞 that が導く節が backpack を修飾する。"
+      }
+    ],
+    "grammar_tags": [
+      "relative_clause"
+    ],
+    "explanation": "関係代名詞 that が導く節が backpack を修飾する。",
+    "word_forms": {
+      "w002001": "was"
+    }
   }
 ]
