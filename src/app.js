@@ -364,7 +364,7 @@ function bind() {
   renderShare = bindShare($('achievement-share'));
   renderCharts = bindAchievementCharts($('achievement-chart'), $('weekly-chart'));
   renderIndexes = bindMaterialIndexes(materials, indexPage => {
-    history.replaceState({ tangoPage: page, indexPage }, '');
+    history.pushState({ tangoPage: page, indexPage }, '');
   });
   document.querySelectorAll('[data-page]').forEach(button => {
     button.disabled = false;
