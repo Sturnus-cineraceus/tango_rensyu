@@ -29,6 +29,15 @@
         <h1 tabindex="-1">今日の学習</h1>
         <p class="muted">学習日 <time id="study-day"></time></p>
       </div>
+      <div id="backup-reminder-status" class="sr-only" role="status"></div>
+      <aside id="backup-reminder" class="panel backup-reminder" aria-labelledby="backup-reminder-title" hidden>
+        <h2 id="backup-reminder-title">定期的なバックアップのおすすめ</h2>
+        <p>学習データはお使いのブラウザ内に保存されています。データの消失に備えて、定期的なバックアップをおすすめします。</p>
+        <div class="actions">
+          <button id="backup-reminder-go" class="primary" type="button">バックアップへ</button>
+          <button id="backup-reminder-close" type="button">閉じる</button>
+        </div>
+      </aside>
       <dl id="home-achievements" class="summary"></dl>
       <dl id="home-answer-totals" class="summary answer-totals"></dl>
       <h2 class="section-title">学習を始める</h2>
@@ -230,12 +239,15 @@
           <button type="button" data-page="sentence-index" data-type="sentence" disabled>英文一覧</button>
         </div>
       </section>
-      <section class="panel">
-        <h2>バックアップ</h2>
+      <section class="panel" aria-labelledby="backup-heading">
+        <h2 id="backup-heading" tabindex="-1">バックアップ</h2>
         <p class="muted">別の端末に移行するときや、ブラウザのデータを消去する前に、学習記録と設定をJSONで保存できます。</p>
-        <button id="export" type="button">バックアップを保存</button>
+        <div class="actions">
+          <button id="export" type="button">バックアップをダウンロード</button>
+          <button id="share-backup" type="button" hidden>バックアップを共有</button>
+        </div>
         <form id="restore-form">
-          <label for="restore-file">バックアップファイル</label>
+          <label for="restore-file">端末やクラウドストレージからバックアップファイルを選択</label>
           <input id="restore-file" type="file" accept=".json,application/json" required>
           <button type="submit">復元する</button>
         </form>

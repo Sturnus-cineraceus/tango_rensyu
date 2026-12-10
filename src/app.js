@@ -1,5 +1,6 @@
 import { loadMaterials } from './materials.js';
-import { openDatabase, readData, restoreData, saveReview, saveSettings, validateBackup } from './storage.js';
+import { claimBackupReminder, openDatabase, readBackupSnapshot, readData, recordBackupOperation, restoreData, saveReview, saveSettings, validateBackup } from './storage.js';
+import { canShareBackup, createBackupFile, downloadBackup } from './backup.js';
 import { availableCards, dailyStudy, defaultLimits, limits, localDay, ratings, shuffledCards, studyQueue, types } from './study.js';
 import { dayOffset, weekStart, masteryInterval, summarizeAchievements } from './achievements.js';
 import { bindAchievementCharts } from './achievement-chart.js';
@@ -29,6 +30,7 @@ let renderIndexes;
 let busy = false;
 let persistenceRequested = false;
 let pendingHistory;
+let backupReminderTimer;
 const regularPages = ['home', 'dashboard', 'achievements', 'settings', 'word-index', 'sentence-index'];
 const speech = window.speechSynthesis;
 const canReadSentence = !!speech && typeof window.SpeechSynthesisUtterance === 'function';
@@ -66,6 +68,7 @@ async function run(action) {
 
 function show(name, moveFocus = true, record = true) {
   if (name !== 'study') stopReading();
+  if (name !== 'home') closeBackupReminder();
   if (record && name !== page && !pendingHistory) {
     history.pushState({ tangoPage: name }, '');
   }
@@ -77,6 +80,30 @@ function show(name, moveFocus = true, record = true) {
     else button.removeAttribute('aria-current');
   });
   if (moveFocus) $(name).querySelector('h1').focus();
+}
+
+function closeBackupReminder() {
+  const toast = $('backup-reminder');
+  if (toast.contains(document.activeElement)) $('home').querySelector('h1').focus();
+  toast.hidden = true;
+  $('backup-reminder-status').textContent = '';
+  clearTimeout(backupReminderTimer);
+}
+
+async function showBackupReminder() {
+  const canDisplay = () => page === 'home' && !document.hidden;
+  if (!canDisplay()) return;
+  const day = await claimBackupReminder(db, canDisplay);
+  if (!day || !canDisplay()) return;
+  const toast = $('backup-reminder');
+  toast.hidden = false;
+  $('backup-reminder-status').textContent = toast.querySelector('h2').textContent + '。' +
+    toast.querySelector('p').textContent;
+  backupReminderTimer = setTimeout(closeBackupReminder, 12000);
+}
+
+function checkBackupReminder() {
+  void showBackupReminder().catch(error => tell(error.message, true));
 }
 
 function settingsFor(type) {
@@ -259,11 +286,13 @@ async function renderPage(name, indexPage) {
   if (name === 'settings') renderSettings();
 }
 
-async function navigate(name, record = true, indexPage) {
+async function navigate(name, record = true, indexPage, focusTarget) {
   await run(async () => {
     await renderPage(name, indexPage);
     session = undefined;
-    show(name, true, record);
+    show(name, !focusTarget, record);
+    if (focusTarget) focusTarget.focus();
+    if (name === 'home') checkBackupReminder();
   });
 }
 
@@ -474,16 +503,34 @@ function bind() {
       tell('出題数を保存しました。');
     });
   });
-  $('export').addEventListener('click', () => run(async () => {
-    const backup = await readData(db);
-    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = element('a');
-    link.href = url;
-    link.download = `tango-backup-${localDay(Date.now())}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const shareBackup = $('share-backup');
+  shareBackup.hidden = !canShareBackup(createBackupFile({
+    progress: [], review_logs: [], settings: [],
   }));
+  $('export').addEventListener('click', () => run(async () => {
+    const { data, revision } = await readBackupSnapshot(db);
+    downloadBackup(createBackupFile(data));
+    await recordBackupOperation(db, revision);
+  }));
+  shareBackup.addEventListener('click', () => run(async () => {
+    const { data, revision } = await readBackupSnapshot(db);
+    const file = createBackupFile(data);
+    if (!canShareBackup(file)) {
+      shareBackup.hidden = true;
+      throw new Error('このバックアップファイルは共有できません。ダウンロードをご利用ください。');
+    }
+    try {
+      await navigator.share({ files: [file] });
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      throw new Error('バックアップを共有できませんでした。ダウンロードをご利用ください。');
+    }
+    await recordBackupOperation(db, revision);
+  }));
+  $('backup-reminder-go').addEventListener('click', () => {
+    void navigate('settings', true, undefined, $('backup-heading'));
+  });
+  $('backup-reminder-close').addEventListener('click', closeBackupReminder);
   $('restore-form').addEventListener('submit', event => {
     event.preventDefault();
     run(async () => {
@@ -509,13 +556,19 @@ function bind() {
     if (!['home', 'dashboard', 'achievements', 'finished'].includes(page)) return;
     run(async () => {
       data = await readData(db);
-      if (page === 'home') renderHome();
+      if (page === 'home') {
+        renderHome();
+        checkBackupReminder();
+      }
       if (page === 'dashboard') renderDashboard();
       if (page === 'achievements') await renderAchievements();
       if (page === 'finished') renderFinishedReview();
     });
   }
   window.addEventListener('focus', refreshPage);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && page === 'home') checkBackupReminder();
+  });
   window.addEventListener('popstate', event => { void restoreHistory(event.state); });
   setInterval(() => {
     if (displayedDay !== localDay(Date.now())) refreshPage();
@@ -530,5 +583,6 @@ run(async () => {
   if (initialPage !== state?.tangoPage) history.replaceState({ tangoPage: initialPage }, '');
   await renderPage(initialPage, state?.indexPage);
   show(initialPage, false, false);
+  if (initialPage === 'home') checkBackupReminder();
   void renderVersions();
 });
