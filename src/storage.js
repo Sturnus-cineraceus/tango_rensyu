@@ -2,7 +2,8 @@ import { defaultLimits, getDailyUsage, isScheduledAnswer, limits, localDay, rati
 import { evaluateReview, migrateProgress } from './achievements.js';
 
 const stores = ['progress', 'review_logs', 'settings'];
-const databaseVersion = 3;
+const backupMetadata = 'backup_metadata';
+const databaseVersion = 4;
 const backupVersion = 4;
 const positiveInteger = value => Number.isSafeInteger(value) && value > 0;
 const nonnegativeInteger = value => value === 0 || positiveInteger(value);
@@ -34,6 +35,7 @@ export function openDatabase() {
           for (const row of migrateProgress(rows.result, logs.result, oldVersion)) progress.put(row);
         };
       }
+      if (oldVersion < 4) request.result.createObjectStore(backupMetadata);
     };
     request.onerror = () => reject(request.error);
     request.onblocked = () => reject(new Error('別のタブを閉じてから再読み込みしてください。'));
@@ -64,26 +66,91 @@ function transaction(db, names, mode, run) {
   });
 }
 
+function readRows(tx) {
+  const data = { version: backupVersion };
+  for (const name of stores) {
+    const request = tx.objectStore(name).getAll();
+    request.onsuccess = () => { data[name] = request.result; };
+  }
+  return data;
+}
+
 export function readData(db) {
-  return transaction(db, stores, 'readonly', (tx, done) => {
-    const data = { version: backupVersion };
-    for (const name of stores) {
-      const request = tx.objectStore(name).getAll();
-      request.onsuccess = () => { data[name] = request.result; };
-    }
-    done(data);
+  return transaction(db, stores, 'readonly', (tx, done) => done(readRows(tx)));
+}
+
+export function readBackupSnapshot(db) {
+  return transaction(db, [...stores, backupMetadata], 'readonly', (tx, done) => {
+    const data = readRows(tx);
+    const request = tx.objectStore(backupMetadata).get('state');
+    request.onsuccess = () => done({ data, revision: request.result?.revision ?? 0 });
+  });
+}
+
+function updateBackupMetadata(tx, update) {
+  const store = tx.objectStore(backupMetadata);
+  const request = store.get('state');
+  request.onsuccess = () => {
+    const next = update(request.result ?? { revision: 0, backupRevision: 0 });
+    if (next) store.put(next, 'state');
+  };
+}
+
+function changedBackupMetadata(state) {
+  return {
+    ...state,
+    revision: state.revision + 1,
+    updatedAt: Date.now(),
+  };
+}
+
+function markDataChanged(tx) {
+  updateBackupMetadata(tx, changedBackupMetadata);
+}
+
+export function recordBackupOperation(db, revision, now = Date.now()) {
+  return transaction(db, [backupMetadata], 'readwrite', tx => {
+    updateBackupMetadata(tx, state => ({
+      ...state,
+      backupRevision: Math.max(state.backupRevision, revision),
+      backupOperatedAt: now,
+    }));
+  });
+}
+
+export function claimBackupReminder(db, canDisplay) {
+  return transaction(db, [backupMetadata], 'readwrite', (tx, done) => {
+    // The check and the day's reservation share a write transaction across tabs.
+    updateBackupMetadata(tx, state => {
+      const today = localDay(Date.now());
+      if (!canDisplay() || state.revision <= state.backupRevision ||
+          localDay(state.updatedAt) !== today || state.remindedOn === today) return;
+      done(today);
+      return { ...state, remindedOn: today };
+    });
   });
 }
 
 export function saveSettings(db, settings) {
-  return transaction(db, ['settings'], 'readwrite', tx => {
-    for (const row of settings) tx.objectStore('settings').put(row);
+  return transaction(db, ['settings', backupMetadata], 'readwrite', tx => {
+    const store = tx.objectStore('settings');
+    let changed = false;
+    for (const row of settings) {
+      const request = store.get(row.type);
+      request.onsuccess = () => {
+        const previous = request.result ?? defaultLimits[row.type];
+        if (limits.every(limit => previous[limit] === row[limit])) return;
+        store.put(row);
+        if (!changed) markDataChanged(tx);
+        changed = true;
+      };
+    }
   });
 }
 
 export function saveReview(db, { type, cardId, rating, mode, day }, now = Date.now()) {
   const names = mode === 'scheduled' ? stores : ['progress', 'review_logs'];
-  return transaction(db, names, 'readwrite', (tx, done, abort) => {
+  return transaction(db, [...names, backupMetadata], 'readwrite', (tx, done, abort) => {
     const logs = tx.objectStore('review_logs');
     const log = { type, cardId, rating, mode, reviewedAt: now, day: localDay(now) };
     const progress = tx.objectStore('progress');
@@ -94,6 +161,7 @@ export function saveReview(db, { type, cardId, rating, mode, day }, now = Date.n
       const next = mode === 'today' && rating !== 'again' ? previous : evaluateReview(previous, log);
       if (next !== previous) progress.put(next);
       logs.add(log);
+      markDataChanged(tx);
       if (previous?.firstMastered === undefined) done(next?.firstMastered);
     }
     if (mode === 'free') {
@@ -192,11 +260,31 @@ export function validateBackup(data) {
 
 export function restoreData(db, data) {
   const backup = validateBackup(data);
-  return transaction(db, stores, 'readwrite', tx => {
-    for (const name of stores) {
-      const store = tx.objectStore(name);
-      store.clear();
-      for (const row of backup[name]) store.add(row);
-    }
+  return transaction(db, [...stores, backupMetadata], 'readwrite', tx => {
+    const current = readRows(tx);
+    // Compare once on explicit restore so importing identical data is a no-op.
+    updateBackupMetadata(tx, state => {
+      if (sameBackup(current, backup)) return;
+      for (const name of stores) {
+        const store = tx.objectStore(name);
+        store.clear();
+        for (const row of backup[name]) store.add(row);
+      }
+      return changedBackupMetadata(state);
+    });
+  });
+}
+
+function sameBackup(current, backup) {
+  let normalized;
+  try {
+    normalized = validateBackup(current);
+  } catch {
+    return false;
+  }
+  return stores.every(name => {
+    if (normalized[name].length !== backup[name].length) return false;
+    const rows = new Set(normalized[name].map(row => JSON.stringify(row)));
+    return backup[name].every(row => rows.has(JSON.stringify(row)));
   });
 }
