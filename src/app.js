@@ -1,6 +1,6 @@
 import { loadMaterials } from './materials.js';
 import { claimBackupReminder, openDatabase, readBackupSnapshot, readData, recordBackupOperation, restoreData, saveReview, saveSettings, validateBackup } from './storage.js';
-import { canShareBackup, createBackupFile, downloadBackup } from './backup.js';
+import { createBackupFile, downloadBackup } from './backup.js';
 import { availableCards, dailyStudy, defaultLimits, limits, localDay, ratings, shuffledCards, studyQueue, types } from './study.js';
 import { dayOffset, weekStart, masteryInterval, summarizeAchievements } from './achievements.js';
 import { bindAchievementCharts } from './achievement-chart.js';
@@ -90,20 +90,20 @@ function closeBackupReminder() {
   clearTimeout(backupReminderTimer);
 }
 
-async function showBackupReminder() {
-  const canDisplay = () => page === 'home' && !document.hidden;
-  if (!canDisplay()) return;
-  const day = await claimBackupReminder(db, canDisplay);
-  if (!day || !canDisplay()) return;
+function displayBackupReminder() {
+  if (page !== 'home' || document.hidden) return false;
   const toast = $('backup-reminder');
   toast.hidden = false;
   $('backup-reminder-status').textContent = toast.querySelector('h2').textContent + '。' +
     toast.querySelector('p').textContent;
+  clearTimeout(backupReminderTimer);
   backupReminderTimer = setTimeout(closeBackupReminder, 12000);
+  return true;
 }
 
 function checkBackupReminder() {
-  void showBackupReminder().catch(error => tell(error.message, true));
+  if (page !== 'home' || document.hidden) return;
+  void claimBackupReminder(db, displayBackupReminder).catch(error => tell(error.message, true));
 }
 
 function settingsFor(type) {
@@ -503,28 +503,9 @@ function bind() {
       tell('出題数を保存しました。');
     });
   });
-  const shareBackup = $('share-backup');
-  shareBackup.hidden = !canShareBackup(createBackupFile({
-    progress: [], review_logs: [], settings: [],
-  }));
   $('export').addEventListener('click', () => run(async () => {
     const { data, revision } = await readBackupSnapshot(db);
     downloadBackup(createBackupFile(data));
-    await recordBackupOperation(db, revision);
-  }));
-  shareBackup.addEventListener('click', () => run(async () => {
-    const { data, revision } = await readBackupSnapshot(db);
-    const file = createBackupFile(data);
-    if (!canShareBackup(file)) {
-      shareBackup.hidden = true;
-      throw new Error('このバックアップファイルは共有できません。ダウンロードをご利用ください。');
-    }
-    try {
-      await navigator.share({ files: [file] });
-    } catch (error) {
-      if (error.name === 'AbortError') return;
-      throw new Error('バックアップを共有できませんでした。ダウンロードをご利用ください。');
-    }
     await recordBackupOperation(db, revision);
   }));
   $('backup-reminder-go').addEventListener('click', () => {

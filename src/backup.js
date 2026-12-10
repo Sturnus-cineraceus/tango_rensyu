@@ -6,15 +6,6 @@ export function createBackupFile(data, now = Date.now()) {
   });
 }
 
-export function canShareBackup(file) {
-  try {
-    return typeof navigator.share === 'function' && typeof navigator.canShare === 'function' &&
-      navigator.canShare({ files: [file] });
-  } catch {
-    return false;
-  }
-}
-
 export function downloadBackup(file) {
   const url = URL.createObjectURL(file);
   const link = document.createElement('a');

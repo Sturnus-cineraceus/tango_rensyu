@@ -42,7 +42,10 @@ export function openDatabase() {
     request.onsuccess = () => {
       const db = request.result;
       db.onversionchange = () => db.close();
-      resolve(db);
+      initializeBackupMetadata(db).then(() => resolve(db), error => {
+        db.close();
+        reject(error);
+      });
     };
   });
 }
@@ -63,6 +66,22 @@ function transaction(db, names, mode, run) {
       failure = error;
       tx.abort();
     }
+  });
+}
+
+function initializeBackupMetadata(db) {
+  return transaction(db, [...stores, backupMetadata], 'readwrite', tx => {
+    const metadata = tx.objectStore(backupMetadata);
+    const state = metadata.get('state');
+    state.onsuccess = () => {
+      if (state.result) return;
+      const keys = stores.map(name => tx.objectStore(name).openKeyCursor());
+      keys.at(-1).onsuccess = () => {
+        if (keys.some(request => request.result)) {
+          metadata.put({ revision: 1, backupRevision: 0 }, 'state');
+        }
+      };
+    };
   });
 }
 
@@ -100,7 +119,6 @@ function changedBackupMetadata(state) {
   return {
     ...state,
     revision: state.revision + 1,
-    updatedAt: Date.now(),
   };
 }
 
@@ -118,14 +136,12 @@ export function recordBackupOperation(db, revision, now = Date.now()) {
   });
 }
 
-export function claimBackupReminder(db, canDisplay) {
-  return transaction(db, [backupMetadata], 'readwrite', (tx, done) => {
-    // The check and the day's reservation share a write transaction across tabs.
+export function claimBackupReminder(db, display) {
+  return transaction(db, [backupMetadata], 'readwrite', tx => {
+    // Keep display and the daily check under the same write lock across tabs.
     updateBackupMetadata(tx, state => {
       const today = localDay(Date.now());
-      if (!canDisplay() || state.revision <= state.backupRevision ||
-          localDay(state.updatedAt) !== today || state.remindedOn === today) return;
-      done(today);
+      if (state.revision <= state.backupRevision || state.remindedOn === today || !display()) return;
       return { ...state, remindedOn: today };
     });
   });
