@@ -3520,5 +3520,1082 @@
     "word_forms": {
       "w002001": "was"
     }
+  },
+  {
+    "id": "s000051",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002019",
+      "w002060",
+      "w003225",
+      "w003774",
+      "w002006",
+      "w002114",
+      "w000920",
+      "w002017",
+      "w002008",
+      "w007975",
+      "w002136",
+      "w002356",
+      "w002482"
+    ],
+    "word_forms": {
+      "w002482": "values"
+    },
+    "sentence": "People who belong to the same generation do not always share the same values.",
+    "translation": "同じ世代の人々が、いつも同じ価値観を持っているとは限らない。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 40,
+        "translation": "同じ世代の人々",
+        "children": [
+          {
+            "role": "S",
+            "label": "先行詞",
+            "start": 0,
+            "end": 6,
+            "translation": "人々",
+            "id": "people"
+          },
+          {
+            "role": "M",
+            "label": "関係詞節",
+            "start": 7,
+            "end": 40,
+            "translation": "同じ世代に属する",
+            "modifies": "people",
+            "children": [
+              {
+                "role": "S",
+                "label": "関係代名詞",
+                "start": 7,
+                "end": 10
+              },
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 11,
+                "end": 17,
+                "translation": "属する"
+              },
+              {
+                "role": "M",
+                "label": "前置詞句",
+                "start": 18,
+                "end": 40,
+                "translation": "同じ世代に"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "動詞句",
+        "start": 41,
+        "end": 60,
+        "translation": "いつも共有するとは限らない"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 61,
+        "end": 76,
+        "translation": "同じ価値観を"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "who belong to the same generation",
+        "description": "who は people を先行詞とし、節内では belong の主語になる。"
+      }
+    ],
+    "grammar_tags": [
+      "relative_clause"
+    ],
+    "explanation": "who 以下でどのような人々かを示し、do not always で「いつもそうとは限らない」と述べている。"
+  },
+  {
+    "id": "s000052",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002185",
+      "w000686",
+      "w002059",
+      "w002004",
+      "w002557",
+      "w003063",
+      "w002001",
+      "w002182",
+      "w002078",
+      "w002032",
+      "w002096"
+    ],
+    "word_forms": {
+      "w002001": "is"
+    },
+    "sentence": "The most effective way to reduce waste is to buy only what you need.",
+    "translation": "ごみを減らす最も効果的な方法は、必要なものだけを買うことだ。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 38,
+        "translation": "ごみを減らす最も効果的な方法",
+        "children": [
+          {
+            "role": "S",
+            "label": "名詞句",
+            "start": 0,
+            "end": 22,
+            "translation": "最も効果的な方法",
+            "id": "way"
+          },
+          {
+            "role": "M",
+            "label": "不定詞句",
+            "start": 23,
+            "end": 38,
+            "translation": "ごみを減らすための",
+            "modifies": "way",
+            "children": [
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 26,
+                "end": 32,
+                "translation": "減らす"
+              },
+              {
+                "role": "O",
+                "label": "目的語",
+                "start": 33,
+                "end": 38,
+                "translation": "ごみを"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 39,
+        "end": 41
+      },
+      {
+        "role": "C",
+        "label": "不定詞句",
+        "start": 42,
+        "end": 67,
+        "translation": "必要なものだけを買うこと",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 45,
+            "end": 48,
+            "translation": "買う"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 49,
+            "end": 67,
+            "translation": "必要なものだけを",
+            "children": [
+              {
+                "role": "M",
+                "label": "範囲を限定する副詞",
+                "start": 49,
+                "end": 53,
+                "translation": "～だけ"
+              },
+              {
+                "role": "O",
+                "label": "関係詞節",
+                "start": 54,
+                "end": 67,
+                "translation": "必要なもの",
+                "children": [
+                  {
+                    "role": "O",
+                    "label": "関係代名詞",
+                    "start": 54,
+                    "end": 58
+                  },
+                  {
+                    "role": "S",
+                    "label": "主語",
+                    "start": 59,
+                    "end": 62
+                  },
+                  {
+                    "role": "V",
+                    "label": "動詞",
+                    "start": 63,
+                    "end": 67,
+                    "translation": "必要とする"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "to reduce waste",
+        "description": "way を後ろから修飾して「ごみを減らす方法」とする。"
+      },
+      {
+        "point": "to buy only what you need",
+        "description": "is の補語となり、どのような方法なのかを示す。"
+      },
+      {
+        "point": "what you need",
+        "description": "what は先行詞を含み、節内では need の目的語、節全体は buy の目的語の中心になる。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive",
+      "free_relative"
+    ],
+    "explanation": "二つの不定詞の働きが異なる。最初は way を修飾し、二つ目は方法の中身を説明する。"
+  },
+  {
+    "id": "s000053",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002820",
+      "w003027",
+      "w002220",
+      "w003407",
+      "w002002",
+      "w002753",
+      "w003225",
+      "w002006",
+      "w002171"
+    ],
+    "word_forms": {
+      "w003027": "lies",
+      "w003225": "belongs"
+    },
+    "sentence": "The land that lies between the river and the road belongs to the city.",
+    "translation": "川と道路の間にある土地は市のものだ。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 49,
+        "translation": "川と道路の間にある土地",
+        "children": [
+          {
+            "role": "S",
+            "label": "先行詞",
+            "start": 0,
+            "end": 8,
+            "translation": "土地",
+            "id": "land"
+          },
+          {
+            "role": "M",
+            "label": "関係詞節",
+            "start": 9,
+            "end": 49,
+            "translation": "川と道路の間にある",
+            "modifies": "land",
+            "children": [
+              {
+                "role": "S",
+                "label": "関係代名詞",
+                "start": 9,
+                "end": 13
+              },
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 14,
+                "end": 18,
+                "translation": "位置する"
+              },
+              {
+                "role": "M",
+                "label": "前置詞句",
+                "start": 19,
+                "end": 49,
+                "translation": "川と道路の間に"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 50,
+        "end": 57,
+        "translation": "所有物である"
+      },
+      {
+        "role": "M",
+        "label": "前置詞句",
+        "start": 58,
+        "end": 69,
+        "translation": "市の"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "that lies between the river and the road",
+        "description": "that は the land を受け、節内で lies の主語になる。"
+      }
+    ],
+    "grammar_tags": [
+      "relative_clause"
+    ],
+    "explanation": "主節の動詞は belongs で、that から road までは土地の位置を示す。"
+  },
+  {
+    "id": "s000054",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002042",
+      "w003064",
+      "w002004",
+      "w007174",
+      "w002448",
+      "w002020",
+      "w002352",
+      "w002145",
+      "w002338"
+    ],
+    "sentence": "If you wish to reserve a seat by the window, please call before noon.",
+    "translation": "窓際の席をご予約になりたい場合は、正午までにお電話ください。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "条件節",
+        "start": 0,
+        "end": 43,
+        "translation": "窓際の席をご予約になりたい場合は",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 3,
+            "end": 6
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 7,
+            "end": 11,
+            "translation": "希望する"
+          },
+          {
+            "role": "O",
+            "label": "不定詞句",
+            "start": 12,
+            "end": 43,
+            "translation": "窓際の席を予約することを",
+            "children": [
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 15,
+                "end": 22,
+                "translation": "予約する"
+              },
+              {
+                "role": "O",
+                "label": "目的語",
+                "start": 23,
+                "end": 43,
+                "translation": "窓際の席を",
+                "children": [
+                  {
+                    "role": "O",
+                    "label": "名詞句",
+                    "start": 23,
+                    "end": 29,
+                    "translation": "席を",
+                    "id": "seat"
+                  },
+                  {
+                    "role": "M",
+                    "label": "前置詞句",
+                    "start": 30,
+                    "end": 43,
+                    "translation": "窓のそばの",
+                    "modifies": "seat"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "M",
+        "label": "依頼を表す副詞",
+        "start": 45,
+        "end": 51,
+        "translation": "どうぞ"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 52,
+        "end": 56,
+        "translation": "電話する"
+      },
+      {
+        "role": "M",
+        "label": "前置詞句",
+        "start": 57,
+        "end": 68,
+        "translation": "正午より前に"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "If you wish to reserve a seat by the window",
+        "description": "If 節で、電話をかけるよう求める条件を示す。"
+      },
+      {
+        "point": "wish to reserve",
+        "description": "wish to do で「～したいと思う」という意味になる。"
+      }
+    ],
+    "grammar_tags": [
+      "condition",
+      "infinitive"
+    ],
+    "explanation": "コンマまでが条件で、その後が丁寧な依頼を表す命令文になっている。"
+  },
+  {
+    "id": "s000055",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002386",
+      "w005101",
+      "w002636",
+      "w002060",
+      "w002009",
+      "w002180",
+      "w002006",
+      "w000468",
+      "w002554",
+      "w002072",
+      "w002046",
+      "w002641"
+    ],
+    "word_forms": {
+      "w005101": "excluded",
+      "w002009": "had",
+      "w002180": "moved",
+      "w002641": "earlier"
+    },
+    "sentence": "The survey excluded anyone who had moved to the district less than a year earlier.",
+    "translation": "その調査では、地区に転入してからまだ1年たっていない人は対象から外した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 10,
+        "translation": "その調査では"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 11,
+        "end": 19,
+        "translation": "対象から外した"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 20,
+        "end": 81,
+        "translation": "地区に転入してからまだ1年たっていない人を",
+        "children": [
+          {
+            "role": "O",
+            "label": "先行詞",
+            "start": 20,
+            "end": 26,
+            "translation": "該当する人を",
+            "id": "anyone"
+          },
+          {
+            "role": "M",
+            "label": "関係詞節",
+            "start": 27,
+            "end": 81,
+            "translation": "その時点の1年未満前に地区へ転入した",
+            "modifies": "anyone",
+            "children": [
+              {
+                "role": "S",
+                "label": "関係代名詞",
+                "start": 27,
+                "end": 30
+              },
+              {
+                "role": "V",
+                "label": "過去完了",
+                "start": 31,
+                "end": 40,
+                "translation": "転入していた"
+              },
+              {
+                "role": "M",
+                "label": "前置詞句",
+                "start": 41,
+                "end": 56,
+                "translation": "その地区へ"
+              },
+              {
+                "role": "M",
+                "label": "時を表す副詞句",
+                "start": 57,
+                "end": 81,
+                "translation": "その時点の1年未満前に"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "who had moved to the district less than a year earlier",
+        "description": "who 以下が anyone を修飾し、除外した人の条件を示す。"
+      },
+      {
+        "point": "had moved",
+        "description": "転入は、調査で対象者を決めた過去の時点よりも前に起きている。"
+      }
+    ],
+    "grammar_tags": [
+      "relative_clause",
+      "past_perfect"
+    ],
+    "explanation": "excluded が主節の動詞。過去完了の had moved は、調査対象を決めた時点より前の転入を示す。"
+  },
+  {
+    "id": "s000056",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002206",
+      "w002052",
+      "w002311",
+      "w002004",
+      "w001991",
+      "w002021",
+      "w002231",
+      "w002001",
+      "w002087",
+      "w003129"
+    ],
+    "word_forms": {
+      "w002001": "is"
+    },
+    "sentence": "I sometimes find it difficult to concentrate when the room is too warm.",
+    "translation": "部屋が暖かすぎると、集中しにくいと感じることがある。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 1,
+        "translation": "私は"
+      },
+      {
+        "role": "M",
+        "label": "頻度の副詞",
+        "start": 2,
+        "end": 11,
+        "translation": "ときどき"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 12,
+        "end": 16,
+        "translation": "～と感じる"
+      },
+      {
+        "role": "O",
+        "label": "形式目的語",
+        "start": 17,
+        "end": 19
+      },
+      {
+        "role": "C",
+        "label": "目的格補語",
+        "start": 20,
+        "end": 29,
+        "translation": "難しい"
+      },
+      {
+        "role": "O",
+        "label": "意味上の目的語",
+        "start": 30,
+        "end": 44,
+        "translation": "集中することを",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 33,
+            "end": 44,
+            "translation": "集中する"
+          }
+        ]
+      },
+      {
+        "role": "M",
+        "label": "時を表す副詞節",
+        "start": 45,
+        "end": 70,
+        "translation": "部屋が暖かすぎるときに",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 50,
+            "end": 58,
+            "translation": "部屋が"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 59,
+            "end": 61
+          },
+          {
+            "role": "C",
+            "label": "補語",
+            "start": 62,
+            "end": 70,
+            "translation": "暖かすぎる"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "find it difficult to concentrate",
+        "description": "find ＋ it ＋ 形容詞 ＋ to 不定詞。it は形式目的語で、難しいと感じる内容は to concentrate が表す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "it は後ろの to concentrate を受ける形式目的語で、difficult は何をするのが難しいかを述べる。"
+  },
+  {
+    "id": "s000057",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002514",
+      "w002009",
+      "w000031",
+      "w002587",
+      "w000255",
+      "w004024",
+      "w002020",
+      "w002023",
+      "w005088",
+      "w002407"
+    ],
+    "word_forms": {
+      "w002514": "workers",
+      "w002009": "had",
+      "w002587": "built",
+      "w005088": "engineers",
+      "w002407": "arrived"
+    },
+    "sentence": "The workers had already built a temporary bridge by the time the engineers arrived.",
+    "translation": "技術者たちが到着したときには、作業員たちはすでに仮設の橋を造っていた。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 11,
+        "translation": "作業員たちは"
+      },
+      {
+        "role": "V",
+        "label": "過去完了",
+        "start": 12,
+        "end": 29,
+        "translation": "すでに造っていた"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 30,
+        "end": 48,
+        "translation": "仮設の橋を"
+      },
+      {
+        "role": "M",
+        "label": "時を表す副詞節",
+        "start": 49,
+        "end": 82,
+        "translation": "技術者たちが到着したときまでに",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 61,
+            "end": 74,
+            "translation": "技術者たちが"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 75,
+            "end": 82,
+            "translation": "到着した"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "had already built",
+        "description": "had ＋ 過去分詞で、技術者が到着する前に建設が済んでいたことを表す。"
+      }
+    ],
+    "grammar_tags": [
+      "past_perfect"
+    ],
+    "explanation": "到着した時点を基準にして、その前に橋の建設が完了していたと述べている。"
+  },
+  {
+    "id": "s000058",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000032",
+      "w003388",
+      "w005050",
+      "w002024",
+      "w002906",
+      "w002004",
+      "w002013",
+      "w007875",
+      "w001040"
+    ],
+    "word_forms": {
+      "w003388": "neighbors",
+      "w005050": "disagreed",
+      "w002906": "managed"
+    },
+    "sentence": "Although the two neighbors disagreed about the fence, they managed to have a civilized discussion.",
+    "translation": "隣人同士の二人はフェンスについて意見が合わなかったが、なんとか礼儀をわきまえて話し合えた。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "譲歩節",
+        "start": 0,
+        "end": 52,
+        "translation": "隣人同士の二人はフェンスについて意見が合わなかったが",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 9,
+            "end": 26,
+            "translation": "隣人同士の二人は"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 27,
+            "end": 36,
+            "translation": "意見が合わなかった"
+          },
+          {
+            "role": "M",
+            "label": "前置詞句",
+            "start": 37,
+            "end": 52,
+            "translation": "フェンスについて"
+          }
+        ]
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 54,
+        "end": 58,
+        "translation": "二人は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 59,
+        "end": 66,
+        "translation": "なんとか成し遂げた"
+      },
+      {
+        "role": "O",
+        "label": "不定詞句",
+        "start": 67,
+        "end": 97,
+        "translation": "礼儀をわきまえて話し合うことを",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 70,
+            "end": 74
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 75,
+            "end": 97,
+            "translation": "礼儀をわきまえた話し合いを"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "Although the two neighbors disagreed about the fence",
+        "description": "Although 節は、主節の結果から見ると意外な事情を示す。"
+      },
+      {
+        "point": "managed to have",
+        "description": "manage to do は「なんとか～する」で、実際にできたことを表す。"
+      }
+    ],
+    "grammar_tags": [
+      "concession",
+      "infinitive"
+    ],
+    "explanation": "Although 節で意見の不一致を示し、主節の managed to 以下で、それでもできたことを述べている。"
+  },
+  {
+    "id": "s000059",
+    "level": "university_entrance",
+    "word_ids": [
+      "w001410",
+      "w002623",
+      "w002005",
+      "w003620",
+      "w002336",
+      "w002122",
+      "w002337",
+      "w002004",
+      "w002806"
+    ],
+    "word_forms": {
+      "w003620": "forced",
+      "w002337": "shops"
+    },
+    "sentence": "The sudden increase in rent forced several small shops to close.",
+    "translation": "家賃が急に上がったため、小さな店が何軒か閉店を余儀なくされた。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 27,
+        "translation": "家賃の急な上昇が",
+        "children": [
+          {
+            "role": "S",
+            "label": "名詞句",
+            "start": 0,
+            "end": 19,
+            "translation": "急な上昇が",
+            "id": "increase"
+          },
+          {
+            "role": "M",
+            "label": "前置詞句",
+            "start": 20,
+            "end": 27,
+            "translation": "家賃の",
+            "modifies": "increase"
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 28,
+        "end": 34,
+        "translation": "余儀なくさせた"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 35,
+        "end": 54,
+        "translation": "小さな店何軒かに"
+      },
+      {
+        "role": "C",
+        "label": "不定詞句",
+        "start": 55,
+        "end": 63,
+        "translation": "閉店することを",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 58,
+            "end": 63,
+            "translation": "閉店する"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "forced several small shops to close",
+        "description": "force ＋ 目的語 ＋ to 不定詞で「目的語が～することを余儀なくさせる」。閉店するのは several small shops。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "increase は主語の中心となる名詞。店が閉じざるを得なかった原因を、家賃の上昇が主語となって示している。"
+  },
+  {
+    "id": "s000060",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002209",
+      "w002004",
+      "w002180",
+      "w006855",
+      "w002911",
+      "w003583",
+      "w002052",
+      "w002110",
+      "w002452",
+      "w002006",
+      "w002143"
+    ],
+    "word_forms": {
+      "w002209": "decided",
+      "w002052": "found",
+      "w002452": "closer"
+    },
+    "sentence": "Maya decided to move out as soon as she found a place closer to work.",
+    "translation": "マヤは、職場にもっと近い住まいが見つかり次第、今の家を出ることにした。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 4,
+        "translation": "マヤは"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 5,
+        "end": 12,
+        "translation": "決めた"
+      },
+      {
+        "role": "O",
+        "label": "不定詞句",
+        "start": 13,
+        "end": 68,
+        "translation": "職場にもっと近い住まいが見つかり次第、今の家を出ることを",
+        "children": [
+          {
+            "role": "V",
+            "label": "句動詞",
+            "start": 16,
+            "end": 24,
+            "translation": "今の家を出る",
+            "id": "move"
+          },
+          {
+            "role": "M",
+            "label": "時を表す副詞節",
+            "start": 25,
+            "end": 68,
+            "translation": "職場にもっと近い住まいが見つかり次第",
+            "modifies": "move",
+            "children": [
+              {
+                "role": "S",
+                "label": "主語",
+                "start": 36,
+                "end": 39,
+                "translation": "彼女が"
+              },
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 40,
+                "end": 45,
+                "translation": "見つけた"
+              },
+              {
+                "role": "O",
+                "label": "目的語",
+                "start": 46,
+                "end": 68,
+                "translation": "職場にもっと近い住まいを",
+                "children": [
+                  {
+                    "role": "O",
+                    "label": "名詞句",
+                    "start": 46,
+                    "end": 53,
+                    "translation": "住まいを",
+                    "id": "place"
+                  },
+                  {
+                    "role": "M",
+                    "label": "形容詞句",
+                    "start": 54,
+                    "end": 68,
+                    "translation": "職場にもっと近い",
+                    "modifies": "place"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "decided to move out",
+        "description": "decide to do で「～することにする」。as soon as 節が move out の時期を示す。"
+      },
+      {
+        "point": "closer to work",
+        "description": "closer は close の比較級で、今の家より職場に近いことを表す。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive",
+      "comparison"
+    ],
+    "explanation": "as soon as 以下は、決めた時点ではなく、今の家を出ることにした時期を示す。"
   }
 ]
