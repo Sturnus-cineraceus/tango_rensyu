@@ -9559,5 +9559,2754 @@
       "condition"
     ],
     "explanation": "may は have to find 全体にかかり、探す必要が生じる可能性を述べている。"
+  },
+  {
+    "id": "s000111",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002320",
+      "w002085",
+      "w004660",
+      "w002011",
+      "w002086",
+      "w002037",
+      "w002008",
+      "w002001"
+    ],
+    "word_forms": {
+      "w002085": "became"
+    },
+    "sentence": "It soon became plain that the old roof could not be repaired.",
+    "translation": "古い屋根は修理できないことが、ほどなく明らかになった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "形式主語",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "role": "M",
+        "label": "副詞",
+        "start": 3,
+        "end": 7,
+        "translation": "ほどなく"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 8,
+        "end": 14,
+        "translation": "～になった"
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 15,
+        "end": 20,
+        "translation": "明らかに"
+      },
+      {
+        "role": "S",
+        "label": "意味上の主語",
+        "start": 21,
+        "end": 60,
+        "translation": "古い屋根は修理できないこと",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 26,
+            "end": 38,
+            "translation": "古い屋根は"
+          },
+          {
+            "role": "V",
+            "label": "助動詞と受動態",
+            "start": 39,
+            "end": 60,
+            "translation": "修理できなかった"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "that the old roof could not be repaired",
+        "description": "文頭の it は形式主語で、that 節が明らかになった内容を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "that_clause"
+    ],
+    "explanation": "plain はこの文では「明白な」を意味する。"
+  },
+  {
+    "id": "s000112",
+    "level": "university_entrance",
+    "word_ids": [
+      "w003458",
+      "w002093",
+      "w002358",
+      "w002213",
+      "w002001",
+      "w002405"
+    ],
+    "word_forms": {
+      "w002001": "is"
+    },
+    "sentence": "The bus stop where we usually meet is across from the park.",
+    "translation": "私たちがいつも待ち合わせるバス停は、公園の向かいにある。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 34,
+        "translation": "私たちがいつも待ち合わせるバス停は",
+        "children": [
+          {
+            "role": "S",
+            "label": "先行詞",
+            "start": 0,
+            "end": 12,
+            "translation": "バス停",
+            "id": "stop"
+          },
+          {
+            "role": "M",
+            "label": "関係詞節",
+            "start": 13,
+            "end": 34,
+            "translation": "私たちがいつも待ち合わせる",
+            "modifies": "stop",
+            "children": [
+              {
+                "role": "S",
+                "label": "主語",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "role": "M",
+                "label": "頻度の副詞",
+                "start": 22,
+                "end": 29,
+                "translation": "いつも"
+              },
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 30,
+                "end": 34,
+                "translation": "待ち合わせる"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 35,
+        "end": 37
+      },
+      {
+        "role": "M",
+        "label": "場所を表す前置詞句",
+        "start": 38,
+        "end": 58,
+        "translation": "公園の向かいに"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "where we usually meet",
+        "description": "where は場所を表す the bus stop を受け、「そこで」に当たる。"
+      }
+    ],
+    "grammar_tags": [
+      "relative_clause"
+    ],
+    "explanation": "主節の is の後ろが、そのバス停の位置を示す。"
+  },
+  {
+    "id": "s000113",
+    "level": "university_entrance",
+    "word_ids": [
+      "w006829",
+      "w003104",
+      "w002001",
+      "w002317",
+      "w002004",
+      "w003191",
+      "w002373",
+      "w002009",
+      "w000658"
+    ],
+    "word_forms": {
+      "w002001": "was",
+      "w002317": "harder",
+      "w002009": "had",
+      "w000658": "expected"
+    },
+    "sentence": "The missing page was harder to replace than we had expected.",
+    "translation": "なくなったページを補うのは、予想していたよりも難しかった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 16,
+        "translation": "なくなったページは"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 17,
+        "end": 20
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 21,
+        "end": 59,
+        "translation": "予想していたよりも補うのが難しい",
+        "children": [
+          {
+            "role": "C",
+            "label": "比較級と不定詞",
+            "start": 21,
+            "end": 38,
+            "translation": "補うのがより難しい"
+          },
+          {
+            "role": "M",
+            "label": "比較を表す節",
+            "start": 39,
+            "end": 59,
+            "translation": "予想していたより",
+            "children": [
+              {
+                "role": "S",
+                "label": "主語",
+                "start": 44,
+                "end": 46
+              },
+              {
+                "role": "V",
+                "label": "過去完了",
+                "start": 47,
+                "end": 59,
+                "translation": "予想していた"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "harder to replace than we had expected",
+        "description": "harder は hard の比較級。than 以下が比較の基準を示す。"
+      }
+    ],
+    "grammar_tags": [
+      "comparison"
+    ],
+    "explanation": "形式上の主語 the missing page は、意味の上では replace の目的語に当たる。"
+  },
+  {
+    "id": "s000114",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000023",
+      "w002004",
+      "w004164",
+      "w002342",
+      "w002262",
+      "w002025",
+      "w005649"
+    ],
+    "sentence": "Remember to lock the back door before you go upstairs.",
+    "translation": "上の階に行く前に、忘れずに裏口に鍵をかけてください。",
+    "structure": [
+      {
+        "role": "V",
+        "label": "命令文の動詞",
+        "start": 0,
+        "end": 8,
+        "translation": "忘れずに"
+      },
+      {
+        "role": "O",
+        "label": "不定詞句",
+        "start": 9,
+        "end": 30,
+        "translation": "裏口に鍵をかけることを",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 12,
+            "end": 16,
+            "translation": "鍵をかける"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 17,
+            "end": 30,
+            "translation": "裏口に"
+          }
+        ]
+      },
+      {
+        "role": "M",
+        "label": "時の副詞節",
+        "start": 31,
+        "end": 53,
+        "translation": "上の階に行く前に",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 38,
+            "end": 41
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 42,
+            "end": 44,
+            "translation": "行く"
+          },
+          {
+            "role": "M",
+            "label": "方向の副詞",
+            "start": 45,
+            "end": 53,
+            "translation": "上の階へ"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "Remember to lock",
+        "description": "remember to do は「忘れずに～する」。これから行うべき行動を示す。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "before 節が、鍵をかけておくべき時期を示す。"
+  },
+  {
+    "id": "s000115",
+    "level": "university_entrance",
+    "word_ids": [
+      "w003029",
+      "w002004",
+      "w003012",
+      "w002725",
+      "w002879",
+      "w002572",
+      "w002022",
+      "w003248",
+      "w000014"
+    ],
+    "word_forms": {
+      "w003029": "measured"
+    },
+    "sentence": "We measured the doorway to find out what size desk would fit through it.",
+    "translation": "どの大きさの机なら通るかを調べるため、出入り口の寸法を測った。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 3,
+        "end": 11,
+        "translation": "寸法を測った"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 12,
+        "end": 23,
+        "translation": "出入り口の"
+      },
+      {
+        "role": "M",
+        "label": "目的の不定詞句",
+        "start": 24,
+        "end": 71,
+        "translation": "どの大きさの机なら通るかを調べるため",
+        "children": [
+          {
+            "role": "V",
+            "label": "句動詞",
+            "start": 27,
+            "end": 35,
+            "translation": "調べる"
+          },
+          {
+            "role": "O",
+            "label": "間接疑問節",
+            "start": 36,
+            "end": 71,
+            "translation": "どの大きさの机なら通るか",
+            "children": [
+              {
+                "role": "S",
+                "label": "主語",
+                "start": 36,
+                "end": 50,
+                "translation": "どの大きさの机が"
+              },
+              {
+                "role": "V",
+                "label": "動詞句",
+                "start": 51,
+                "end": 60,
+                "translation": "通れるか"
+              },
+              {
+                "role": "M",
+                "label": "前置詞句",
+                "start": 61,
+                "end": 71,
+                "translation": "そこを通って"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "what size desk would fit through it",
+        "description": "what size が desk を修飾し、what size desk 全体が would fit の主語になる。"
+      }
+    ],
+    "grammar_tags": [
+      "embedded_question"
+    ],
+    "explanation": "最後の it は、寸法を測った出入り口を指す。"
+  },
+  {
+    "id": "s000116",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002042",
+      "w002050",
+      "w003949",
+      "w002018",
+      "w001861",
+      "w002043",
+      "w002217",
+      "w002239",
+      "w002028",
+      "w002035"
+    ],
+    "sentence": "If you know the speed, you can calculate how long the trip will take.",
+    "translation": "速度が分かれば、その移動にどれくらい時間がかかるか計算できる。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "条件節",
+        "start": 0,
+        "end": 21,
+        "translation": "速度が分かれば",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 3,
+            "end": 6
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 7,
+            "end": 11,
+            "translation": "分かる"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 12,
+            "end": 21,
+            "translation": "速度が"
+          }
+        ]
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 23,
+        "end": 26
+      },
+      {
+        "role": "V",
+        "label": "動詞句",
+        "start": 27,
+        "end": 40,
+        "translation": "計算できる"
+      },
+      {
+        "role": "O",
+        "label": "間接疑問節",
+        "start": 41,
+        "end": 68,
+        "translation": "その移動にどれくらい時間がかかるか",
+        "children": [
+          {
+            "role": "O",
+            "label": "時間を問う疑問表現",
+            "start": 41,
+            "end": 49,
+            "translation": "どれくらいの時間を"
+          },
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 50,
+            "end": 58,
+            "translation": "移動が"
+          },
+          {
+            "role": "V",
+            "label": "動詞句",
+            "start": 59,
+            "end": 68,
+            "translation": "要する"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "how long the trip will take",
+        "description": "how long で所要時間を問い、間接疑問なので主語 the trip が will より前に来る。"
+      }
+    ],
+    "grammar_tags": [
+      "embedded_question"
+    ],
+    "explanation": "calculate の目的語は how long から文末までの節全体である。"
+  },
+  {
+    "id": "s000117",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002032",
+      "w003422",
+      "w002001",
+      "w002043",
+      "w002369",
+      "w003802",
+      "w002156",
+      "w002249"
+    ],
+    "word_forms": {
+      "w003422": "surprised",
+      "w002001": "was",
+      "w002156": "began"
+    },
+    "sentence": "What surprised the children was how quickly the cycle began again.",
+    "translation": "子どもたちが驚いたのは、その循環がすぐにまた始まったことだった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語の関係詞節",
+        "start": 0,
+        "end": 27,
+        "translation": "子どもたちを驚かせたもの",
+        "children": [
+          {
+            "role": "S",
+            "label": "関係代名詞",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 5,
+            "end": 14,
+            "translation": "驚かせた"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 15,
+            "end": 27,
+            "translation": "子どもたちを"
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 28,
+        "end": 31
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 32,
+        "end": 65,
+        "translation": "その循環がすぐにまた始まったこと",
+        "children": [
+          {
+            "role": "M",
+            "label": "程度を表す疑問表現",
+            "start": 32,
+            "end": 43,
+            "translation": "どれほど早く"
+          },
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 44,
+            "end": 53,
+            "translation": "その循環が"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 54,
+            "end": 59,
+            "translation": "始まった"
+          },
+          {
+            "role": "M",
+            "label": "副詞",
+            "start": 60,
+            "end": 65,
+            "translation": "再び"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "What surprised the children",
+        "description": "what 節は「子どもたちを驚かせたもの」で、was の主語となる。"
+      }
+    ],
+    "grammar_tags": [
+      "free_relative"
+    ],
+    "explanation": "was の後ろで、驚いた内容を具体的に説明している。"
+  },
+  {
+    "id": "s000118",
+    "level": "university_entrance",
+    "word_ids": [
+      "w007512",
+      "w002630",
+      "w002001",
+      "w006222",
+      "w002004",
+      "w002120",
+      "w002043",
+      "w002339"
+    ],
+    "word_forms": {
+      "w002630": "volunteers",
+      "w002001": "were",
+      "w002339": "bicycles"
+    },
+    "sentence": "The teenage volunteers were eager to learn how to repair bicycles.",
+    "translation": "十代のボランティアたちは、自転車の修理方法を熱心に学びたがっていた。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 22,
+        "translation": "十代のボランティアたちは"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 23,
+        "end": 27
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 28,
+        "end": 65,
+        "translation": "自転車の修理方法を熱心に学びたがっていた",
+        "children": [
+          {
+            "role": "C",
+            "label": "形容詞",
+            "start": 28,
+            "end": 33,
+            "translation": "熱望して"
+          },
+          {
+            "role": "M",
+            "label": "不定詞句",
+            "start": 34,
+            "end": 65,
+            "translation": "自転車の修理方法を学ぶことを",
+            "children": [
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 37,
+                "end": 42,
+                "translation": "学ぶ"
+              },
+              {
+                "role": "O",
+                "label": "疑問詞と不定詞",
+                "start": 43,
+                "end": 65,
+                "translation": "自転車をどう修理するかを"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "eager to learn",
+        "description": "be eager to do は「～したいと強く思う」。不定詞が望んでいる行動を示す。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "teenage は volunteers にかかり、彼らの年代を示す。"
+  },
+  {
+    "id": "s000119",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002465",
+      "w002695",
+      "w002030",
+      "w002276",
+      "w002007",
+      "w003388",
+      "w002004",
+      "w000970",
+      "w002122",
+      "w006175"
+    ],
+    "word_forms": {
+      "w002030": "makes",
+      "w002276": "easier",
+      "w003388": "neighbors",
+      "w006175": "disputes"
+    },
+    "sentence": "Clear communication makes it easier for neighbors to resolve small disputes.",
+    "translation": "意思疎通が明確だと、近所の人同士でちょっとした争いを解決しやすくなる。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 19,
+        "translation": "明確な意思疎通は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 20,
+        "end": 25,
+        "translation": "～にする"
+      },
+      {
+        "role": "O",
+        "label": "形式目的語",
+        "start": 26,
+        "end": 28
+      },
+      {
+        "role": "C",
+        "label": "目的格補語",
+        "start": 29,
+        "end": 35,
+        "translation": "より容易に"
+      },
+      {
+        "role": "O",
+        "label": "意味上の目的語",
+        "start": 36,
+        "end": 75,
+        "translation": "近所の人同士でちょっとした争いを解決することを",
+        "children": [
+          {
+            "role": "S",
+            "label": "意味上の主語",
+            "start": 40,
+            "end": 49,
+            "translation": "近所の人々が"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 53,
+            "end": 60,
+            "translation": "解決する"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 61,
+            "end": 75,
+            "translation": "ちょっとした争いを"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "makes it easier for neighbors to resolve small disputes",
+        "description": "make it ＋ 形容詞 ＋ to 不定詞の形で、it が後ろの不定詞句の内容を受ける。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "for neighbors は、争いを解決するのが誰かを示す。"
+  },
+  {
+    "id": "s000120",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000032",
+      "w002171",
+      "w002009",
+      "w002269",
+      "w003536",
+      "w005236",
+      "w000282",
+      "w002183"
+    ],
+    "word_forms": {
+      "w002009": "had",
+      "w002269": "grown",
+      "w002183": "changed"
+    },
+    "sentence": "Although the city had grown rapidly, its infrastructure had barely changed.",
+    "translation": "その都市は急速に成長していたが、社会基盤はほとんど変わっていなかった。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "譲歩節",
+        "start": 0,
+        "end": 35,
+        "translation": "その都市は急速に成長していたが",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 9,
+            "end": 17,
+            "translation": "その都市は"
+          },
+          {
+            "role": "V",
+            "label": "過去完了",
+            "start": 18,
+            "end": 27,
+            "translation": "成長していた"
+          },
+          {
+            "role": "M",
+            "label": "副詞",
+            "start": 28,
+            "end": 35,
+            "translation": "急速に"
+          }
+        ]
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 37,
+        "end": 55,
+        "translation": "その社会基盤は"
+      },
+      {
+        "role": "V",
+        "label": "過去完了",
+        "start": 56,
+        "end": 74,
+        "translation": "ほとんど変わっていなかった"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "Although the city had grown rapidly",
+        "description": "Although 節で都市が成長していたことを先に述べ、主節で社会基盤の変化が乏しかったことを示す。"
+      }
+    ],
+    "grammar_tags": [
+      "concession"
+    ],
+    "explanation": "barely は changed にかかり、「ほとんど変わっていなかった」となる。"
+  },
+  {
+    "id": "s000121",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002064",
+      "w000654",
+      "w002151",
+      "w002731",
+      "w002173",
+      "w002771",
+      "w002312",
+      "w002004",
+      "w002414",
+      "w002541"
+    ],
+    "word_forms": {
+      "w002151": "kept",
+      "w002771": "classmates",
+      "w002312": "offered",
+      "w002541": "notes"
+    },
+    "sentence": "Because his illness kept him at home, his classmates offered to send him their notes.",
+    "translation": "病気で外出できなかったため、クラスメートたちはノートを送ろうかと申し出た。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "理由節",
+        "start": 0,
+        "end": 36,
+        "translation": "病気で外出できなかったため",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 8,
+            "end": 19,
+            "translation": "彼の病気が"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 20,
+            "end": 24,
+            "translation": "とどまらせた"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 25,
+            "end": 28,
+            "translation": "彼を"
+          },
+          {
+            "role": "C",
+            "label": "補語",
+            "start": 29,
+            "end": 36,
+            "translation": "家に"
+          }
+        ]
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 38,
+        "end": 52,
+        "translation": "クラスメートたちは"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 53,
+        "end": 60,
+        "translation": "申し出た"
+      },
+      {
+        "role": "O",
+        "label": "不定詞句",
+        "start": 61,
+        "end": 84,
+        "translation": "彼にノートを送ることを"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "offered to send him their notes",
+        "description": "offer to do で「～しようと申し出る」。send の後ろには、送る相手と送る物が続く。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "Because 節が、クラスメートたちが申し出た理由を述べている。"
+  },
+  {
+    "id": "s000122",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002257",
+      "w002058",
+      "w002088",
+      "w002138",
+      "w000994",
+      "w002946",
+      "w002024",
+      "w002397"
+    ],
+    "word_forms": {
+      "w002257": "questions",
+      "w002058": "students",
+      "w002946": "concerns"
+    },
+    "sentence": "The questions that students ask often reflect their concerns about the future.",
+    "translation": "生徒たちがする質問は、将来への不安を反映していることが多い。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 31,
+        "translation": "生徒たちがする質問は",
+        "children": [
+          {
+            "role": "S",
+            "label": "先行詞",
+            "start": 0,
+            "end": 13,
+            "translation": "質問",
+            "id": "questions"
+          },
+          {
+            "role": "M",
+            "label": "関係詞節",
+            "start": 14,
+            "end": 31,
+            "translation": "生徒たちがする",
+            "modifies": "questions",
+            "children": [
+              {
+                "role": "O",
+                "label": "関係代名詞",
+                "start": 14,
+                "end": 18
+              },
+              {
+                "role": "S",
+                "label": "主語",
+                "start": 19,
+                "end": 27
+              },
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 28,
+                "end": 31,
+                "translation": "尋ねる"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "M",
+        "label": "頻度の副詞",
+        "start": 32,
+        "end": 37,
+        "translation": "よく"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 38,
+        "end": 45,
+        "translation": "反映する"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 46,
+        "end": 77,
+        "translation": "彼らの将来への不安を"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "that students ask",
+        "description": "that は the questions を先行詞とし、節内で ask の目的語になる。"
+      }
+    ],
+    "grammar_tags": [
+      "relative_clause"
+    ],
+    "explanation": "often は主節の reflect にかかり、質問が不安を反映する頻度を示す。"
+  },
+  {
+    "id": "s000123",
+    "level": "university_entrance",
+    "word_ids": [
+      "w007859",
+      "w002250",
+      "w002004",
+      "w002137",
+      "w002151",
+      "w002100"
+    ],
+    "word_forms": {
+      "w007859": "begged",
+      "w002100": "children"
+    },
+    "sentence": "The children begged their father to let them keep the kitten.",
+    "translation": "子どもたちは、その子猫を飼わせてほしいと父親に懇願した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 12,
+        "translation": "子どもたちは"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 13,
+        "end": 19,
+        "translation": "懇願した"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 20,
+        "end": 32,
+        "translation": "父親に"
+      },
+      {
+        "role": "C",
+        "label": "不定詞句",
+        "start": 33,
+        "end": 60,
+        "translation": "その子猫を飼わせてほしいと",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 36,
+            "end": 39,
+            "translation": "～させる"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 40,
+            "end": 44,
+            "translation": "子どもたちに"
+          },
+          {
+            "role": "C",
+            "label": "原形不定詞句",
+            "start": 45,
+            "end": 60,
+            "translation": "その子猫を飼う"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "begged their father to let them keep the kitten",
+        "description": "beg ＋ 人 ＋ to 不定詞で「人に～するよう懇願する」。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "許可するのは父親で、子猫を飼うのは them が指す子どもたちである。"
+  },
+  {
+    "id": "s000124",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002042",
+      "w002022",
+      "w000126",
+      "w002537",
+      "w002135",
+      "w005226",
+      "w002018",
+      "w002213"
+    ],
+    "sentence": "If you would rather discuss the problem in person, I can meet you tomorrow.",
+    "translation": "その問題について直接話し合いたいのであれば、明日お会いできます。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "条件節",
+        "start": 0,
+        "end": 49,
+        "translation": "その問題について直接話し合いたいのであれば",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 3,
+            "end": 6
+          },
+          {
+            "role": "V",
+            "label": "動詞句",
+            "start": 7,
+            "end": 27,
+            "translation": "できれば話し合いたい"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 28,
+            "end": 39,
+            "translation": "その問題について"
+          },
+          {
+            "role": "M",
+            "label": "副詞句",
+            "start": 40,
+            "end": 49,
+            "translation": "直接会って"
+          }
+        ]
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 51,
+        "end": 52
+      },
+      {
+        "role": "V",
+        "label": "動詞句",
+        "start": 53,
+        "end": 61,
+        "translation": "会える"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 62,
+        "end": 65,
+        "translation": "あなたに"
+      },
+      {
+        "role": "M",
+        "label": "時の副詞",
+        "start": 66,
+        "end": 74,
+        "translation": "明日"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "If you would rather discuss the problem in person",
+        "description": "if 節は相手の希望を条件として示し、主節でその場合の対応を述べる。"
+      }
+    ],
+    "grammar_tags": [
+      "condition"
+    ],
+    "explanation": "would rather の後ろの discuss は原形で、in person は話し合う方法を表す。"
+  },
+  {
+    "id": "s000125",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002331",
+      "w002060",
+      "w003064",
+      "w002004",
+      "w002303",
+      "w002013",
+      "w008015",
+      "w002314",
+      "w002204"
+    ],
+    "word_forms": {
+      "w003064": "wished",
+      "w002013": "had"
+    },
+    "sentence": "Everyone who wished to speak had to stand up first.",
+    "translation": "発言したい人は皆、まず立ち上がる必要があった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 28,
+        "translation": "発言したい人は皆",
+        "children": [
+          {
+            "role": "S",
+            "label": "先行詞",
+            "start": 0,
+            "end": 8,
+            "translation": "皆",
+            "id": "everyone"
+          },
+          {
+            "role": "M",
+            "label": "関係詞節",
+            "start": 9,
+            "end": 28,
+            "translation": "発言したいと思った",
+            "modifies": "everyone",
+            "children": [
+              {
+                "role": "S",
+                "label": "関係代名詞",
+                "start": 9,
+                "end": 12
+              },
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 13,
+                "end": 19,
+                "translation": "望んだ"
+              },
+              {
+                "role": "O",
+                "label": "不定詞句",
+                "start": 20,
+                "end": 28,
+                "translation": "発言することを"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "動詞句",
+        "start": 29,
+        "end": 44,
+        "translation": "立ち上がる必要があった"
+      },
+      {
+        "role": "M",
+        "label": "副詞",
+        "start": 45,
+        "end": 50,
+        "translation": "まず"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "who wished to speak",
+        "description": "who 以下が everyone を修飾して、立ち上がる必要があった人を限定する。"
+      }
+    ],
+    "grammar_tags": [
+      "relative_clause"
+    ],
+    "explanation": "had to によって、立ち上がることが発言の前に必要だったと分かる。"
+  },
+  {
+    "id": "s000126",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002312",
+      "w002004",
+      "w004005",
+      "w002006",
+      "w000061",
+      "w002007",
+      "w002414",
+      "w002495",
+      "w002319"
+    ],
+    "word_forms": {
+      "w002312": "offered",
+      "w002414": "sending"
+    },
+    "sentence": "She offered to apologize to the customer for sending the wrong order.",
+    "translation": "彼女は、注文と違う品を送ったことについて客に謝罪すると申し出た。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 3,
+        "translation": "彼女は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 4,
+        "end": 11,
+        "translation": "申し出た"
+      },
+      {
+        "role": "O",
+        "label": "不定詞句",
+        "start": 12,
+        "end": 68,
+        "translation": "注文と違う品を送ったことについて客に謝罪することを",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 15,
+            "end": 24,
+            "translation": "謝罪する"
+          },
+          {
+            "role": "M",
+            "label": "相手を示す前置詞句",
+            "start": 25,
+            "end": 40,
+            "translation": "客に"
+          },
+          {
+            "role": "M",
+            "label": "理由を示す前置詞句",
+            "start": 41,
+            "end": 68,
+            "translation": "注文と違う品を送ったことについて"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "offered to apologize",
+        "description": "offered の後ろの不定詞が、彼女がしようと申し出た行動を示す。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "apologize to A for B では、to の後ろが謝る相手、for の後ろが謝る理由になる。"
+  },
+  {
+    "id": "s000127",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002304",
+      "w002156",
+      "w002005",
+      "w002789",
+      "w002009",
+      "w003927",
+      "w002016",
+      "w003388"
+    ],
+    "word_forms": {
+      "w002156": "began",
+      "w002789": "owners",
+      "w002009": "had",
+      "w003927": "rented"
+    },
+    "sentence": "The business began in a garage that the owners had rented from a neighbor.",
+    "translation": "その事業は、経営者たちが近所の人から借りていた車庫で始まった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 12,
+        "translation": "その事業は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 13,
+        "end": 18,
+        "translation": "始まった"
+      },
+      {
+        "role": "M",
+        "label": "前置詞句",
+        "start": 19,
+        "end": 73,
+        "translation": "経営者たちが近所の人から借りていた車庫で",
+        "children": [
+          {
+            "role": "O",
+            "label": "先行詞",
+            "start": 22,
+            "end": 30,
+            "translation": "車庫",
+            "id": "garage"
+          },
+          {
+            "role": "M",
+            "label": "関係詞節",
+            "start": 31,
+            "end": 73,
+            "translation": "経営者たちが近所の人から借りていた",
+            "modifies": "garage",
+            "children": [
+              {
+                "role": "O",
+                "label": "関係代名詞",
+                "start": 31,
+                "end": 35
+              },
+              {
+                "role": "S",
+                "label": "主語",
+                "start": 36,
+                "end": 46,
+                "translation": "経営者たちが"
+              },
+              {
+                "role": "V",
+                "label": "過去完了",
+                "start": 47,
+                "end": 57,
+                "translation": "借りていた"
+              },
+              {
+                "role": "M",
+                "label": "前置詞句",
+                "start": 58,
+                "end": 73,
+                "translation": "近所の人から"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "that the owners had rented from a neighbor",
+        "description": "that は a garage を先行詞とし、rented の目的語に当たる。"
+      }
+    ],
+    "grammar_tags": [
+      "relative_clause"
+    ],
+    "explanation": "had rented は、事業を始める前に車庫を借りていたことを示す。"
+  },
+  {
+    "id": "s000128",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002078",
+      "w002083",
+      "w002177",
+      "w002017",
+      "w004225",
+      "w002011",
+      "w002995",
+      "w002001",
+      "w003154"
+    ],
+    "word_forms": {
+      "w002177": "reading",
+      "w002017": "did",
+      "w002001": "was"
+    },
+    "sentence": "Only after reading the label did I realise that the bottle was empty.",
+    "translation": "ラベルを読んで初めて、その瓶が空だと気づいた。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "時を限定する副詞句",
+        "start": 0,
+        "end": 28,
+        "translation": "ラベルを読んで初めて"
+      },
+      {
+        "role": "V",
+        "label": "倒置した助動詞",
+        "start": 29,
+        "end": 32
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 33,
+        "end": 34
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 35,
+        "end": 42,
+        "translation": "気づいた"
+      },
+      {
+        "role": "O",
+        "label": "that 節",
+        "start": 43,
+        "end": 68,
+        "translation": "その瓶が空だと",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 48,
+            "end": 58,
+            "translation": "その瓶が"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 59,
+            "end": 62
+          },
+          {
+            "role": "C",
+            "label": "補語",
+            "start": 63,
+            "end": 68,
+            "translation": "空だ"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "Only after reading the label did I realise",
+        "description": "時を限定する only after の句が文頭に出ると、助動詞 did が主語より前に置かれる。"
+      }
+    ],
+    "grammar_tags": [
+      "inversion"
+    ],
+    "explanation": "realise はイギリス英語の綴り。気づいた内容は that 節に入っている。"
+  },
+  {
+    "id": "s000129",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002273",
+      "w002036",
+      "w002638",
+      "w002004",
+      "w007574",
+      "w002155",
+      "w002062",
+      "w002775",
+      "w002006",
+      "w003407",
+      "w002014",
+      "w002278"
+    ],
+    "word_forms": {
+      "w002036": "used",
+      "w002638": "cameras",
+      "w002155": "animals",
+      "w002062": "came"
+    },
+    "sentence": "The team used cameras to track the animals that came down to the river at night.",
+    "translation": "チームは、夜に川まで下りてくる動物を追跡するためにカメラを使った。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 8,
+        "translation": "チームは"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 9,
+        "end": 13,
+        "translation": "使った"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 14,
+        "end": 21,
+        "translation": "カメラを"
+      },
+      {
+        "role": "M",
+        "label": "目的の不定詞句",
+        "start": 22,
+        "end": 79,
+        "translation": "夜に川まで下りてくる動物を追跡するために",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 25,
+            "end": 30,
+            "translation": "追跡する"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 31,
+            "end": 79,
+            "translation": "夜に川まで下りてくる動物を",
+            "children": [
+              {
+                "role": "O",
+                "label": "先行詞",
+                "start": 31,
+                "end": 42,
+                "translation": "動物",
+                "id": "animals"
+              },
+              {
+                "role": "M",
+                "label": "関係詞節",
+                "start": 43,
+                "end": 79,
+                "translation": "夜に川まで下りてくる",
+                "modifies": "animals",
+                "children": [
+                  {
+                    "role": "S",
+                    "label": "関係代名詞",
+                    "start": 43,
+                    "end": 47
+                  },
+                  {
+                    "role": "V",
+                    "label": "動詞",
+                    "start": 48,
+                    "end": 52,
+                    "translation": "やって来た"
+                  },
+                  {
+                    "role": "M",
+                    "label": "方向の副詞句",
+                    "start": 53,
+                    "end": 70,
+                    "translation": "川まで下りて"
+                  },
+                  {
+                    "role": "M",
+                    "label": "時の副詞句",
+                    "start": 71,
+                    "end": 79,
+                    "translation": "夜に"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "to track the animals",
+        "description": "カメラを使った目的を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "that 節は、追跡の対象になった動物を説明している。"
+  },
+  {
+    "id": "s000130",
+    "level": "university_entrance",
+    "word_ids": [
+      "w003348",
+      "w006141",
+      "w002033",
+      "w005668",
+      "w002508",
+      "w002338",
+      "w002218"
+    ],
+    "word_forms": {
+      "w006141": "denied",
+      "w002033": "seeing",
+      "w002218": "turning"
+    },
+    "sentence": "The driver denied seeing the warning sign before turning left.",
+    "translation": "運転手は、左折する前に警告標識を見たことを否定した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 10,
+        "translation": "運転手は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 11,
+        "end": 17,
+        "translation": "否定した"
+      },
+      {
+        "role": "O",
+        "label": "動名詞句",
+        "start": 18,
+        "end": 61,
+        "translation": "左折する前に警告標識を見たことを",
+        "children": [
+          {
+            "role": "V",
+            "label": "動名詞",
+            "start": 18,
+            "end": 24,
+            "translation": "見たこと"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 25,
+            "end": 41,
+            "translation": "警告標識を"
+          },
+          {
+            "role": "M",
+            "label": "時の前置詞句",
+            "start": 42,
+            "end": 61,
+            "translation": "左折する前に"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "denied seeing the warning sign",
+        "description": "deny doing は「～したことを否定する」。seeing が否定した行為を示す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "左折した人も、標識を見たことを否定した運転手である。"
+  },
+  {
+    "id": "s000131",
+    "level": "university_entrance",
+    "word_ids": [
+      "w003165",
+      "w002001",
+      "w002087",
+      "w002122",
+      "w002007",
+      "w000936",
+      "w002890",
+      "w002002",
+      "w002209",
+      "w002004",
+      "w002180",
+      "w003002"
+    ],
+    "word_forms": {
+      "w002001": "was",
+      "w002209": "decided"
+    },
+    "sentence": "The hall was too small for the audience, and so we decided to move the concert outdoors.",
+    "translation": "ホールは聴衆を収容するには狭すぎたので、コンサートを屋外に移すことにした。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 8,
+        "translation": "ホールは"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 9,
+        "end": 12
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 13,
+        "end": 39,
+        "translation": "聴衆を収容するには狭すぎた"
+      },
+      {
+        "role": "M",
+        "label": "接続表現",
+        "start": 41,
+        "end": 47,
+        "translation": "それで"
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 48,
+        "end": 50
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 51,
+        "end": 58,
+        "translation": "決めた"
+      },
+      {
+        "role": "O",
+        "label": "不定詞句",
+        "start": 59,
+        "end": 87,
+        "translation": "コンサートを屋外に移すことを",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 62,
+            "end": 66,
+            "translation": "移す"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 67,
+            "end": 78,
+            "translation": "コンサートを"
+          },
+          {
+            "role": "M",
+            "label": "副詞",
+            "start": 79,
+            "end": 87,
+            "translation": "屋外へ"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "decided to move the concert outdoors",
+        "description": "decide to do で「～することに決める」。不定詞句が決めた内容を示す。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "and so が、ホールの広さという事情と、会場を移すという判断をつなぐ。"
+  },
+  {
+    "id": "s000132",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002009",
+      "w000031",
+      "w002621",
+      "w002941",
+      "w002021",
+      "w002674",
+      "w003840"
+    ],
+    "word_forms": {
+      "w002009": "had",
+      "w002621": "finished",
+      "w003840": "went out"
+    },
+    "sentence": "We had already finished breakfast when the power went out.",
+    "translation": "停電したときには、私たちはもう朝食を食べ終えていた。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 2,
+        "translation": "私たちは"
+      },
+      {
+        "role": "V",
+        "label": "過去完了",
+        "start": 3,
+        "end": 23,
+        "translation": "もう済ませていた"
+      },
+      {
+        "role": "O",
+        "label": "目的語",
+        "start": 24,
+        "end": 33,
+        "translation": "朝食を"
+      },
+      {
+        "role": "M",
+        "label": "時の副詞節",
+        "start": 34,
+        "end": 57,
+        "translation": "停電したときには",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 39,
+            "end": 48,
+            "translation": "電気が"
+          },
+          {
+            "role": "V",
+            "label": "句動詞",
+            "start": 49,
+            "end": 57,
+            "translation": "止まった"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "had already finished breakfast",
+        "description": "had ＋ 過去分詞で、停電が起きる前に朝食を済ませていたことを示す。"
+      }
+    ],
+    "grammar_tags": [
+      "past_perfect"
+    ],
+    "explanation": "過去の基準時を示すのは when 以下である。"
+  },
+  {
+    "id": "s000133",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002895",
+      "w003606",
+      "w002105",
+      "w002005",
+      "w003154",
+      "w002231"
+    ],
+    "word_forms": {
+      "w003606": "damaged",
+      "w002105": "started"
+    },
+    "sentence": "The fire that damaged the roof started in an empty room.",
+    "translation": "屋根に被害を与えた火事は、誰もいない部屋から出火した。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 30,
+        "translation": "屋根に被害を与えた火事は",
+        "children": [
+          {
+            "role": "S",
+            "label": "先行詞",
+            "start": 0,
+            "end": 8,
+            "translation": "火事",
+            "id": "fire"
+          },
+          {
+            "role": "M",
+            "label": "関係詞節",
+            "start": 9,
+            "end": 30,
+            "translation": "屋根に被害を与えた",
+            "modifies": "fire",
+            "children": [
+              {
+                "role": "S",
+                "label": "関係代名詞",
+                "start": 9,
+                "end": 13
+              },
+              {
+                "role": "V",
+                "label": "動詞",
+                "start": 14,
+                "end": 21,
+                "translation": "被害を与えた"
+              },
+              {
+                "role": "O",
+                "label": "目的語",
+                "start": 22,
+                "end": 30,
+                "translation": "屋根に"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 31,
+        "end": 38,
+        "translation": "始まった"
+      },
+      {
+        "role": "M",
+        "label": "場所の前置詞句",
+        "start": 39,
+        "end": 55,
+        "translation": "誰もいない部屋で"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "that damaged the roof",
+        "description": "関係代名詞 that は the fire を先行詞とし、damaged の主語になる。"
+      }
+    ],
+    "grammar_tags": [
+      "relative_clause"
+    ],
+    "explanation": "主節の動詞 started の後ろで、出火した場所を示している。"
+  },
+  {
+    "id": "s000134",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000032",
+      "w002044",
+      "w007594",
+      "w002037",
+      "w002008",
+      "w002353",
+      "w002032",
+      "w002001",
+      "w003227"
+    ],
+    "word_forms": {
+      "w002044": "looked",
+      "w002001": "was",
+      "w003227": "bothering"
+    },
+    "sentence": "Although he looked troubled, he could not explain what was bothering him.",
+    "translation": "彼は悩んでいるように見えたが、何が気がかりなのか説明できなかった。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "譲歩節",
+        "start": 0,
+        "end": 27,
+        "translation": "彼は悩んでいるように見えたが",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 9,
+            "end": 11
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 12,
+            "end": 18,
+            "translation": "～に見えた"
+          },
+          {
+            "role": "C",
+            "label": "補語",
+            "start": 19,
+            "end": 27,
+            "translation": "悩んでいる"
+          }
+        ]
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 29,
+        "end": 31,
+        "translation": "彼は"
+      },
+      {
+        "role": "V",
+        "label": "動詞句",
+        "start": 32,
+        "end": 49,
+        "translation": "説明できなかった"
+      },
+      {
+        "role": "O",
+        "label": "間接疑問節",
+        "start": 50,
+        "end": 72,
+        "translation": "何が気がかりなのか",
+        "children": [
+          {
+            "role": "S",
+            "label": "疑問代名詞",
+            "start": 50,
+            "end": 54,
+            "translation": "何が"
+          },
+          {
+            "role": "V",
+            "label": "進行形",
+            "start": 55,
+            "end": 68,
+            "translation": "悩ませていた"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 69,
+            "end": 72,
+            "translation": "彼を"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "what was bothering him",
+        "description": "what が was bothering の主語になり、節全体が explain の目的語になる。"
+      }
+    ],
+    "grammar_tags": [
+      "embedded_question"
+    ],
+    "explanation": "looked troubled で外から見た様子を述べ、what 以下で説明できなかった内容を示す。"
+  },
+  {
+    "id": "s000135",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002035",
+      "w003324",
+      "w006410",
+      "w002265",
+      "w002004",
+      "w002170",
+      "w002016",
+      "w004316",
+      "w002006",
+      "w003377"
+    ],
+    "word_forms": {
+      "w002035": "takes",
+      "w002265": "minutes"
+    },
+    "sentence": "It takes approximately forty minutes to walk from the village to the lake.",
+    "translation": "村から湖まで歩くと、およそ40分かかる。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "形式主語",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 3,
+        "end": 8,
+        "translation": "かかる"
+      },
+      {
+        "role": "O",
+        "label": "時間を表す名詞句",
+        "start": 9,
+        "end": 36,
+        "translation": "およそ40分"
+      },
+      {
+        "role": "S",
+        "label": "意味上の主語",
+        "start": 37,
+        "end": 73,
+        "translation": "村から湖まで歩くこと",
+        "children": [
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 40,
+            "end": 44,
+            "translation": "歩く"
+          },
+          {
+            "role": "M",
+            "label": "出発点と到達点",
+            "start": 45,
+            "end": 73,
+            "translation": "村から湖まで"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "It takes approximately forty minutes to walk from the village to the lake",
+        "description": "It takes ＋ 時間 ＋ to do で「～するのにどれだけ時間がかかるか」を表す。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "approximately は forty minutes にかかり、所要時間がおおよその数値であることを示す。"
+  },
+  {
+    "id": "s000136",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002032",
+      "w000652",
+      "w002001",
+      "w004739",
+      "w002220",
+      "w002868",
+      "w002045",
+      "w002009",
+      "w002592",
+      "w000584",
+      "w001800"
+    ],
+    "word_forms": {
+      "w000652": "struck",
+      "w002001": "was",
+      "w002868": "maps",
+      "w002009": "had",
+      "w002592": "drawn"
+    },
+    "sentence": "What struck me was the similarity between the two maps, which had been drawn a century apart.",
+    "translation": "私の印象に残ったのは、100年も隔てて描かれた二枚の地図の類似性だった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語の関係詞節",
+        "start": 0,
+        "end": 14,
+        "translation": "私の印象に残ったこと",
+        "children": [
+          {
+            "role": "S",
+            "label": "関係代名詞",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 5,
+            "end": 11,
+            "translation": "印象づけた"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 12,
+            "end": 14
+          }
+        ]
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 15,
+        "end": 18
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 19,
+        "end": 92,
+        "translation": "100年の間隔を置いて描かれた二枚の地図が似ていたこと",
+        "children": [
+          {
+            "role": "C",
+            "label": "名詞句",
+            "start": 19,
+            "end": 54,
+            "translation": "二枚の地図の類似性",
+            "children": [
+              {
+                "role": "S",
+                "label": "先行詞",
+                "start": 42,
+                "end": 54,
+                "translation": "二枚の地図",
+                "id": "maps"
+              }
+            ]
+          },
+          {
+            "role": "M",
+            "label": "非制限用法の関係詞節",
+            "start": 56,
+            "end": 92,
+            "translation": "100年の間隔を置いて描かれていた",
+            "modifies": "maps",
+            "children": [
+              {
+                "role": "S",
+                "label": "関係代名詞",
+                "start": 56,
+                "end": 61
+              },
+              {
+                "role": "V",
+                "label": "過去完了の受動態",
+                "start": 62,
+                "end": 76,
+                "translation": "描かれていた"
+              },
+              {
+                "role": "M",
+                "label": "時の副詞句",
+                "start": 77,
+                "end": 92,
+                "translation": "100年の間隔を置いて"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "What struck me",
+        "description": "what は「～すること」を表し、節全体が was の主語になる。"
+      },
+      {
+        "point": "which had been drawn a century apart",
+        "description": "which は the two maps を受け、二枚が描かれた時期について補足する。"
+      }
+    ],
+    "grammar_tags": [
+      "free_relative",
+      "relative_clause"
+    ],
+    "explanation": "was の後ろで、何が印象に残ったかが具体的に示される。"
+  },
+  {
+    "id": "s000137",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002068",
+      "w002001",
+      "w002066",
+      "w003349",
+      "w002064",
+      "w002036",
+      "w002430",
+      "w000273",
+      "w002004",
+      "w002180",
+      "w002114",
+      "w002301",
+      "w002003",
+      "w002130"
+    ],
+    "word_forms": {
+      "w002001": "is",
+      "w002036": "uses"
+    },
+    "sentence": "The new pump is more efficient because it uses less electricity to move the same amount of water.",
+    "translation": "新しいポンプの方が効率がよい。同じ量の水を移動させるのに必要な電力が少ないからだ。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 12,
+        "translation": "新しいポンプは"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 13,
+        "end": 15
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 16,
+        "end": 30,
+        "translation": "より効率がよい"
+      },
+      {
+        "role": "M",
+        "label": "理由節",
+        "start": 31,
+        "end": 96,
+        "translation": "同じ量の水を移動させるのに使う電力が少ないから",
+        "children": [
+          {
+            "role": "S",
+            "label": "主語",
+            "start": 39,
+            "end": 41,
+            "translation": "そのポンプは"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 42,
+            "end": 46,
+            "translation": "使う"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 47,
+            "end": 63,
+            "translation": "より少ない電力を"
+          },
+          {
+            "role": "M",
+            "label": "不定詞句",
+            "start": 64,
+            "end": 96,
+            "translation": "同じ量の水を移動させるために"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "more efficient",
+        "description": "more ＋ 形容詞で比較級を作る。文脈上、以前のポンプより効率がよいという意味。"
+      }
+    ],
+    "grammar_tags": [
+      "comparison"
+    ],
+    "explanation": "because 以下では、同じ量の水を動かすときの電力で効率を比較している。"
+  },
+  {
+    "id": "s000138",
+    "level": "university_entrance",
+    "word_ids": [
+      "w000909",
+      "w002030",
+      "w000030",
+      "w002007",
+      "w003091",
+      "w002004",
+      "w004774",
+      "w002130",
+      "w000014",
+      "w003153",
+      "w003195"
+    ],
+    "word_forms": {
+      "w002030": "made",
+      "w003091": "farmers"
+    },
+    "sentence": "The invention made it possible for farmers to store water through the dry season.",
+    "translation": "その発明によって、農家は乾季を通じて水を貯蔵できるようになった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 13,
+        "translation": "その発明は"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 14,
+        "end": 18,
+        "translation": "～にした"
+      },
+      {
+        "role": "O",
+        "label": "形式目的語",
+        "start": 19,
+        "end": 21
+      },
+      {
+        "role": "C",
+        "label": "目的格補語",
+        "start": 22,
+        "end": 30,
+        "translation": "可能に"
+      },
+      {
+        "role": "O",
+        "label": "意味上の目的語",
+        "start": 31,
+        "end": 80,
+        "translation": "農家が乾季を通じて水を貯蔵することを",
+        "children": [
+          {
+            "role": "S",
+            "label": "意味上の主語",
+            "start": 35,
+            "end": 42,
+            "translation": "農家が"
+          },
+          {
+            "role": "V",
+            "label": "動詞",
+            "start": 46,
+            "end": 51,
+            "translation": "貯蔵する"
+          },
+          {
+            "role": "O",
+            "label": "目的語",
+            "start": 52,
+            "end": 57,
+            "translation": "水を"
+          },
+          {
+            "role": "M",
+            "label": "時の前置詞句",
+            "start": 58,
+            "end": 80,
+            "translation": "乾季を通じて"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "made it possible for farmers to store water",
+        "description": "it は形式目的語で、可能になった内容は後ろの不定詞句が示す。"
+      }
+    ],
+    "grammar_tags": [
+      "verb_pattern"
+    ],
+    "explanation": "実際に水を貯蔵するのは、for の後ろにある farmers である。"
+  },
+  {
+    "id": "s000139",
+    "level": "university_entrance",
+    "word_ids": [
+      "w001071",
+      "w002001",
+      "w002087",
+      "w002004",
+      "w002180",
+      "w002240",
+      "w002392"
+    ],
+    "word_forms": {
+      "w002001": "was"
+    },
+    "sentence": "The mummy was too fragile to move without a special container.",
+    "translation": "そのミイラは壊れやすく、特殊な容器なしでは移動させられなかった。",
+    "structure": [
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 0,
+        "end": 9,
+        "translation": "そのミイラは"
+      },
+      {
+        "role": "V",
+        "label": "動詞",
+        "start": 10,
+        "end": 13
+      },
+      {
+        "role": "C",
+        "label": "補語",
+        "start": 14,
+        "end": 61,
+        "translation": "壊れやすく、特殊な容器なしでは移動させられない",
+        "children": [
+          {
+            "role": "C",
+            "label": "形容詞句",
+            "start": 14,
+            "end": 25,
+            "translation": "壊れやすすぎる"
+          },
+          {
+            "role": "M",
+            "label": "不定詞句",
+            "start": 26,
+            "end": 61,
+            "translation": "特殊な容器なしで移動させるには"
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "point": "too fragile to move without a special container",
+        "description": "too ＋ 形容詞 ＋ to 不定詞で「…すぎて～できない」。"
+      }
+    ],
+    "grammar_tags": [
+      "infinitive"
+    ],
+    "explanation": "the mummy は was の主語で、意味の上では move の対象になる。"
+  },
+  {
+    "id": "s000140",
+    "level": "university_entrance",
+    "word_ids": [
+      "w002240",
+      "w003056",
+      "w002003",
+      "w002318",
+      "w003192",
+      "w002503",
+      "w002022",
+      "w002009",
+      "w002806",
+      "w002046",
+      "w002496"
+    ],
+    "word_forms": {
+      "w003192": "residents",
+      "w002806": "closed",
+      "w002046": "years"
+    },
+    "sentence": "Without the support of local residents, the library would have closed years ago.",
+    "translation": "地元住民の支援がなかったら、その図書館は何年も前に閉館していただろう。",
+    "structure": [
+      {
+        "role": "M",
+        "label": "条件を表す前置詞句",
+        "start": 0,
+        "end": 38,
+        "translation": "地元住民の支援がなかったら"
+      },
+      {
+        "role": "S",
+        "label": "主語",
+        "start": 40,
+        "end": 51,
+        "translation": "その図書館は"
+      },
+      {
+        "role": "V",
+        "label": "動詞句",
+        "start": 52,
+        "end": 69,
+        "translation": "閉館していただろう"
+      },
+      {
+        "role": "M",
+        "label": "時の副詞句",
+        "start": 70,
+        "end": 79,
+        "translation": "何年も前に"
+      }
+    ],
+    "grammar": [
+      {
+        "point": "Without the support of local residents",
+        "description": "without ＋ 名詞句で「～がなかったら」という条件を表せる。"
+      }
+    ],
+    "grammar_tags": [
+      "condition"
+    ],
+    "explanation": "would have closed は、実際には起きなかった過去の結果を述べている。"
   }
 ]
