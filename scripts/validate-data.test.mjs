@@ -35,6 +35,10 @@ test('配布する教材を読み込み、優先カードだけを教材順とID
   assert.equal(new Set(approach.map(card => card.id)).size, 2);
   const reference = materials.sentence.find(card => card.id === 's000005');
   assert.ok(reference.word_ids.includes(approach.find(card => card.pos === 'NOUN').id));
+  for (const card of approach) {
+    assert.deepEqual(materials.sentencesByWordId.get(card.id) ?? [],
+      sentences.filter(sentence => sentence.word_ids.includes(card.id)));
+  }
 });
 
 test('優先対象外と旧IDは出題や現在の集計から外れ、累計には残る', () => {
