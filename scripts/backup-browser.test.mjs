@@ -135,6 +135,9 @@ async function metadata() {
   }
 }
 
+// 制限付きの Windows 環境では、Page.navigate の応答待ちやホーム画面の表示待ちで
+// タイムアウトすることがある。同時に別のブラウザテストを実行すると再現する場合もある。
+// 通常の環境で再実行するか、TMP/TEMP を書き込み可能な場所に設定してこのファイルを単独で実行する。
 test('ブラウザでバックアップ通知、JSONのダウンロードと復元、学習実績の共有を確認する',
   { skip: !chrome, timeout: 60000 }, async () => {
     const profile = await mkdtemp(join(tmpdir(), 'tango-backup-'));

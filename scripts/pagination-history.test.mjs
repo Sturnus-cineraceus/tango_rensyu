@@ -74,6 +74,9 @@ const harness = `<!doctype html><iframe src="/index.html"></iframe><pre id="resu
 })();
 </script>`;
 
+// 制限付きの Windows 環境では、一時プロファイル内の IndexedDB を開けず、
+// 「Internal error opening backing store for indexedDB.open.」でホーム画面の表示待ちが失敗することがある。
+// 通常の環境で再実行するか、TMP/TEMP を書き込み可能な場所に設定して再確認する。
 test('一覧のページ送りとSPA画面遷移はブラウザ履歴で復元される', { skip: !browser, timeout: 60000 }, async () => {
   const root = resolve('.');
   const server = createServer(async (request, response) => {
