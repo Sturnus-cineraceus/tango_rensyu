@@ -104,7 +104,7 @@ export function validateMaterials(words, sentences) {
 
 export async function loadMaterials() {
   async function load(name) {
-    const response = await fetch(new URL(`../data/${name}.json`, import.meta.url));
+    const response = await fetch(new URL(`../data/${name}.json`, import.meta.url), { cache: 'no-cache' });
     if (!response.ok) throw new Error('教材を読み込めませんでした。');
     return response.json();
   }
