@@ -33,7 +33,7 @@ let pendingHistory;
 let backupReminderTimer;
 const regularPages = ['home', 'dashboard', 'achievements', 'settings', 'word-index', 'sentence-index'];
 const speech = window.speechSynthesis;
-const canReadSentence = !!speech && typeof window.SpeechSynthesisUtterance === 'function';
+const canReadQuestion = !!speech && typeof window.SpeechSynthesisUtterance === 'function';
 let reading;
 
 function tell(message, error = false) {
@@ -308,9 +308,9 @@ function restoreHistory(state) {
 
 function setReading(utterance) {
   reading = utterance;
-  const button = $('read-sentence');
+  const button = $('read-question');
   button.toggleAttribute('data-reading', !!reading);
-  button.setAttribute('aria-label', reading ? '英文の読み上げを停止する' : '英文を読み上げる');
+  button.setAttribute('aria-label', reading ? '問題の読み上げを停止する' : '問題を読み上げる');
 }
 
 function stopReading() {
@@ -324,7 +324,7 @@ function toggleReading() {
     stopReading();
     return;
   }
-  if (busy || page !== 'study' || $('read-sentence').hidden) return;
+  if (busy || page !== 'study' || $('read-question').hidden) return;
 
   const utterance = new window.SpeechSynthesisUtterance($('question').textContent);
   utterance.lang = 'en-US';
@@ -351,7 +351,7 @@ function renderQuestion() {
   $('instruction').textContent = type === 'word' ?
     '次の英単語の意味を思い出してください。' : '次の英文を日本語に訳してください。';
   $('question').textContent = type === 'word' ? card.word : card.sentence;
-  $('read-sentence').hidden = type !== 'sentence' || !canReadSentence;
+  $('read-question').hidden = !canReadQuestion;
   show('study', false);
   $('question').focus();
 }
@@ -475,8 +475,8 @@ function bind() {
   });
   $('finished-today-review').addEventListener('click', () => start($('finished').dataset.type, 'today'));
   $('reveal').addEventListener('click', revealAnswer);
-  if (canReadSentence) {
-    $('read-sentence').addEventListener('click', toggleReading);
+  if (canReadQuestion) {
+    $('read-question').addEventListener('click', toggleReading);
     window.addEventListener('pagehide', stopReading);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopReading();
