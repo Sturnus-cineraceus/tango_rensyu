@@ -5,339 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="英単語と英文和訳を学習し、覚えた内容を間隔反復で復習できます。">
   <title>単語練習</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./src/app.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="shell header-content">
-      <span class="brand">単語練習</span>
-      <nav aria-label="メインメニュー">
-        <button type="button" data-page="home" aria-current="page" disabled>ホーム</button>
-        <button type="button" data-page="dashboard" disabled>学習記録</button>
-        <button type="button" data-page="achievements" disabled>習熟度</button>
-        <button type="button" data-page="settings" disabled>設定</button>
-      </nav>
-    </div>
-  </header>
   <main class="shell">
     <p id="notice" class="notice" role="status">教材と学習記録を読み込んでいます。</p>
     <noscript><p>このアプリを使うには、ブラウザで JavaScript を有効にしてください。</p></noscript>
-
-    <section id="home" class="page" hidden>
-      <div class="page-header">
-        <h1 tabindex="-1">今日の学習</h1>
-        <p class="muted">学習日 <time id="study-day"></time></p>
-      </div>
-      <div id="backup-reminder-status" class="sr-only" role="status"></div>
-      <aside id="backup-reminder" class="panel backup-reminder" aria-labelledby="backup-reminder-title" hidden>
-        <h2 id="backup-reminder-title">定期的なバックアップのおすすめ</h2>
-        <p>学習記録はお使いのブラウザに保存されています。データの消失に備え、定期的なバックアップをおすすめします。</p>
-        <div class="actions">
-          <button id="backup-reminder-go" class="primary" type="button">バックアップへ</button>
-          <button id="backup-reminder-close" type="button">閉じる</button>
-        </div>
-      </aside>
-      <dl id="home-achievements" class="summary"></dl>
-      <dl id="home-answer-totals" class="summary answer-totals"></dl>
-      <h2 class="section-title">学習を始める</h2>
-      <div class="columns">
-        <article class="panel mode" data-type="word">
-          <div class="mode-heading">
-            <span class="symbol" aria-hidden="true">Aa</span>
-            <div><h3>単語練習</h3><p class="muted">英単語の意味を思い出す</p></div>
-          </div>
-          <dl class="counts">
-            <div><dt>新規</dt><dd data-count="new"></dd></div>
-            <div><dt>復習</dt><dd data-count="review"></dd></div>
-          </dl>
-          <div class="actions">
-            <button type="button" class="primary" data-daily-study>通常学習</button>
-            <button type="button" data-mode="free">任意学習</button>
-          </div>
-        </article>
-        <article class="panel mode" data-type="sentence">
-          <div class="mode-heading">
-            <span class="symbol" aria-hidden="true">≡</span>
-            <div><h3>英文和訳練習</h3><p class="muted">英文を読み、構文と意味を理解する</p></div>
-          </div>
-          <dl class="counts">
-            <div><dt>新規</dt><dd data-count="new"></dd></div>
-            <div><dt>復習</dt><dd data-count="review"></dd></div>
-          </dl>
-          <div class="actions">
-            <button type="button" class="primary" data-daily-study>通常学習</button>
-            <button type="button" data-mode="free">任意学習</button>
-          </div>
-        </article>
-      </div>
-      <section class="panel">
-        <div class="panel-heading"><h2>今週の学習</h2><p id="week-count" class="muted"></p></div>
-        <ol id="study-week" class="study-week"></ol>
-      </section>
-      <button type="button" class="record-link" data-page="achievements">
-        <span class="symbol" aria-hidden="true">↗</span>
-        <span><strong>学習実績を見る</strong><small>習熟度の確認と学習実績の共有</small></span>
-        <span class="record-arrow" aria-hidden="true">›</span>
-      </button>
-    </section>
-
-    <section id="study" class="page" hidden>
-      <div class="page-header">
-        <h1 id="study-title" tabindex="-1"></h1>
-        <p id="counter" class="muted"></p>
-      </div>
-      <progress id="progress" aria-label="回答済みの問題数"></progress>
-      <article id="study-question" class="panel">
-        <p id="instruction" class="muted"></p>
-        <div class="question-row">
-          <h2 id="question" class="study-prompt" lang="en" tabindex="-1"></h2>
-          <button id="read-question" type="button" aria-label="問題を読み上げる" hidden>
-            <svg class="speaker-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <svg class="stop-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/>
-            </svg>
-          </button>
-        </div>
-        <div id="study-actions" class="actions">
-          <button id="reveal" type="button" class="primary" aria-controls="answer" aria-expanded="false">答えを見る</button>
-          <button id="open-example" type="button" aria-controls="study-example" hidden>例文</button>
-        </div>
-        <div id="answer" hidden>
-          <section class="answer-section model-answer">
-            <h3 id="answer-title" tabindex="-1"></h3>
-            <p id="translation" class="model-translation"></p>
-            <dl id="word-answer"></dl>
-          </section>
-          <div id="sentence-detail" hidden>
-            <div id="sentence-analysis" class="sentence-analysis"></div>
-            <section class="answer-section">
-              <h3>対象単語</h3>
-              <dl id="target-words"></dl>
-            </section>
-          </div>
-          <section class="answer-section">
-            <h3>自己評価</h3>
-            <div id="ratings" class="ratings"></div>
-          </section>
-        </div>
-      </article>
-      <article id="study-example" class="panel" data-type="sentence" hidden>
-        <div class="actions"><button id="close-example" type="button">戻る</button></div>
-        <h2 id="example-sentence" class="study-prompt" lang="en" tabindex="-1"></h2>
-        <div id="example-details" class="sentence-analysis" hidden>
-          <section class="answer-section model-answer">
-            <h3>模範和訳</h3>
-            <p id="example-translation" class="model-translation"></p>
-          </section>
-          <div id="example-analysis" class="sentence-analysis"></div>
-        </div>
-      </article>
-    </section>
-
-    <section id="finished" class="page" hidden>
-      <div class="page-header"><h1 tabindex="-1">学習完了</h1></div>
-      <article class="panel">
-        <p id="finished-summary"></p>
-        <dl id="finished-stats" class="stats"></dl>
-        <div class="actions">
-          <button type="button" id="finished-today-review" hidden>今日の復習</button>
-          <button type="button" class="primary" data-page="achievements">習熟度を見る</button>
-          <button type="button" data-page="home">ホームに戻る</button>
-        </div>
-      </article>
-    </section>
-
-    <section id="dashboard" class="page" hidden>
-      <div class="page-header">
-        <h1 tabindex="-1">学習記録</h1>
-        <p class="muted">回答数と評価の分布には、通常学習、任意学習、今日の復習の自己評価を含みます。</p>
-      </div>
-      <dl id="dashboard-achievements" class="summary"></dl>
-      <div id="dashboard-content" class="columns"></div>
-      <div class="actions"><button type="button" data-page="achievements">習熟度を見る</button></div>
-    </section>
-
-    <section id="achievements" class="page" hidden>
-      <div class="page-header">
-        <h1 tabindex="-1">習熟度</h1>
-        <p class="muted"><time id="achievement-day"></time>時点の学習実績</p>
-      </div>
-      <dl id="achievement-totals" class="summary"></dl>
-      <section id="achievement-chart" class="panel">
-        <div class="panel-heading">
-          <div><h2>累計習得数の推移</h2><p class="muted chart-subtitle">初回習得日の記録があるカードの累計</p></div>
-          <div class="period" role="group" aria-label="表示期間" hidden>
-            <button type="button" data-months="1" aria-pressed="false">1ヶ月</button>
-            <button type="button" data-months="3" aria-pressed="true">3ヶ月</button>
-            <button type="button" data-months="6" aria-pressed="false">半年</button>
-            <button type="button" data-months="0" aria-pressed="false">全期間</button>
-          </div>
-        </div>
-        <p class="muted" data-chart-empty>初回習得日の記録があると、ここに推移が表示されます。</p>
-        <div class="chart-plot" hidden>
-          <ul class="chart-legend">
-            <li data-type="word">単語</li><li data-type="sentence">英文</li>
-          </ul>
-          <svg role="group" aria-label="累計習得数の折れ線グラフ"></svg>
-          <p class="chart-detail"><span class="sr-only">左右の矢印キーで日付を移動できます。</span><span data-chart-detail aria-live="polite"></span></p>
-        </div>
-        <p class="muted" data-chart-unknown hidden></p>
-      </section>
-      <section id="weekly-chart" class="panel">
-        <div><h2>週間新規習得数</h2><p class="muted chart-subtitle">直近8週間の初回習得数（月曜始まり、今週は本日まで）</p></div>
-        <p class="muted" data-chart-empty hidden>直近8週間の初回習得はありません。</p>
-        <div class="chart-plot" hidden>
-          <ul class="chart-legend">
-            <li data-type="word">単語</li><li data-type="sentence">英文</li>
-          </ul>
-          <svg role="group" aria-label="週間新規習得数の棒グラフ"></svg>
-          <p class="chart-detail"><span class="sr-only">左右の矢印キーで週を移動できます。</span><span data-chart-detail aria-live="polite"></span></p>
-        </div>
-      </section>
-      <div class="columns">
-        <section class="panel">
-          <h2>単語と英文の習得状況</h2>
-          <div id="achievement-mastery" class="mastery-breakdown"></div>
-          <p id="mastery-description" class="muted"></p>
-        </section>
-        <section class="panel">
-          <h2>学習の積み重ね</h2>
-          <dl id="achievement-activity" class="stats"></dl>
-        </section>
-      </div>
-      <section id="achievement-share" class="panel">
-        <h2>学習実績をシェア</h2>
-        <img class="share-preview" width="1200" height="630" alt="" hidden>
-        <div class="actions">
-          <button class="primary" type="button" data-share hidden>共有する</button>
-          <a class="button" download hidden>画像を保存</a>
-          <button type="button" data-copy>投稿文をコピー</button>
-          <a class="button" data-x-share target="_blank" rel="noopener noreferrer">Xで投稿画面を開く</a>
-        </div>
-        <details>
-          <summary>投稿文を表示</summary>
-          <textarea aria-label="投稿文" rows="8" readonly></textarea>
-        </details>
-        <p class="muted" role="status"></p>
-      </section>
-    </section>
-
-    <section id="settings" class="page" hidden>
-      <div class="page-header"><h1 tabindex="-1">設定</h1></div>
-      <section class="panel">
-        <h2>1日の出題数</h2>
-        <p class="muted">学習日は午前0時に切り替わります。0を入力した項目は通常学習に出題されません。</p>
-        <form id="limit-form">
-          <div class="columns">
-            <fieldset data-type="word">
-              <legend>単語練習</legend>
-              <label>新規の上限 <input name="word-newLimit" type="number" min="0" step="1" required></label>
-              <label>復習の上限 <input name="word-reviewLimit" type="number" min="0" step="1" required></label>
-            </fieldset>
-            <fieldset data-type="sentence">
-              <legend>英文和訳練習</legend>
-              <label>新規の上限 <input name="sentence-newLimit" type="number" min="0" step="1" required></label>
-              <label>復習の上限 <input name="sentence-reviewLimit" type="number" min="0" step="1" required></label>
-            </fieldset>
-          </div>
-          <button class="primary" type="submit">保存する</button>
-        </form>
-      </section>
-      <section class="panel">
-        <h2>登録教材</h2>
-        <div class="actions">
-          <button type="button" data-page="word-index" disabled>単語一覧</button>
-          <button type="button" data-page="sentence-index" data-type="sentence" disabled>英文一覧</button>
-        </div>
-      </section>
-      <section class="panel" aria-labelledby="backup-heading">
-        <h2 id="backup-heading" tabindex="-1">バックアップ</h2>
-        <p class="muted">別の端末に移行するときや、ブラウザのデータを消去する前に、学習記録と設定をJSONで保存できます。</p>
-        <div class="actions">
-          <button id="export" type="button">バックアップをダウンロード</button>
-        </div>
-        <form id="restore-form">
-          <label for="restore-file">端末やクラウドストレージからバックアップファイルを選択</label>
-          <input id="restore-file" type="file" accept=".json,application/json" required>
-          <button type="submit">復元する</button>
-        </form>
-      </section>
-      <section class="panel">
-        <div class="panel-heading">
-          <h2>アプリケーション情報</h2>
-          <a class="repository-link" href="https://github.com/Sturnus-cineraceus/tango_rensyu" aria-label="GitHubでリポジトリを開く">
-            <svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 4.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          </a>
-        </div>
-        <dl class="stats">
-          <div><dt>アプリケーションバージョン</dt><dd id="app-version"></dd></div>
-          <div><dt>単語データバージョン</dt><dd id="vocabulary-version">読み込み中</dd></div>
-          <div><dt>英文データバージョン</dt><dd id="sentences-version">読み込み中</dd></div>
-          <div><dt>ライセンス</dt><dd>CC0 1.0 Universal</dd></div>
-        </dl>
-        <p class="muted">本アプリケーションと収録されている単語・英文などのデータは、CC0 1.0で公開しています。個人・商用を問わず、自由に利用、複製、改変、再配布できます。データの一部を他の単語帳やアプリケーションに使うこともでき、著作者の表記や利用許可は必要ありません。</p>
-        <p class="muted">第三者が権利を保有する素材には、それぞれのライセンスや権利関係が適用されます。</p>
-      </section>
-    </section>
-    <section id="word-index" class="page material-index" data-type="word" hidden>
-      <div class="page-header">
-        <h1 tabindex="-1">単語一覧</h1>
-        <p class="muted"><span data-material-count></span> 件</p>
-      </div>
-      <div data-pagination></div>
-      <div class="panel word-index-panel">
-        <table class="word-index-table" aria-label="単語・熟語">
-          <thead>
-            <tr><th scope="col">見出し語</th><th scope="col">品詞</th><th scope="col">意味</th></tr>
-          </thead>
-          <tbody data-material-entries></tbody>
-        </table>
-      </div>
-      <p class="muted" data-material-empty hidden>表示できる単語・熟語がありません。</p>
-      <div data-pagination></div>
-      <div class="actions"><button type="button" data-page="settings">設定に戻る</button></div>
-    </section>
-
-    <section id="sentence-index" class="page material-index" data-type="sentence" hidden>
-      <div class="page-header">
-        <h1 tabindex="-1">英文一覧</h1>
-        <p class="muted">登録英文 <span data-material-count></span> 件</p>
-      </div>
-      <div data-pagination></div>
-      <div class="sentence-index-entries" data-material-entries></div>
-      <p class="muted" data-material-empty hidden>登録されている英文がありません。</p>
-      <div data-pagination></div>
-      <div class="actions"><button type="button" data-page="settings">設定に戻る</button></div>
-    </section>
-
-    <template id="material-pagination">
-      <div class="material-pagination" role="group" aria-label="ページ移動">
-        <p class="muted" data-page-status></p>
-        <div class="material-page-buttons">
-          <button type="button" data-step="first">最初</button>
-          <button type="button" data-step="previous">前へ</button>
-          <button type="button" data-step="next">次へ</button>
-          <button type="button" data-step="last">最後</button>
-        </div>
-      </div>
-    </template>
-
-    <template id="sentence-analysis-template">
-      <section class="answer-section">
-        <h3>構文解析</h3>
-        <p class="muted">S 主語 / V 動詞 / O 目的語 / C 補語 / M 修飾語</p>
-        <div data-structure></div>
-      </section>
-      <section class="answer-section">
-        <h3>文法解説</h3>
-        <p data-explanation></p>
-        <dl data-grammar></dl>
-        <ul data-grammar-tags class="tags" aria-label="文法タグ"></ul>
-      </section>
-    </template>
   </main>
+  <script>
+    async function start() {
+      function showLoadError(message) {
+        const notice = document.getElementById('notice');
+        notice.textContent = message;
+        notice.classList.add('error');
+      }
+
+      if (!HTMLScriptElement.supports?.('importmap')) {
+        showLoadError('インポートマップに対応したブラウザで開いてください。');
+        return;
+      }
+
+      // 起動単位で HTML、CSS、モジュールに同じキャッシュキーを使う。
+      const startup = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      function asset(path) {
+        const url = new URL(path, document.baseURI);
+        url.searchParams.set('startup', startup);
+        return url.href;
+      }
+
+      async function loadMarkup() {
+        const response = await fetch(asset('./app.html'));
+        if (!response.ok) throw new Error('画面の HTML を取得できませんでした。');
+        const layout = document.createElement('template');
+        layout.innerHTML = await response.text();
+        if (!layout.content.querySelector('#notice')) throw new Error('画面の HTML を読み込めませんでした。');
+        return layout.content;
+      }
+
+      function loadStyles() {
+        const sheet = document.createElement('link');
+        sheet.rel = 'stylesheet';
+        sheet.href = asset('./styles.css');
+        return new Promise((resolve, reject) => {
+          sheet.onload = resolve;
+          sheet.onerror = () => reject(new Error('スタイルシートを取得できませんでした。'));
+          document.head.append(sheet);
+        });
+      }
+
+      try {
+        const [layout] = await Promise.all([loadMarkup(), loadStyles()]);
+        const manifest = layout.querySelector('meta[name="app-modules"]');
+        const modules = manifest?.content.trim().split(/\s+/);
+        if (!modules?.includes('app.js')) throw new Error('モジュール一覧を読み込めませんでした。');
+        manifest.remove();
+
+        const map = document.createElement('script');
+        map.type = 'importmap';
+        map.textContent = JSON.stringify({
+          imports: Object.fromEntries(modules.map(name => {
+            const path = `./src/${name}`;
+            return [path, asset(path)];
+          })),
+        });
+        document.head.append(map);
+
+        document.body.replaceChildren(layout);
+        await import('./src/app.js');
+      } catch (error) {
+        console.error(error);
+        showLoadError('アプリを読み込めませんでした。時間をおいて再読み込みしてください。');
+      }
+    }
+
+    void start();
+  </script>
 </body>
 </html>
