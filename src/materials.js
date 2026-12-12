@@ -92,7 +92,14 @@ export function validateMaterials(words, sentences) {
     }
   }
   const word = words.filter(card => card.priority === true);
-  return { word, sentence: sentences, wordMap: new Map(word.map(card => [card.id, card])) };
+  const sentencesByWordId = new Map();
+  for (const card of sentences) {
+    for (const id of card.word_ids) {
+      if (!sentencesByWordId.has(id)) sentencesByWordId.set(id, []);
+      sentencesByWordId.get(id).push(card);
+    }
+  }
+  return { word, sentence: sentences, wordMap: new Map(word.map(card => [card.id, card])), sentencesByWordId };
 }
 
 export async function loadMaterials() {
