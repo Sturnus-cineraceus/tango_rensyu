@@ -88,11 +88,11 @@
         <p id="counter" class="muted"></p>
       </div>
       <progress id="progress" aria-label="回答済みの問題数"></progress>
-      <article class="panel">
+      <article id="study-question" class="panel">
         <p id="instruction" class="muted"></p>
         <div class="question-row">
-          <h2 id="question" lang="en" tabindex="-1"></h2>
-          <button id="read-sentence" type="button" aria-label="英文を読み上げる" hidden>
+          <h2 id="question" class="study-prompt" lang="en" tabindex="-1"></h2>
+          <button id="read-question" type="button" aria-label="問題を読み上げる" hidden>
             <svg class="speaker-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -101,11 +101,14 @@
             </svg>
           </button>
         </div>
-        <button id="reveal" type="button" class="primary" aria-controls="answer" aria-expanded="false">答えを見る</button>
+        <div id="study-actions" class="actions">
+          <button id="reveal" type="button" class="primary" aria-controls="answer" aria-expanded="false">答えを見る</button>
+          <button id="open-example" type="button" aria-controls="study-example" hidden>例文</button>
+        </div>
         <div id="answer" hidden>
           <section class="answer-section model-answer">
             <h3 id="answer-title" tabindex="-1"></h3>
-            <p id="translation"></p>
+            <p id="translation" class="model-translation"></p>
             <dl id="word-answer"></dl>
           </section>
           <div id="sentence-detail" hidden>
@@ -119,6 +122,17 @@
             <h3>自己評価</h3>
             <div id="ratings" class="ratings"></div>
           </section>
+        </div>
+      </article>
+      <article id="study-example" class="panel" data-type="sentence" hidden>
+        <div class="actions"><button id="close-example" type="button">戻る</button></div>
+        <h2 id="example-sentence" class="study-prompt" lang="en" tabindex="-1"></h2>
+        <div id="example-details" class="sentence-analysis" hidden>
+          <section class="answer-section model-answer">
+            <h3>模範和訳</h3>
+            <p id="example-translation" class="model-translation"></p>
+          </section>
+          <div id="example-analysis" class="sentence-analysis"></div>
         </div>
       </article>
     </section>

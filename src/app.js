@@ -31,9 +31,10 @@ let busy = false;
 let persistenceRequested = false;
 let pendingHistory;
 let backupReminderTimer;
+let exampleHistoryId = 0;
 const regularPages = ['home', 'dashboard', 'achievements', 'settings', 'word-index', 'sentence-index'];
 const speech = window.speechSynthesis;
-const canReadSentence = !!speech && typeof window.SpeechSynthesisUtterance === 'function';
+const canReadQuestion = !!speech && typeof window.SpeechSynthesisUtterance === 'function';
 let reading;
 
 function tell(message, error = false) {
@@ -301,6 +302,16 @@ function restoreHistory(state) {
     pendingHistory = { state };
     return;
   }
+  if (page === 'study' && session?.type === 'word' && state?.tangoPage === 'study') {
+    if (session.example && state.exampleId === session.example.historyId) {
+      renderExample(session.example.card);
+    } else if (!$('study-example').hidden) {
+      $('study-example').hidden = true;
+      $('study-question').hidden = false;
+      $('open-example').focus();
+    }
+    return;
+  }
   const name = regularPages.includes(state?.tangoPage) ? state.tangoPage : 'home';
   if (name !== state?.tangoPage) history.replaceState({ tangoPage: name }, '');
   return navigate(name, false, state?.indexPage);
@@ -308,9 +319,9 @@ function restoreHistory(state) {
 
 function setReading(utterance) {
   reading = utterance;
-  const button = $('read-sentence');
+  const button = $('read-question');
   button.toggleAttribute('data-reading', !!reading);
-  button.setAttribute('aria-label', reading ? '英文の読み上げを停止する' : '英文を読み上げる');
+  button.setAttribute('aria-label', reading ? '問題の読み上げを停止する' : '問題を読み上げる');
 }
 
 function stopReading() {
@@ -324,7 +335,7 @@ function toggleReading() {
     stopReading();
     return;
   }
-  if (busy || page !== 'study' || $('read-sentence').hidden) return;
+  if (busy || page !== 'study' || $('study-question').hidden || $('read-question').hidden) return;
 
   const utterance = new window.SpeechSynthesisUtterance($('question').textContent);
   utterance.lang = 'en-US';
@@ -340,23 +351,59 @@ function renderQuestion() {
   stopReading();
   const { type, mode, queue, position } = session;
   const card = queue[position];
+  session.example = undefined;
+  $('study-example').hidden = true;
+  $('study-question').hidden = false;
+  $('open-example').hidden = type !== 'word' || !materials.sentencesByWordId.has(card.id);
   $('study').dataset.type = type;
   $('study-title').textContent = `${titles[type]} · ${modeLabels[mode]}`;
   $('counter').textContent = `問題 ${position + 1} / ${queue.length}`;
   $('progress').max = queue.length;
   $('progress').value = position;
   $('answer').hidden = true;
+  $('study-actions').hidden = false;
   $('reveal').hidden = false;
   $('reveal').setAttribute('aria-expanded', 'false');
   $('instruction').textContent = type === 'word' ?
     '次の英単語の意味を思い出してください。' : '次の英文を日本語に訳してください。';
   $('question').textContent = type === 'word' ? card.word : card.sentence;
-  $('read-sentence').hidden = type !== 'sentence' || !canReadSentence;
+  $('read-question').hidden = !canReadQuestion;
   show('study', false);
   $('question').focus();
 }
 
+function renderExample(card) {
+  stopReading();
+  const revealed = !$('answer').hidden;
+  $('example-sentence').textContent = card.sentence;
+  $('example-details').hidden = !revealed;
+  if (revealed) {
+    $('example-translation').textContent = card.translation;
+    $('example-analysis').replaceChildren(renderSentenceAnalysis(card));
+  } else {
+    $('example-translation').textContent = '';
+    $('example-analysis').replaceChildren();
+  }
+  $('close-example').disabled = false;
+  $('study-question').hidden = true;
+  $('study-example').hidden = false;
+  $('example-sentence').focus();
+}
+
+function openExample() {
+  if (busy || page !== 'study' || session?.type !== 'word' || !$('study-example').hidden) return;
+  const examples = materials.sentencesByWordId.get(session.queue[session.position].id);
+  if (!examples) return;
+  session.example ??= {
+    card: examples[Math.floor(Math.random() * examples.length)],
+    historyId: ++exampleHistoryId,
+  };
+  history.pushState({ tangoPage: 'study', exampleId: session.example.historyId }, '');
+  renderExample(session.example.card);
+}
+
 function revealAnswer() {
+  if ($('study-question').hidden) return;
   const { type, queue, position } = session;
   const card = queue[position];
   const sentence = type === 'sentence';
@@ -381,6 +428,7 @@ function revealAnswer() {
   $('answer').hidden = false;
   $('reveal').setAttribute('aria-expanded', 'true');
   $('reveal').hidden = true;
+  $('study-actions').hidden = $('open-example').hidden;
   $('answer-title').focus();
 }
 
@@ -419,7 +467,7 @@ async function start(type, requestedMode) {
 }
 
 async function rate(rating) {
-  if (!session || $('answer').hidden || busy) return;
+  if (!session || $('study-question').hidden || $('answer').hidden || busy) return;
   const buttons = $('ratings').querySelectorAll('button');
   buttons.forEach(button => { button.disabled = true; });
   await run(async () => {
@@ -475,8 +523,13 @@ function bind() {
   });
   $('finished-today-review').addEventListener('click', () => start($('finished').dataset.type, 'today'));
   $('reveal').addEventListener('click', revealAnswer);
-  if (canReadSentence) {
-    $('read-sentence').addEventListener('click', toggleReading);
+  $('open-example').addEventListener('click', openExample);
+  $('close-example').addEventListener('click', event => {
+    event.currentTarget.disabled = true;
+    history.back();
+  });
+  if (canReadQuestion) {
+    $('read-question').addEventListener('click', toggleReading);
     window.addEventListener('pagehide', stopReading);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopReading();

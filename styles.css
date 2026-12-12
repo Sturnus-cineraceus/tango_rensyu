@@ -230,14 +230,14 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 
 #study .page-header h1, #finished-summary { color: var(--accent); }
 .question-row { display: flex; align-items: flex-start; gap: var(--gap); }
-#question {
+.study-prompt {
   font-family: Georgia, Cambria, serif;
   font-size: clamp(1.6rem, 4vw, 2.4rem);
   line-height: 1.45;
   max-width: 64ch;
 }
 #study[data-type="word"] #question { font-size: clamp(2rem, 6vw, 3rem); }
-#read-sentence {
+#read-question {
   display: grid;
   place-items: center;
   flex: none;
@@ -245,9 +245,9 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
   height: 44px;
   padding: 0;
 }
-#read-sentence:not([data-reading]) .stop-icon,
-#read-sentence[data-reading] .speaker-icon { display: none; }
-#reveal, form button { justify-self: start; }
+#read-question:not([data-reading]) .stop-icon,
+#read-question[data-reading] .speaker-icon { display: none; }
+form button { justify-self: start; }
 #answer, .answer-section, #sentence-detail, .sentence-analysis { display: grid; gap: var(--gap); }
 .answer-section { padding-top: var(--gap); border-top: 1px solid var(--line); }
 .model-answer {
@@ -259,7 +259,7 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
   background: var(--tint);
 }
 .model-answer h3 { color: var(--accent); }
-.model-answer #translation { font-size: clamp(1.15rem, 1rem + 1vw, 1.55rem); font-weight: 650; line-height: 1.75; }
+.model-translation { font-size: clamp(1.15rem, 1rem + 1vw, 1.55rem); font-weight: 650; line-height: 1.75; }
 #word-answer { display: grid; gap: 0.65rem; }
 #word-answer > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.65rem; }
 #word-answer dt { color: var(--accent); font-size: 0.875rem; font-weight: 700; }

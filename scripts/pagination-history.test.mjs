@@ -74,10 +74,219 @@ const harness = `<!doctype html><iframe src="/index.html"></iframe><pre id="resu
 })();
 </script>`;
 
-test('一覧のページ送りとSPA画面遷移はブラウザ履歴で復元される', { skip: !browser, timeout: 60000 }, async () => {
+const exampleWords = [
+  ['noun', 'record', 'NOUN', '記録'],
+  ['verb', 'record', 'VERB', '記録する'],
+  ['adjective', 'quiet', 'ADJ', '静かな'],
+].map(([id, word, pos, meaning]) => ({ id, word, pos, meaning, priority: true, duplicate: word === 'record', score: 1 }));
+
+const exampleSentences = [
+  ['noun', 'The record was accurate.', 'その記録は正確だった。'],
+  ['noun', 'We kept a record of the changes.', '変更の記録を残した。'],
+  ['verb', 'Please record the sound in a quiet room.', '静かな部屋で音を録音してください。'],
+].map(([wordId, sentence, translation], index) => ({
+  id: 'example-' + index, level: 'university_entrance', word_ids: [wordId], sentence, translation,
+  structure: [{ role: ['S', 'O', 'V'][index], label: wordId === 'noun' ? '名詞' : '動詞',
+    start: sentence.indexOf('record'), end: sentence.indexOf('record') + 6 }],
+  grammar: [{ point: 'record', description: '文中での使い方を確認する。' }],
+  grammar_tags: ['verb_pattern'],
+  explanation: 'record の用法を確認する。',
+}));
+
+async function verifyWordExamples(sentences) {
+  const result = document.getElementById('result');
+  const frame = document.querySelector('iframe');
+  const wait = async condition => {
+    for (let i = 0; i < 250; i++) {
+      if (condition()) return;
+      await new Promise(resolve => setTimeout(resolve, 20));
+    }
+    throw Error('Timed out: ' + condition.toString() + ' notice: ' + frame.contentDocument?.getElementById('notice')?.textContent);
+  };
+  const check = (condition, message) => { if (!condition) throw Error(message); };
+  try {
+    await wait(() => frame.contentDocument?.getElementById('home')?.hidden === false);
+    const win = frame.contentWindow;
+    const doc = frame.contentDocument;
+    const $ = id => doc.getElementById(id);
+    const click = selector => doc.querySelector(selector).click();
+    const visible = id => $(id).getClientRects().length > 0;
+    const { openDatabase, readBackupSnapshot } = await import('/src/storage.js');
+    const db = await openDatabase();
+    const snapshot = () => readBackupSnapshot(db);
+    const open = () => click('#open-example');
+    const close = async () => {
+      click('#close-example');
+      await wait(() => visible('study-question'));
+      check(doc.activeElement === $('open-example'), 'focus returns to the example button');
+    };
+    const rate = async next => {
+      click('#ratings button:nth-child(3)');
+      await wait(() => next ? $('counter').textContent === next : visible('finished'));
+    };
+    const state = () => JSON.stringify([
+      $('study-title').textContent, $('counter').textContent, $('progress').value, $('progress').max,
+      $('question').textContent, visible('answer'), visible('reveal'),
+    ]);
+    const unchanged = async before =>
+      check(JSON.stringify(await snapshot()) === JSON.stringify(before), 'example viewing changed persistent learning data');
+    const read = text => {
+      click('#read-question');
+      check(spoken?.text === text && spoken.lang === 'en-US' && spoken.rate === 1, 'question pronunciation');
+      check($('read-question').hasAttribute('data-reading'), 'reading state');
+    };
+    let spoken;
+    let cancelled = 0;
+    win.speechSynthesis.speak = utterance => { spoken = utterance; };
+    win.speechSynthesis.cancel = () => { cancelled++; };
+
+    try {
+      const initial = await snapshot();
+      win.Math.random = () => 0.99;
+      click('.mode[data-type="word"] [data-daily-study]');
+      await wait(() => visible('study-question'));
+      check($('study-title').textContent.includes('通常学習'), 'scheduled mode');
+      check($('question').textContent === 'record' && visible('open-example'), 'noun has examples');
+      const question = state();
+      let selections = 0;
+      win.Math.random = () => selections++ === 0 ? 0.99 : 0;
+      read('record');
+      open();
+      check(cancelled === 1 && !$('read-question').hasAttribute('data-reading'), 'leaving the question stops reading');
+      check($('example-sentence').textContent === sentences[1].sentence, 'choose among noun examples by word ID');
+      check(visible('example-sentence') && !visible('example-details') && !visible('study-question') &&
+        !visible('ratings') && $('example-analysis').childElementCount === 0 && !$('example-translation').textContent,
+      'before revealing, only the English sentence is shown');
+      check(doc.documentElement.scrollWidth <= win.innerWidth &&
+        $('close-example').getBoundingClientRect().height >= 44, 'example fits a 320px viewport');
+      await close();
+      check(state() === question, 'return to unanswered question');
+      win.history.forward();
+      await wait(() => visible('study-example'));
+      check($('example-sentence').textContent === sentences[1].sentence && !visible('example-details'), 'forward restores the example');
+      win.history.back();
+      await wait(() => visible('study-question'));
+      check(state() === question, 'browser back returns to unanswered question');
+
+      click('#reveal');
+      const answer = state();
+      for (let i = 0; i < 2; i++) {
+        open();
+        check($('example-sentence').textContent === sentences[1].sentence && selections === 1, 'one selection per question');
+        check(visible('example-details') && $('example-translation').textContent === sentences[1].translation, 'model translation');
+        check($('example-analysis').querySelector('.structure-node') &&
+          $('example-analysis').querySelector('[data-explanation]').textContent === sentences[1].explanation &&
+          $('example-analysis').querySelector('[data-grammar] dd').textContent === sentences[1].grammar[0].description &&
+          $('example-analysis').querySelector('[data-grammar-tags] li').textContent === '動詞の語法', 'sentence analysis, grammar and tags');
+        check(!visible('target-words') && !visible('word-answer') && !visible('ratings'), 'translation practice controls are absent');
+        check(doc.documentElement.scrollWidth <= win.innerWidth, 'the analysis fits a 320px viewport');
+        click('#ratings button:nth-child(3)');
+        await unchanged(initial);
+        if (i === 0) {
+          win.history.back();
+          await wait(() => visible('study-question'));
+        } else {
+          await close();
+        }
+        check(state() === answer, 'return to the revealed answer');
+      }
+      await unchanged(initial);
+      await rate('問題 2 / 3');
+      let current = await snapshot();
+      check(current.revision === initial.revision + 1 && current.data.review_logs.length === 1 &&
+        current.data.review_logs[0].cardId === 'noun', 'one rating records one answer');
+      win.history.forward();
+      await wait(() => win.history.state?.exampleId !== undefined);
+      check(!visible('study-example') && visible('study-question'), 'old history cannot reopen the previous example');
+      win.history.back();
+      await wait(() => win.history.state?.exampleId === undefined);
+
+      check($('question').textContent === 'record' && visible('open-example'), 'verb has one example');
+      open();
+      check($('example-sentence').textContent === sentences[2].sentence && !visible('example-details') &&
+        !$('example-translation').textContent && $('example-analysis').childElementCount === 0, 'verb uses its own example');
+      await close();
+      await unchanged(current);
+      click('#reveal');
+      await rate('問題 3 / 3');
+      check($('question').textContent === 'quiet' && !visible('open-example'), 'an incidental word match is not an example');
+      click('#reveal');
+      check(!visible('open-example'), 'no example button after reveal without an ID match');
+      await rate();
+      await wait(() => visible('finished-today-review'));
+      check((await snapshot()).data.review_logs.length === 3, 'scheduled completion');
+
+      for (const [selector, mode, label] of [
+        ['#finished-today-review', 'today', '今日の復習'],
+        ['.mode[data-type="word"] [data-mode="free"]', 'free', '任意学習'],
+      ]) {
+        if (mode === 'free') {
+          click('nav [data-page="home"]');
+          await wait(() => visible('home'));
+        }
+        win.Math.random = () => 0.99;
+        click(selector);
+        await wait(() => visible('study-question'));
+        check($('study-title').textContent.includes(label) && $('counter').textContent === '問題 1 / 3', label + ' starts');
+        current = await snapshot();
+        win.Math.random = () => 0;
+        click('#reveal');
+        open();
+        check($('example-sentence').textContent === sentences[0].sentence && visible('example-details'), label + ' selects a new example');
+        await close();
+        await unchanged(current);
+        await rate('問題 2 / 3');
+        const logs = (await snapshot()).data.review_logs;
+        check(logs.length === current.data.review_logs.length + 1 && logs.at(-1).mode === mode, label + ' records one answer');
+        click('#reveal');
+        await rate('問題 3 / 3');
+        click('#reveal');
+        await rate();
+        check((await snapshot()).data.review_logs.length === current.data.review_logs.length + 3, label + ' completes');
+      }
+      click('nav [data-page="home"]');
+      await wait(() => visible('home'));
+      win.Math.random = () => 0.99;
+      click('.mode[data-type="sentence"] [data-mode="free"]');
+      await wait(() => visible('study-question'));
+      check(!visible('open-example') && !visible('study-example'), 'sentence practice has no example view');
+      read(sentences[0].sentence);
+      click('#reveal');
+      check(visible('translation') && $('translation').textContent === sentences[0].translation &&
+        visible('sentence-analysis') && visible('target-words') && visible('ratings'), 'sentence practice retains its original answer');
+      await rate('問題 2 / 3');
+      check(cancelled === 2, 'moving to the next sentence stops reading');
+      check((await snapshot()).data.review_logs.at(-1).type === 'sentence', 'sentence practice still records answers');
+    } finally {
+      db.close();
+    }
+    result.textContent = 'PASS';
+  } catch (error) {
+    result.textContent = 'FAIL: ' + error.message;
+  }
+}
+
+// 制限付きの Windows 環境では、一時プロファイル内の IndexedDB を開けず、
+// 「Internal error opening backing store for indexedDB.open.」でホーム画面の表示待ちが失敗することがある。
+// 通常の環境で再実行するか、TMP/TEMP を書き込み可能な場所に設定して再確認する。
+const browserOptions = { skip: !browser, timeout: 60000 };
+test('一覧のページ送りとSPA画面遷移はブラウザ履歴で復元される', browserOptions, () => runBrowserTest(harness));
+
+test('単語の例文を同じ問題の解答前後に閲覧でき、復帰後の評価だけが記録される', browserOptions, () => runBrowserTest(
+  `<!doctype html><iframe src="/index.html" width="320" height="740"></iframe><pre id="result">running</pre>
+  <script>(${verifyWordExamples})(${JSON.stringify(exampleSentences)});</script>`,
+  new Map([['/data/words.json', exampleWords], ['/data/sentences.json', exampleSentences]]),
+));
+
+async function runBrowserTest(testPage, fixtures = new Map()) {
   const root = resolve('.');
   const server = createServer(async (request, response) => {
-    if (request.url === '/test') return response.end(harness);
+    if (request.url === '/test') {
+      return response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(testPage);
+    }
+    if (fixtures.has(request.url)) {
+      return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(fixtures.get(request.url)));
+    }
     const path = resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
     if (!path.startsWith(root + sep)) { response.writeHead(403).end(); return; }
     try {
@@ -128,4 +337,4 @@ test('一覧のページ送りとSPA画面遷移はブラウザ履歴で復元�
     server.close();
     await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
-});
+}
