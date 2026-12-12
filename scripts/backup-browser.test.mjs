@@ -23,19 +23,12 @@ async function until(check) {
 
 function initializeBrowser() {
   window.loadToken = Math.random();
-  window.clock = new Date(2026, 11, 10, 23, 50).getTime();
+  window.clock = new Date(2026, 11, 11, 0, 1).getTime();
   Date.now = () => window.clock;
-  window.shareMode = 'unsupported';
-  window.shareCalls = [];
   Object.defineProperties(navigator, {
-    canShare: { value: ({ files }) => window.shareMode !== 'unsupported' &&
-      files.length === 1 && files[0] instanceof File &&
-      files[0].name.endsWith('.json') && files[0].type === 'application/json' },
-    share: { value: async ({ files }) => {
-      if (!navigator.userActivation.isActive) throw new DOMException('', 'NotAllowedError');
-      window.shareCalls.push({ name: files[0].name, data: JSON.parse(await files[0].text()) });
-      if (window.shareMode === 'cancel') throw new DOMException('', 'AbortError');
-      if (window.shareMode === 'delay') await new Promise(resolve => { window.finishShare = resolve; });
+    canShare: { value: ({ files }) => files.length === 1 && files[0].type === 'image/png' },
+    share: { value: async ({ text, files }) => {
+      window.sharedAchievement = { text, name: files?.[0]?.name, type: files?.[0]?.type };
     } },
   });
   const schedule = window.setTimeout;
@@ -122,8 +115,6 @@ function pageState() {
     loadToken: window.loadToken,
     page: document.querySelector('.page:not([hidden])')?.id,
     toast: document.getElementById('backup-reminder')?.hidden === false,
-    share: document.getElementById('share-backup')?.hidden === false,
-    error: document.querySelector('#notice.error')?.textContent,
   };
 }
 
@@ -144,7 +135,7 @@ async function metadata() {
   }
 }
 
-test('ブラウザでバックアップの共有・ダウンロード・旧形式の復元と通知を確認する',
+test('ブラウザでバックアップ通知、JSONのダウンロードと復元、学習実績の共有を確認する',
   { skip: !chrome, timeout: 60000 }, async () => {
     const profile = await mkdtemp(join(tmpdir(), 'tango-backup-'));
     const server = spawn(process.execPath, ['scripts/serve.mjs', '0'], { stdio: ['ignore', 'pipe', 'ignore'] });
@@ -184,55 +175,62 @@ test('ブラウザでバックアップの共有・ダウンロード・旧形�
         await until(() => browser.evaluate(() => document.getElementById('notice').textContent === '出題数を保存しました。'));
       };
       const setDay = day => browser.evaluate(day => { window.clock = new Date(2026, 11, day, 0, 1).getTime(); }, day);
-      const loadHome = async () => {
-        // Home is painted before the notification claim finishes.
-        await until(async () => (await state()).page === 'home');
-        await browser.evaluate(async () => {
-          const { openDatabase } = await import('/src/storage.js');
-          const db = await openDatabase();
-          // Queue behind the claim, then let its completion handler render.
-          await new Promise(resolve => {
-            db.transaction('backup_metadata', 'readwrite').oncomplete = resolve;
-          });
-          db.close();
-        });
-      };
-
       await open();
-      await loadHome();
-      assert.equal(await browser.evaluate(() => window.shareMode), 'unsupported');
+      assert.equal(await meta(), null);
       assert.equal((await state()).toast, false);
       await go('settings');
-      assert.equal((await state()).share, false, 'canShare rejected files even with share present');
       await setLimits(20);
       assert.equal(await meta(), null, 'saving default values is not a data change');
 
       const sample = resolve('samples/learning-backup.json');
       const expected = validateBackup(JSON.parse(await readFile(sample, 'utf8')));
       expected.progress.sort((a, b) => (a.type + a.cardId).localeCompare(b.type + b.cardId));
-      const restoreSample = async () => {
+      const restoreFile = async path => {
         const fileInput = await browser.send('Runtime.evaluate', { expression: 'document.getElementById("restore-file")' });
-        await browser.send('DOM.setFileInputFiles', { files: [sample], objectId: fileInput.result.objectId });
+        await browser.send('DOM.setFileInputFiles', { files: [path], objectId: fileInput.result.objectId });
         await click('#restore-form button');
         await until(() => browser.evaluate(() => document.getElementById('notice').textContent === 'バックアップを復元しました。'));
       };
-      await restoreSample();
-      await restoreSample();
-      assert.equal((await meta()).revision, 1, 'restoring identical data leaves the revision alone');
-
-      // Reload once with file sharing enabled before entering the app.
-      await browser.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.shareMode = 'cancel'" });
+      // Simulate an existing database whose learning data predates reminder tracking.
+      await browser.evaluate(async data => {
+        const { openDatabase } = await import('/src/storage.js');
+        const db = await openDatabase();
+        try {
+          await new Promise((resolve, reject) => {
+            const stores = ['progress', 'review_logs', 'settings'];
+            const tx = db.transaction(stores, 'readwrite');
+            tx.oncomplete = resolve;
+            tx.onabort = () => reject(tx.error);
+            for (const name of stores) {
+              for (const row of data[name]) tx.objectStore(name).add(row);
+            }
+          });
+        } finally {
+          db.close();
+        }
+      }, expected);
+      assert.equal(await meta(), null);
       await reload('settings');
-      assert.equal((await state()).share, true);
-      await click('#share-backup');
-      await until(() => browser.evaluate(() => window.shareCalls?.length === 1));
-      assert.equal((await state()).error, undefined);
+      assert.equal((await meta()).revision, 1);
+      await browser.evaluate(() => {
+        const get = IDBObjectStore.prototype.get;
+        IDBObjectStore.prototype.get = function (...args) {
+          if (this.name === 'backup_metadata' && this.transaction.mode === 'readwrite') {
+            IDBObjectStore.prototype.get = get;
+            Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+          }
+          return get.apply(this, args);
+        };
+      });
       await go('home');
+      assert.equal((await meta()).remindedOn, undefined, 'a tab hidden during the check leaves the reminder pending');
+      assert.equal((await state()).toast, false);
+      await browser.evaluate(() => {
+        delete document.hidden;
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
       await until(async () => (await state()).toast);
-      assert.deepEqual(await browser.evaluate(() => window.shareCalls), [
-        { name: 'tango-backup-2026-12-10.json', data: expected },
-      ]);
-      assert.equal((await meta()).backupRevision, 0, 'cancel does not record a backup operation');
+      assert.equal((await meta()).remindedOn, '2026-12-11', 'earlier learning data triggers the reminder');
 
       const viewports = [{ width: 320, height: 740, mobile: true }, { width: 1366, height: 768, mobile: false }];
       const resize = viewport => browser.send('Emulation.setDeviceMetricsOverride', { ...viewport, deviceScaleFactor: 1 });
@@ -257,61 +255,46 @@ test('ブラウザでバックアップの共有・ダウンロード・旧形�
         assert.ok(await browser.evaluate(() => {
           const panel = document.getElementById('backup-heading').parentElement.getBoundingClientRect();
           return document.documentElement.scrollWidth <= innerWidth &&
-            ['export', 'share-backup', 'restore-file'].every(id => {
+            ['export', 'restore-file'].every(id => {
               const rect = document.getElementById(id).getBoundingClientRect();
               return rect.left >= panel.left && rect.right <= panel.right && rect.height >= 44;
             });
         }), 'Backup controls fit at ' + viewport.width + 'px');
       }
       await go('home');
-      await loadHome();
+      assert.equal((await meta()).remindedOn, '2026-12-11');
       assert.equal((await state()).toast, false);
 
       await reload('home');
-      await loadHome();
-      assert.equal((await state()).toast, false, 'same day after reload');
-
-      await browser.close();
-      browser = undefined;
-      await rm(join(profile, 'DevToolsActivePort'), { force: true });
-      browser = await connectBrowser(profile);
-      await open();
-      await loadHome();
-      assert.equal((await state()).toast, false, 'same day after browser restart');
-      assert.equal((await meta()).remindedOn, '2026-12-10');
-
-      await setDay(11);
-      await go('settings');
-      await go('home');
-      await loadHome();
-      assert.equal((await state()).toast, false, 'yesterday’s changes on their own do not trigger a toast');
-      await go('settings');
-      await setLimits(22);
-      await go('home');
-      await until(async () => (await state()).toast);
       assert.equal((await meta()).remindedOn, '2026-12-11');
-      assert.equal((await meta()).revision, 2, 'a reminder does not update the data revision');
-      await click('#backup-reminder-close');
-      assert.equal((await state()).toast, false);
+      assert.equal((await state()).toast, false, 'same day after reload');
 
       await setDay(12);
       await go('settings');
-      await setLimits(23);
+      await go('home');
+      await until(async () => (await state()).toast);
+      assert.equal((await meta()).remindedOn, '2026-12-12');
+      assert.equal((await meta()).revision, 1, 'the next day repeats while the same data is unbacked');
+      await click('#backup-reminder-close');
+      assert.equal((await state()).toast, false);
+
+      await go('settings');
       await browser.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: profile });
       await click('#export');
-      await until(async () => (await meta()).backupRevision === 3);
+      await until(async () => (await meta()).backupRevision === 1);
+      const downloadPath = join(profile, 'tango-backup-2026-12-12.json');
       const downloaded = await until(async () => {
-        try { return JSON.parse(await readFile(join(profile, 'tango-backup-2026-12-12.json'), 'utf8')); }
+        try { return JSON.parse(await readFile(downloadPath, 'utf8')); }
         catch { return false; }
       });
-      assert.deepEqual(downloaded, { ...expected, settings: [{ type: 'word', newLimit: 23, reviewLimit: 100 }] });
-      await go('home');
-      await loadHome();
-      assert.equal((await state()).toast, false, 'download dispatch covers that revision without creating a change');
-      assert.equal((await meta()).remindedOn, '2026-12-11');
+      assert.deepEqual(downloaded, expected, 'existing records survive reminder initialization and export');
       assert.ok((await meta()).backupOperatedAt);
 
       await setDay(13);
+      await go('home');
+      assert.equal((await meta()).remindedOn, '2026-12-12');
+      assert.equal((await state()).toast, false, 'a backup covers unchanged data across days');
+
       await go('settings');
       await setLimits(24);
       await go('home');
@@ -319,30 +302,40 @@ test('ブラウザでバックアップの共有・ダウンロード・旧形�
       assert.equal(await browser.evaluate(() => typeof window.toastTimeout), 'function');
       await browser.evaluate(() => window.toastTimeout());
       assert.equal((await state()).toast, false, 'scheduled callback dismisses toast');
-      assert.equal((await meta()).revision, 4);
+      assert.equal((await meta()).remindedOn, '2026-12-13', 'settings changed after the backup');
 
       await go('settings');
-      await browser.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.shareMode = 'delay'" });
-      await reload('settings');
-      assert.equal((await state()).share, true);
+      await click('#export');
+      await until(async () => (await meta()).backupRevision === 2);
+      await restoreFile(downloadPath);
+      assert.equal((await meta()).revision, 3, 'the downloaded JSON restores the earlier settings');
+      assert.equal(await browser.evaluate(() => document.getElementById('limit-form').elements['word-newLimit'].valueAsNumber), 20);
+      await restoreFile(sample);
+      assert.equal((await meta()).revision, 3, 'restoring identical data from the old format leaves the revision alone');
+      await go('home');
+      assert.equal((await meta()).remindedOn, '2026-12-13');
+      assert.equal((await state()).toast, false, 'a new revision does not trigger a second reminder that day');
+
       await setDay(14);
-      await setLimits(25);
-      await click('#share-backup');
-      await until(() => browser.evaluate(() => typeof window.finishShare === 'function'));
-      await browser.evaluate(async () => {
-        const { openDatabase, saveReview } = await import('/src/storage.js');
-        const db = await openDatabase();
-        try {
-          await saveReview(db, { type: 'word', cardId: 'w000011', rating: 'good', mode: 'free' });
-        } finally {
-          db.close();
-        }
-        window.finishShare();
-      });
-      await until(async () => (await meta()).backupRevision === 5);
-      assert.equal((await meta()).revision, 6, 'an answer saved during sharing has its own revision');
+      await go('settings');
       await go('home');
       await until(async () => (await state()).toast);
+      assert.equal((await meta()).remindedOn, '2026-12-14');
+
+      await go('achievements');
+      const post = await until(() => browser.evaluate(() => {
+        const panel = document.getElementById('achievement-share');
+        const download = panel.querySelector('[download]');
+        if (download.hidden) return;
+        return { text: panel.querySelector('textarea').value, filename: download.download,
+          xPost: new URL(panel.querySelector('[data-x-share]').href).searchParams.get('text') };
+      }));
+      assert.match(post.text, /習得単語数/);
+      assert.equal(post.xPost, post.text);
+      assert.equal(post.filename, 'tango-achievements-2026-12-14.png');
+      await click('#achievement-share [data-share]');
+      assert.deepEqual(await browser.evaluate(() => window.sharedAchievement),
+        { text: post.text, name: post.filename, type: 'image/png' });
     } finally {
       if (browser) await browser.close();
       await stop(server);
