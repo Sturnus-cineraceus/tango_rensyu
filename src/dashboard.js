@@ -50,9 +50,9 @@ function renderSummary(list, totals) {
   list.replaceChildren(...rows, metric('連続学習', totals.streak, '日'));
 }
 
-export function bindDashboard(materials) {
+export function bindDashboard(materials, isAchievementsVisible) {
   const renderCharts = bindAchievementCharts($('achievement-chart'), $('weekly-chart'));
-  const renderShare = bindShare($('achievement-share'));
+  const renderShare = bindShare($('achievement-share'), isAchievementsVisible);
 
   function home(data, now) {
     const totals = summarizeAchievements(data, now);

@@ -289,6 +289,7 @@ test('ブラウザでバックアップ通知、JSONのダウンロードと復�
       await until(async () => (await state()).toast);
       assert.equal((await meta()).remindedOn, '2026-12-12');
       assert.equal((await meta()).revision, 1, 'the next day repeats while the same data is unbacked');
+      await browser.evaluate(() => { window.previousToastTimeout = window.toastTimeout; });
       await click('#backup-reminder-close');
       assert.equal((await state()).toast, false);
 
@@ -314,6 +315,8 @@ test('ブラウザでバックアップ通知、JSONのダウンロードと復�
       await go('home');
       await until(async () => (await state()).toast);
       assert.equal(await browser.evaluate(() => typeof window.toastTimeout), 'function');
+      await browser.evaluate(() => window.previousToastTimeout());
+      assert.equal((await state()).toast, true, 'a callback from an older reminder does not dismiss the current toast');
       await browser.evaluate(() => window.toastTimeout());
       assert.equal((await state()).toast, false, 'scheduled callback dismisses toast');
       assert.equal((await meta()).remindedOn, '2026-12-13', 'settings changed after the backup');

@@ -50,7 +50,7 @@ function shareImage({ word, sentence, answers, streak, day }) {
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }
 
-export function bindShare(panel) {
+export function bindShare(panel, isVisible) {
   const preview = panel.querySelector('img');
   const download = panel.querySelector('[download]');
   const xLink = panel.querySelector('[data-x-share]');
@@ -60,12 +60,16 @@ export function bindShare(panel) {
   const status = panel.querySelector('[role="status"]');
   let imageUrl;
   let file;
+  let rendered = 0;
 
   copy.addEventListener('click', async () => {
+    if (!isVisible()) return;
+    const generation = rendered;
     try {
       await navigator.clipboard.writeText(post.value);
-      status.textContent = '投稿文をコピーしました。';
+      if (isVisible() && generation === rendered) status.textContent = '投稿文をコピーしました。';
     } catch {
+      if (!isVisible() || generation !== rendered) return;
       post.closest('details').open = true;
       post.focus();
       post.select();
@@ -74,16 +78,21 @@ export function bindShare(panel) {
   });
 
   share.addEventListener('click', async () => {
+    if (!isVisible()) return;
+    const generation = rendered;
     const payload = { text: post.value };
     if (file && navigator.canShare?.({ files: [file] })) payload.files = [file];
     try {
       await navigator.share(payload);
     } catch (error) {
-      if (error.name !== 'AbortError') status.textContent = '共有できませんでした。画像の保存や投稿文のコピーをお試しください。';
+      if (isVisible() && generation === rendered && error.name !== 'AbortError') {
+        status.textContent = '共有できませんでした。画像の保存や投稿文のコピーをお試しください。';
+      }
     }
   });
 
-  return async (totals, isCurrent = () => true) => {
+  return async (totals, isCurrent) => {
+    rendered++;
     post.value = shareText(totals);
     xLink.href = 'https://twitter.com/intent/tweet?' + new URLSearchParams({ text: post.value });
     share.hidden = typeof navigator.share !== 'function';
