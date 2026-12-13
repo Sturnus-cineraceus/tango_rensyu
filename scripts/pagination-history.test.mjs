@@ -135,6 +135,12 @@ async function verifyWordExamples(sentences) {
       check(spoken?.text === text && spoken.lang === 'en-US' && spoken.rate === 1, 'question pronunciation');
       check($('read-question').hasAttribute('data-reading'), 'reading state');
     };
+    const readExample = () => {
+      click('#read-example');
+      check(spoken?.text === $('example-sentence').textContent && spoken.lang === 'en-US' && spoken.rate === 1, 'example pronunciation');
+      check($('read-example').hasAttribute('data-reading') && $('read-example').getAttribute('aria-label') === '例文の読み上げを停止する', 'example reading state');
+      return spoken;
+    };
     let spoken;
     let cancelled = 0;
     win.speechSynthesis.speak = utterance => { spoken = utterance; };
@@ -159,11 +165,36 @@ async function verifyWordExamples(sentences) {
       'before revealing, only the English sentence is shown');
       check(doc.documentElement.scrollWidth <= win.innerWidth &&
         $('close-example').getBoundingClientRect().height >= 44, 'example fits a 320px viewport');
+      check(visible('read-example') && $('read-example').getBoundingClientRect().width >= 44 &&
+        $('example-sentence').getBoundingClientRect().right <= $('read-example').getBoundingClientRect().left, 'example button fits beside sentence');
+      const first = readExample();
+      click('#read-example');
+      check(!$('read-example').hasAttribute('data-reading'), 'toggle stops example');
+      const second = readExample();
+      first.onend();
+      check($('read-example').hasAttribute('data-reading'), 'stale end does not reset current reading');
+      second.onerror();
+      check(!$('read-example').hasAttribute('data-reading') && $('read-example').getAttribute('aria-label') === '例文を読み上げる', 'error resets button');
+      readExample().onend();
+      check(!$('read-example').hasAttribute('data-reading'), 'end resets button');
+      readExample();
+      const beforeClose = cancelled;
       await close();
+      check(cancelled === beforeClose + 1 && !$('read-example').hasAttribute('data-reading'), 'close stops example');
       check(state() === question, 'return to unanswered question');
       win.history.forward();
       await wait(() => visible('study-example'));
       check($('example-sentence').textContent === sentences[1].sentence && !visible('example-details'), 'forward restores the example');
+      readExample();
+      const beforeBack = cancelled;
+      win.history.back();
+      await wait(() => visible('study-question'));
+      check(cancelled === beforeBack + 1 && !$('read-example').hasAttribute('data-reading'), 'history back stops example');
+      read('record');
+      const beforeForward = cancelled;
+      win.history.forward();
+      await wait(() => visible('study-example'));
+      check(cancelled === beforeForward + 1 && !$('read-question').hasAttribute('data-reading'), 'history forward stops question');
       win.history.back();
       await wait(() => visible('study-question'));
       check(state() === question, 'browser back returns to unanswered question');
@@ -173,6 +204,7 @@ async function verifyWordExamples(sentences) {
       for (let i = 0; i < 2; i++) {
         open();
         check($('example-sentence').textContent === sentences[1].sentence && selections === 1, 'one selection per question');
+        readExample().onend();
         check(visible('example-details') && $('example-translation').textContent === sentences[1].translation, 'model translation');
         check($('example-analysis').querySelector('.structure-node') &&
           $('example-analysis').querySelector('[data-explanation]').textContent === sentences[1].explanation &&
@@ -233,6 +265,7 @@ async function verifyWordExamples(sentences) {
         click('#reveal');
         open();
         check($('example-sentence').textContent === sentences[0].sentence && visible('example-details'), label + ' selects a new example');
+        readExample().onend();
         await close();
         await unchanged(current);
         await rate('問題 2 / 3');
@@ -251,11 +284,12 @@ async function verifyWordExamples(sentences) {
       await wait(() => visible('study-question'));
       check(!visible('open-example') && !visible('study-example'), 'sentence practice has no example view');
       read(sentences[0].sentence);
+      const beforeNext = cancelled;
       click('#reveal');
       check(visible('translation') && $('translation').textContent === sentences[0].translation &&
         visible('sentence-analysis') && visible('target-words') && visible('ratings'), 'sentence practice retains its original answer');
       await rate('問題 2 / 3');
-      check(cancelled === 2, 'moving to the next sentence stops reading');
+      check(cancelled === beforeNext + 1, 'moving to the next sentence stops reading');
       check((await snapshot()).data.review_logs.at(-1).type === 'sentence', 'sentence practice still records answers');
     } finally {
       db.close();
@@ -278,7 +312,36 @@ test('単語の例文を同じ問題の解答前後に閲覧でき、復帰後�
   new Map([['/data/words.json', exampleWords], ['/data/sentences.json', exampleSentences]]),
 ));
 
-async function runBrowserTest(testPage, fixtures = new Map()) {
+test('音声 API 非対応時は問題と例文の読み上げボタンを表示しない', browserOptions, () => runBrowserTest(
+  `<!doctype html><iframe src="/index.html"></iframe><pre id="result">running</pre><script>
+  (async () => {
+    const result = document.getElementById('result');
+    const frame = document.querySelector('iframe');
+    const wait = async condition => {
+      for (let i = 0; i < 250; i++) {
+        if (condition()) return;
+        await new Promise(resolve => setTimeout(resolve, 20));
+      }
+      throw Error('Timed out');
+    };
+    try {
+      await wait(() => frame.contentDocument?.getElementById('home')?.hidden === false);
+      const doc = frame.contentDocument;
+      frame.contentWindow.Math.random = () => 0.99;
+      doc.querySelector('.mode[data-type="word"] [data-daily-study]').click();
+      await wait(() => !doc.getElementById('study-question').hidden);
+      if (!doc.getElementById('read-question').hidden) throw Error('question button visible');
+      await new Promise(resolve => setTimeout(resolve, 50));
+      doc.getElementById('open-example').click();
+      if (doc.getElementById('study-example').hidden || !doc.getElementById('read-example').hidden)
+        throw Error('example button visible or example unavailable');
+      result.textContent = 'PASS';
+    } catch (error) { result.textContent = 'FAIL: ' + error.message; }
+  })();</script>`,
+  new Map([['/data/words.json', exampleWords], ['/data/sentences.json', exampleSentences]]), true,
+));
+
+async function runBrowserTest(testPage, fixtures = new Map(), noSpeech = false) {
   const root = resolve('.');
   const server = createServer(async (request, response) => {
     if (request.url === '/test') {
@@ -291,7 +354,10 @@ async function runBrowserTest(testPage, fixtures = new Map()) {
     if (!path.startsWith(root + sep)) { response.writeHead(403).end(); return; }
     try {
       const type = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css' }[extname(path)];
-      const data = await readFile(path);
+      let data = await readFile(path);
+      if (noSpeech && new URL(request.url, 'http://localhost').pathname === '/src/app.js') {
+        data = Buffer.concat([Buffer.from('Object.defineProperty(window, "speechSynthesis", { value: undefined });\n'), data]);
+      }
       response.writeHead(200, { 'Content-Type': type ?? 'application/octet-stream' }).end(data);
     } catch { response.writeHead(404).end(); }
   });

@@ -297,6 +297,7 @@ async function navigate(name, record = true, indexPage, focusTarget) {
 }
 
 function restoreHistory(state) {
+  stopReading();
   if (busy) {
     pendingHistory = { state };
     return;
@@ -316,11 +317,16 @@ function restoreHistory(state) {
   return navigate(name, false, state?.indexPage);
 }
 
-function setReading(utterance) {
-  reading = utterance;
-  const button = $('read-question');
-  button.toggleAttribute('data-reading', !!reading);
-  button.setAttribute('aria-label', reading ? '問題の読み上げを停止する' : '問題を読み上げる');
+function setReading(value) {
+  if (reading) {
+    reading.button.removeAttribute('data-reading');
+    reading.button.setAttribute('aria-label', reading.label + 'を読み上げる');
+  }
+  reading = value;
+  if (reading) {
+    reading.button.setAttribute('data-reading', '');
+    reading.button.setAttribute('aria-label', reading.label + 'の読み上げを停止する');
+  }
 }
 
 function stopReading() {
@@ -329,21 +335,26 @@ function stopReading() {
   speech.cancel();
 }
 
-function toggleReading() {
+function toggleReading(button, text, panel, label) {
+  if (busy || page !== 'study' || panel.hidden || button.hidden) return;
   if (reading) {
+    const sameButton = reading.button === button;
     stopReading();
-    return;
+    if (sameButton) return;
   }
-  if (busy || page !== 'study' || $('study-question').hidden || $('read-question').hidden) return;
-
-  const utterance = new window.SpeechSynthesisUtterance($('question').textContent);
+  const utterance = new window.SpeechSynthesisUtterance(text.textContent);
   utterance.lang = 'en-US';
   utterance.rate = 1;
   utterance.onend = utterance.onerror = () => {
-    if (reading === utterance) setReading(null);
+    if (reading?.utterance === utterance) setReading(null);
   };
-  setReading(utterance);
-  speech.speak(utterance);
+  setReading({ utterance, button, label });
+  try {
+    speech.speak(utterance);
+  } catch (error) {
+    if (reading?.utterance === utterance) setReading(null);
+    throw error;
+  }
 }
 
 function renderQuestion() {
@@ -375,6 +386,7 @@ function renderExample(card) {
   stopReading();
   const revealed = !$('answer').hidden;
   $('example-sentence').textContent = card.sentence;
+  $('read-example').hidden = !canReadQuestion;
   $('example-details').hidden = !revealed;
   if (revealed) {
     $('example-translation').textContent = card.translation;
@@ -528,7 +540,8 @@ function bind() {
     history.back();
   });
   if (canReadQuestion) {
-    $('read-question').addEventListener('click', toggleReading);
+    $('read-question').addEventListener('click', () => toggleReading($('read-question'), $('question'), $('study-question'), '問題'));
+    $('read-example').addEventListener('click', () => toggleReading($('read-example'), $('example-sentence'), $('study-example'), '例文'));
     window.addEventListener('pagehide', stopReading);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopReading();
