@@ -1,3 +1,4 @@
 /tango-backup-*.json
 /.venv/
 /tmp/
+/scripts/sentence-tools/node_modules/
