@@ -235,9 +235,11 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
   font-size: clamp(1.6rem, 4vw, 2.4rem);
   line-height: 1.45;
   max-width: 64ch;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 #study[data-type="word"] #question { font-size: clamp(2rem, 6vw, 3rem); }
-#read-question {
+.read-button {
   display: grid;
   place-items: center;
   flex: none;
@@ -245,8 +247,8 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
   height: 44px;
   padding: 0;
 }
-#read-question:not([data-reading]) .stop-icon,
-#read-question[data-reading] .speaker-icon { display: none; }
+.read-button:not([data-reading]) .stop-icon,
+.read-button[data-reading] .speaker-icon { display: none; }
 form button { justify-self: start; }
 #answer, .answer-section, #sentence-detail, .sentence-analysis { display: grid; gap: var(--gap); }
 .answer-section { padding-top: var(--gap); border-top: 1px solid var(--line); }
