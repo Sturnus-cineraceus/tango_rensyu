@@ -4,12 +4,13 @@ import { evaluateReview, summarizeAchievements } from '../src/achievements.js';
 import { shareText } from '../src/share.js';
 import { validateBackup } from '../src/storage.js';
 import { availableCards, getDailyUsage, localDay, nextProgress } from '../src/study.js';
+import { legacyNextProgress } from '../src/legacy-progress.js';
 
 const time = (day, hour = 12) => new Date(2026, 0, day, hour).getTime();
 const answer = (reviewedAt, rating = 'good', mode = 'free', type = 'word') => ({
   type, cardId: 'card', mode, rating, reviewedAt, day: localDay(reviewedAt),
 });
-const schedule = ({ evaluation, firstMastered, ...row }) => row;
+const schedule = ({ evaluation, firstMastered, mastered, ...row }) => row;
 const expected = (previous, log) => nextProgress(log.type, log.cardId, previous, log.rating, log.reviewedAt);
 
 test('初回任意学習の正誤を記録し、予定日まで進行を待つ', () => {
@@ -17,25 +18,25 @@ test('初回任意学習の正誤を記録し、予定日まで進行を待つ',
     const initial = answer(time(1), rating);
     const first = evaluateReview(undefined, initial);
     assert.deepEqual(schedule(first), expected(undefined, initial));
-    assert.equal(first.dueAt, time(2, 0));
+    assert.ok(first.dueAt >= time(2, 0));
     assert.equal(evaluateReview(first, answer(time(1, 13))), first);
     assert.equal(evaluateReview(first, answer(time(1, 23), 'easy', 'scheduled')), first);
-    const due = answer(time(2, 0), 'hard');
+    const due = answer(first.dueAt, 'hard');
     assert.deepEqual(schedule(evaluateReview(first, due)), expected(first, due));
   }
 });
 
 test('予定日前の正解は待機し、不正解は両モードを通じて1回だけ適用する', () => {
   const initial = evaluateReview(undefined, answer(time(1)));
-  const due = evaluateReview(initial, answer(time(2, 0), 'easy', 'scheduled'));
-  assert.equal(due.interval, 6);
-  assert.equal(evaluateReview(due, answer(time(3))), due);
-  const failure = answer(time(3, 13), 'again');
+  const due = evaluateReview(initial, answer(initial.dueAt, 'easy', 'scheduled'));
+  assert.ok(due.dueAt > time(4));
+  assert.equal(evaluateReview(due, answer(time(4))), due);
+  const failure = answer(time(4, 13), 'again');
   const failed = evaluateReview(due, failure);
   assert.deepEqual(schedule(failed), expected(due, failure));
-  assert.equal(evaluateReview(failed, answer(time(3, 14), 'again')), failed);
-  assert.equal(evaluateReview(failed, answer(time(3, 15), 'easy')), failed);
-  assert.equal(evaluateReview(failed, answer(time(4, 0))).repetitions, 1);
+  assert.equal(evaluateReview(failed, answer(time(4, 14), 'again')), failed);
+  assert.equal(evaluateReview(failed, answer(time(4, 15), 'easy')), failed);
+  assert.ok(evaluateReview(failed, answer(failed.dueAt)).memory.stability > failed.memory.stability);
 
   const firstFailure = answer(time(1, 13), 'again');
   assert.deepEqual(schedule(evaluateReview(initial, firstFailure)), expected(undefined, firstFailure));
@@ -43,11 +44,12 @@ test('予定日前の正解は待機し、不正解は両モードを通じて1�
 
 test('同日の不正解は正解前の状態から計算し、その日に初めて付いた習得を取り消す', () => {
   const log = answer(time(1), 'easy');
-  let state = evaluateReview(undefined, log);
-  for (let count = 0; count < 2; count++) state = evaluateReview(state, answer(state.dueAt, 'easy'));
+  const state = evaluateReview(undefined, log);
   const passing = answer(state.dueAt, 'easy', 'scheduled');
   const mastered = evaluateReview(state, passing);
   assert.ok(mastered.firstMastered);
+  assert.equal(mastered.mastered, true);
+  assert.ok(passing.reviewedAt - log.reviewedAt < 30 * 86400000);
   assert.equal(evaluateReview(mastered, answer(state.dueAt + 1)), mastered);
   const failure = answer(state.dueAt + 2, 'again');
   const failed = evaluateReview(mastered, failure);
@@ -83,7 +85,8 @@ test('旧バックアップの任意学習はカード種別ごとに初回の�
   const migrated = validateBackup(backup);
   const [word, sentence] = migrated.progress;
   assert.deepEqual(word, evaluateReview(undefined, rawLogs[0]));
-  assert.deepEqual(sentence, evaluateReview(undefined, rawLogs[2]));
+  const firstSentence = legacyNextProgress('sentence', 'card', undefined, 'easy', rawLogs[2].reviewedAt);
+  assert.deepEqual(sentence, { ...evaluateReview(undefined, rawLogs[2]), dueAt: firstSentence.dueAt });
   const restored = validateBackup(JSON.parse(JSON.stringify(migrated)));
   assert.deepEqual(restored, migrated);
   assert.equal(evaluateReview(restored.progress[0], answer(time(1, 13))), restored.progress[0]);

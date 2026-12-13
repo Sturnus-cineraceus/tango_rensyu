@@ -6,7 +6,6 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
-import { validateBackup } from '../src/storage.js';
 
 const chrome = [process.env.CHROME_BIN, 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/chromium',
@@ -138,8 +137,7 @@ async function metadata() {
 // 制限付きの Windows 環境では、Page.navigate の応答待ちやホーム画面の表示待ちで
 // タイムアウトすることがある。同時に別のブラウザテストを実行すると再現する場合もある。
 // 通常の環境で再実行するか、TMP/TEMP を書き込み可能な場所に設定してこのファイルを単独で実行する。
-test('ブラウザでバックアップ通知、JSONのダウンロードと復元、学習実績の共有を確認する',
-  { skip: !chrome, timeout: 60000 }, async () => {
+async function withBrowser(run) {
     const profile = await mkdtemp(join(tmpdir(), 'tango-backup-'));
     const server = spawn(process.execPath, ['scripts/serve.mjs', '0'], { stdio: ['ignore', 'pipe', 'ignore'] });
     let browser;
@@ -150,6 +148,16 @@ test('ブラウザでバックアップ通知、JSONのダウンロードと復�
       ]);
       const url = address.toString().trim();
       browser = await connectBrowser(profile);
+      await run(browser, url, profile);
+    } finally {
+      if (browser) await browser.close();
+      await stop(server);
+      await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    }
+}
+
+test('ブラウザでバックアップ通知、JSONのダウンロードと復元、学習実績の共有を確認する',
+  { skip: !chrome, timeout: 60000 }, () => withBrowser(async (browser, url, profile) => {
       const state = () => browser.evaluate(pageState);
       const meta = () => browser.evaluate(metadata);
       const click = selector => browser.evaluate(selector => document.querySelector(selector).click(), selector);
@@ -186,7 +194,10 @@ test('ブラウザでバックアップ通知、JSONのダウンロードと復�
       assert.equal(await meta(), null, 'saving default values is not a data change');
 
       const sample = resolve('samples/learning-backup.json');
-      const expected = validateBackup(JSON.parse(await readFile(sample, 'utf8')));
+      const expected = await browser.evaluate(async data => {
+        const { validateBackup } = await import('/src/storage.js');
+        return validateBackup(data);
+      }, JSON.parse(await readFile(sample, 'utf8')));
       expected.progress.sort((a, b) => (a.type + a.cardId).localeCompare(b.type + b.cardId));
       const restoreFile = async path => {
         const fileInput = await browser.send('Runtime.evaluate', { expression: 'document.getElementById("restore-file")' });
@@ -339,9 +350,149 @@ test('ブラウザでバックアップ通知、JSONのダウンロードと復�
       await click('#achievement-share [data-share]');
       assert.deepEqual(await browser.evaluate(() => window.sharedAchievement),
         { text: post.text, name: post.filename, type: 'image/png' });
-    } finally {
-      if (browser) await browser.close();
-      await stop(server);
-      await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }));
+
+test('IndexedDB 1〜4の直接更新、バックアップの往復と再復元を検証する',
+  { skip: !chrome, timeout: 60000 }, () => withBrowser(async (browser, url) => {
+    await browser.send('Page.navigate', { url: new URL('app.html', url).href });
+    await until(() => browser.evaluate(() => location.pathname === '/app.html'));
+    const fixture = JSON.parse(await readFile('samples/learning-backup.json', 'utf8'));
+    for (const version of [1, 2, 3, 4]) {
+      const result = await browser.evaluate(async (fixture, version) => {
+        const { openDatabase, readBackupSnapshot, restoreData, validateBackup } = await import('/src/storage.js');
+        const { localDay } = await import('/src/study.js');
+        const name = 'tango-rensyu';
+        const finish = request => new Promise((resolve, reject) => {
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        const old = { ...fixture, version };
+        if (version === 1) {
+          old.progress = fixture.progress.map(({ firstMastered, ...row }) => row);
+        } else if (version >= 3) {
+          // A partial log history from a device already updated to v3/v4.
+          old.progress = fixture.progress.map(row => ({
+            ...row, evaluation: {
+              day: localDay(row.reviewedAt), outcome: row.repetitions === 0 ? 'again' : 'advance',
+            },
+          }));
+        }
+        await finish(indexedDB.deleteDatabase(name));
+        const seed = indexedDB.open(name, version);
+        seed.onupgradeneeded = () => {
+          const db = seed.result;
+          const stores = {
+            progress: db.createObjectStore('progress', { keyPath: ['type', 'cardId'] }),
+            review_logs: db.createObjectStore('review_logs', { keyPath: 'id', autoIncrement: true }),
+            settings: db.createObjectStore('settings', { keyPath: 'type' }),
+          };
+          stores.progress.createIndex('dueAt', ['type', 'dueAt']);
+          stores.review_logs.createIndex('day', ['type', 'day']);
+          for (const [key, store] of Object.entries(stores)) {
+            for (const row of old[key]) store.put(row);
+          }
+          if (version >= 4) {
+            db.createObjectStore('backup_metadata')
+              .put({ revision: 7, backupRevision: 7, remindedOn: '2026-12-10' }, 'state');
+          }
+        };
+        (await finish(seed)).close();
+        let rolledBack = null;
+        if (version === 4) {
+          const put = IDBObjectStore.prototype.put;
+          let progressWrites = 0;
+          IDBObjectStore.prototype.put = function (value, ...args) {
+            if (this.name === 'progress' && ++progressWrites === 2) return this.add(value);
+            return put.call(this, value, ...args);
+          };
+          let error;
+          try { (await openDatabase()).close(); }
+          catch (failure) { error = failure.name; }
+          finally { IDBObjectStore.prototype.put = put; }
+          const unchanged = await finish(indexedDB.open(name));
+          const snapshot = await readBackupSnapshot(unchanged);
+          rolledBack = {
+            error, version: unchanged.version, revision: snapshot.revision,
+            oldRows: snapshot.data.progress.filter(row => row.memory === undefined).length,
+          };
+          unchanged.close();
+        }
+        const db = await openDatabase();
+        const first = await readBackupSnapshot(db);
+        const expected = validateBackup(old);
+        expected.progress.sort((a, b) => a.type.localeCompare(b.type) || a.cardId.localeCompare(b.cardId));
+        expected.settings.sort((a, b) => a.type.localeCompare(b.type));
+        expected.review_logs.sort((a, b) => a.id - b.id);
+        await restoreData(db, old);
+        await restoreData(db, JSON.parse(JSON.stringify(first.data)));
+        let rejected = 0;
+        for (const invalid of [
+          { ...first.data, version: 6 },
+          { ...first.data, progress: first.data.progress.map(row => ({
+            ...row, memory: { ...row.memory, stability: Infinity },
+          })) },
+        ]) {
+          try { await restoreData(db, invalid); }
+          catch { rejected++; }
+        }
+        // New-format restore into an empty database preserves all progress fields.
+        db.close();
+        const reopened = await openDatabase();
+        const same = await readBackupSnapshot(reopened);
+        reopened.close();
+        await finish(indexedDB.deleteDatabase(name));
+        const fresh = await openDatabase();
+        await restoreData(fresh, first.data);
+        const roundTrip = await readBackupSnapshot(fresh);
+        fresh.close();
+        return { first, expected, same, roundTrip, rejected, rolledBack };
+      }, fixture, version);
+      assert.deepEqual(result.first.data, result.expected, `DB v${version} and backup migration agree`);
+      assert.equal(result.first.revision, version === 4 ? 8 : 1);
+      assert.deepEqual(result.same, result.first);
+      assert.deepEqual(result.roundTrip.data, result.first.data);
+      assert.equal(result.rejected, 2);
+      if (version === 4) {
+        assert.deepEqual(result.rolledBack, { error: 'AbortError', version: 4, revision: 7, oldRows: fixture.progress.length });
+      }
     }
-  });
+  }));
+
+test('別タブの回答を直列化し、出題上限と同日の不正解による置き換えを維持する',
+  { skip: !chrome, timeout: 60000 }, () => withBrowser(async (browser, url) => {
+    await browser.send('Page.navigate', { url: new URL('app.html', url).href });
+    await until(() => browser.evaluate(() => location.pathname === '/app.html'));
+    const result = await browser.evaluate(async () => {
+      const other = window.open('about:blank', '_blank');
+      const storage = await import('/src/storage.js');
+      const otherStorage = await other.eval('import(new URL("/src/storage.js", opener.location.href).href)');
+      const [db, otherDb] = await Promise.all([storage.openDatabase(), otherStorage.openDatabase()]);
+      try {
+        await storage.saveSettings(db, [{ type: 'word', newLimit: 1, reviewLimit: 100 }]);
+        const review = { type: 'word', cardId: 'card-a', day: '2026-12-11', rating: 'easy', mode: 'scheduled' };
+        const time = Date.parse('2026-12-11T12:00:00+09:00');
+        const results = await Promise.allSettled([
+          storage.saveReview(db, review, time),
+          otherStorage.saveReview(otherDb, { ...review, cardId: 'card-b' }, time),
+        ]);
+        const initial = await storage.readBackupSnapshot(db);
+        const today = { ...review, cardId: initial.data.progress[0].cardId, mode: 'today' };
+        await Promise.all([
+          storage.saveReview(db, today, time + 1),
+          otherStorage.saveReview(otherDb, { ...today, rating: 'again' }, time + 2),
+        ]);
+        const final = await storage.readBackupSnapshot(db);
+        const { evaluateReview } = await import('/src/achievements.js');
+        const expected = evaluateReview(undefined, { ...today, rating: 'again', reviewedAt: time + 2 });
+        return { statuses: results.map(result => result.status).sort(), final, expected };
+      } finally {
+        db.close();
+        otherDb.close();
+        other.close();
+      }
+    });
+    assert.deepEqual(result.statuses, ['fulfilled', 'rejected']);
+    assert.deepEqual(result.final.data.progress, [result.expected]);
+    assert.equal(result.final.data.review_logs.length, 3);
+    assert.equal(result.final.revision, 4);
+  }));
