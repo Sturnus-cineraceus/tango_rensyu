@@ -1,6 +1,6 @@
 import { element } from './dom.js';
 import { renderSentenceAnalysis } from './sentence-analysis.js';
-import { formatNumber } from './share.js';
+import { formatNumber } from './format.js';
 import { partOfSpeechLabel } from './word-answer.js';
 
 const alphabet = new Intl.Collator('en', { sensitivity: 'base' });
@@ -26,15 +26,14 @@ function sentenceEntry(card) {
   return entry;
 }
 
-function bindIndex(section, cards, pageSize, renderEntry, rememberPage) {
+function bindIndex(section, cards, pageSize, renderEntry, navigation) {
   const heading = section.querySelector('h1');
   const entries = section.querySelector('[data-material-entries]');
   const totalPages = Math.ceil(cards.length / pageSize);
-  let currentPage = 1;
   const destinations = {
     first: () => 1,
-    previous: () => currentPage - 1,
-    next: () => currentPage + 1,
+    previous: currentPage => currentPage - 1,
+    next: currentPage => currentPage + 1,
     last: () => totalPages,
   };
   const pagers = [...section.querySelectorAll('[data-pagination]')].map((container, index) => {
@@ -44,9 +43,12 @@ function bindIndex(section, cards, pageSize, renderEntry, rememberPage) {
     const buttons = [...container.querySelectorAll('[data-step]')];
     for (const button of buttons) {
       button.addEventListener('click', () => {
-        const page = destinations[button.dataset.step]();
+        const route = navigation.current();
+        if (route?.tangoPage !== section.id || !navigation.isIdle()) return;
+        const page = destinations[button.dataset.step](route.indexPage);
+        if (page < 1 || page > totalPages || page === route.indexPage) return;
         render(page);
-        rememberPage(page);
+        navigation.commit({ tangoPage: section.id, indexPage: page }, { record: 'push', focus: false });
         heading.focus({ preventScroll: true });
         section.scrollIntoView();
       });
@@ -59,24 +61,25 @@ function bindIndex(section, cards, pageSize, renderEntry, rememberPage) {
   if (tablePanel) tablePanel.hidden = cards.length === 0;
 
   function render(page = 1) {
-    currentPage = totalPages === 0 ? 0 : Math.max(1, Math.min(page, totalPages));
+    const currentPage = totalPages === 0 ? 0 : Math.max(1, Math.min(Number.isInteger(page) ? page : 1, totalPages));
     const start = Math.max(0, currentPage - 1) * pageSize;
     entries.replaceChildren(...cards.slice(start, start + pageSize).map(renderEntry));
     for (const { status, buttons } of pagers) {
       status.textContent = `${formatNumber(currentPage)} / ${formatNumber(totalPages)} ページ`;
       for (const button of buttons) {
-        const destination = destinations[button.dataset.step]();
+        const destination = destinations[button.dataset.step](currentPage);
         button.disabled = destination < 1 || destination > totalPages || destination === currentPage;
       }
     }
+    return currentPage;
   }
   return render;
 }
 
-export function bindMaterialIndexes(materials, rememberPage) {
+export function bindMaterialIndexes(materials, navigation) {
   const alphabeticalWords = [...materials.word].sort((left, right) => alphabet.compare(left.word, right.word));
   return {
-    'word-index': bindIndex(document.getElementById('word-index'), alphabeticalWords, 100, wordRow, rememberPage),
-    'sentence-index': bindIndex(document.getElementById('sentence-index'), materials.sentence, 10, sentenceEntry, rememberPage),
+    'word-index': bindIndex(document.getElementById('word-index'), alphabeticalWords, 100, wordRow, navigation),
+    'sentence-index': bindIndex(document.getElementById('sentence-index'), materials.sentence, 10, sentenceEntry, navigation),
   };
 }

@@ -1,5 +1,5 @@
 import { dayOffset, weekStart } from './achievements.js';
-import { formatNumber } from './share.js';
+import { formatNumber } from './format.js';
 
 const types = ['word', 'sentence'];
 const dayLength = 86_400_000;

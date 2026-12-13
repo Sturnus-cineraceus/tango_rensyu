@@ -300,11 +300,100 @@ async function verifyWordExamples(sentences) {
   }
 }
 
+async function verifyHistoryDuringReview() {
+  const result = document.getElementById('result');
+  const frame = document.querySelector('iframe');
+  const win = frame.contentWindow;
+  const $ = id => frame.contentDocument.getElementById(id);
+  const visible = id => $(id)?.getClientRects().length > 0;
+  const wait = async (condition, message) => {
+    for (let i = 0; i < 250; i++) {
+      if (condition()) return;
+      await new Promise(resolve => setTimeout(resolve, 20));
+    }
+    throw Error(message);
+  };
+  const check = (condition, message) => { if (!condition) throw Error(message); };
+  const click = selector => frame.contentDocument.querySelector(selector).click();
+  const traverse = direction => new Promise(resolve => {
+    win.addEventListener('popstate', resolve, { once: true });
+    win.history[direction]();
+  });
+  let db;
+  let release;
+  try {
+    await wait(() => visible('home'), 'home did not load');
+    const { openDatabase, readBackupSnapshot, saveSettings } = await import('/src/storage.js');
+    db = await openDatabase();
+    const newLimit = limit => saveSettings(db, [{ type: 'word', newLimit: limit, reviewLimit: 0 }]);
+    await newLimit(1);
+    click('nav [data-page="settings"]');
+    await wait(() => visible('settings'), 'settings did not load');
+    click('nav [data-page="home"]');
+    await wait(() => visible('home'), 'home did not load');
+    click('.mode[data-type="word"] [data-daily-study]');
+    await wait(() => visible('study-question'), 'study did not start');
+    check($('counter').textContent === '問題 1 / 1', 'the rating must finish the session');
+    click('#reveal');
+    const rating = $('ratings').querySelector('button');
+
+    await newLimit(0);
+    rating.click();
+    await wait(() => $('notice').textContent.includes('出題状況が変わりました'), 'the stale scheduled review should fail');
+    check(visible('answer') && !rating.disabled, 'the failed save must leave the answer available for retry');
+    check((await readBackupSnapshot(db)).data.review_logs.length === 0, 'the failed save created a review');
+
+    await newLimit(1);
+    const lock = db.transaction('progress', 'readwrite');
+    const store = lock.objectStore('progress');
+    await new Promise(resolve => {
+      let holding = true;
+      release = () => { holding = false; };
+      function keepAlive() {
+        if (holding) store.count().onsuccess = keepAlive;
+      }
+      store.count().onsuccess = () => { keepAlive(); resolve(); };
+    });
+
+    const length = win.history.length;
+    rating.click();
+    rating.click();
+    check(rating.disabled, 'the retry is in flight');
+    await traverse('back');
+    check(win.history.state.tangoPage === 'home', 'first back entry');
+    await traverse('back');
+    check(win.history.state.tangoPage === 'settings' && visible('answer'), 'second back while the write is pending');
+    release();
+    await wait(() => visible('settings'), 'the newest history entry was not shown');
+    check(win.history.length === length && !visible('finished'), 'completion must not add another history entry');
+    check((await readBackupSnapshot(db)).data.review_logs.length === 1, 'the successful retry must be recorded once');
+
+    await traverse('forward');
+    await wait(() => visible('home'), 'forward did not show home');
+    await traverse('forward');
+    await wait(() => win.history.state.tangoPage === 'home', 'the old study entry was not replaced');
+    check(visible('home') && !visible('study') && !visible('finished'), 'the old session must be discarded');
+    result.textContent = 'PASS';
+  } catch (error) {
+    result.textContent = 'FAIL: ' + error.message;
+  } finally {
+    release?.();
+    db?.close();
+  }
+}
+
 // 制限付きの Windows 環境では、一時プロファイル内の IndexedDB を開けず、
 // 「Internal error opening backing store for indexedDB.open.」でホーム画面の表示待ちが失敗することがある。
 // 通常の環境で再実行するか、TMP/TEMP を書き込み可能な場所に設定して再確認する。
 const browserOptions = { skip: !browser, timeout: 60000 };
 test('一覧のページ送りとSPA画面遷移はブラウザ履歴で復元される', browserOptions, () => runBrowserTest(harness));
+
+test('保存の再試行中に連打とブラウザ履歴の移動があっても1件だけ保存し、最後の画面へ復帰する',
+  browserOptions, () => runBrowserTest(
+    `<!doctype html><iframe src="/index.html"></iframe><pre id="result">running</pre>
+    <script>(${verifyHistoryDuringReview})();</script>`,
+    new Map([['/data/words.json', exampleWords], ['/data/sentences.json', exampleSentences]]),
+  ));
 
 test('単語の例文を同じ問題の解答前後に閲覧でき、復帰後の評価だけが記録される', browserOptions, () => runBrowserTest(
   `<!doctype html><iframe src="/index.html" width="320" height="740"></iframe><pre id="result">running</pre>
