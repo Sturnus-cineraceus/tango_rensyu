@@ -1,84 +1,35 @@
-import { localDay, nextProgress } from './study.js';
+import { acceptsEvaluation, localDay, nextProgress } from './study.js';
+import { evaluateMastery, memoryPolicies, recallAt } from './memory.js';
 
-export const masteryInterval = 30;
-export const isMastered = progress => progress?.interval >= masteryInterval;
-
-function cardKey({ type, cardId }) {
-  return JSON.stringify([type, cardId]);
-}
-
-export function applyMastery(next, previous, log) {
-  if (previous?.firstMastered !== undefined) next.firstMastered = previous.firstMastered;
-  else if (isMastered(next)) next.firstMastered = { reviewedAt: log.reviewedAt, day: log.day };
-  return next;
-}
-
-function positiveEvaluation(day, previous) {
-  if (!previous) return { day, outcome: 'advance', before: null };
-  const { ease, interval, repetitions } = previous;
-  return { day, outcome: 'advance', before: { ease, interval, repetitions } };
-}
+export const isMastered = progress => progress?.mastered === true;
 
 export function evaluateReview(previous, log) {
   const { type, cardId, rating, reviewedAt, day } = log;
+  if (!acceptsEvaluation(previous, log, previous?.dueAt > reviewedAt)) return previous;
+
   const evaluation = previous?.evaluation;
-  const sameDay = evaluation?.day === day;
-  if (sameDay && evaluation.outcome === 'again') return previous;
-  if (rating !== 'again' && previous && (sameDay || previous.dueAt > reviewedAt)) return previous;
+  const replaces = rating === 'again' && evaluation?.day === day && evaluation.before !== undefined;
+  const baseline = replaces ? evaluation.before : previous;
+  const next = nextProgress(type, cardId, baseline, rating, reviewedAt);
+  const policy = memoryPolicies[type];
+  next.mastered = evaluateMastery(isMastered(baseline), recallAt(next.memory, policy.masteryDays, policy), policy);
 
-  let baseline = previous;
-  if (rating === 'again' && sameDay && evaluation.before !== undefined) {
-    baseline = evaluation.before && { ...evaluation.before };
-    const first = previous.firstMastered;
-    // A first mastery from the superseded evaluation is provisional.
-    if (baseline && (first?.day !== day || first.reviewedAt !== previous.reviewedAt)) {
-      baseline.firstMastered = first;
-    }
+  // A first mastery from the superseded evaluation is provisional.
+  const first = previous?.firstMastered;
+  if (first !== undefined && !(replaces && first?.day === day && first.reviewedAt === previous.reviewedAt)) {
+    next.firstMastered = first;
+  } else if (next.mastered) {
+    next.firstMastered = { reviewedAt, day };
   }
-  const next = applyMastery(nextProgress(type, cardId, baseline, rating, reviewedAt), baseline, log);
-  next.evaluation = rating === 'again' ? { day, outcome: 'again' } : positiveEvaluation(day, previous);
+  if (rating === 'again') {
+    next.evaluation = { day, outcome: 'again' };
+  } else {
+    const before = previous ? {
+      memory: previous.memory, mastered: previous.mastered, reviewedAt: previous.reviewedAt,
+    } : null;
+    next.evaluation = { day, outcome: 'advance', before };
+  }
   return next;
-}
-
-export function migrateProgress(progress, logs, oldVersion) {
-  const histories = new Map();
-  const firstFree = new Map();
-  const lastScheduled = new Map();
-  // The auto-incremented IDs record commit order even if the device clock changes.
-  for (const log of logs.slice().sort((a, b) => a.id - b.id)) {
-    const key = cardKey(log);
-    if (log.mode === 'free') {
-      if (!firstFree.has(key)) firstFree.set(key, log);
-      continue;
-    }
-    lastScheduled.set(key, log);
-    const previous = histories.get(key);
-    if ((previous === undefined ? 'new' : 'review') !== log.kind || previous === null) {
-      histories.set(key, null);
-      continue;
-    }
-    const next = applyMastery(nextProgress(log.type, log.cardId, previous, log.rating, log.reviewedAt), previous, log);
-    next.evaluation = log.rating === 'again' ? { day: log.day, outcome: 'again' } : positiveEvaluation(log.day, previous);
-    histories.set(key, next);
-  }
-  const migrated = progress.map(row => {
-    const key = cardKey(row);
-    firstFree.delete(key);
-    const replay = histories.get(key);
-    const matches = replay && ['interval', 'repetitions', 'ease', 'reviewedAt']
-      .every(field => replay[field] === row[field]);
-    const last = lastScheduled.get(key);
-    const day = last?.reviewedAt === row.reviewedAt ? last.day : localDay(row.reviewedAt);
-    const evaluation = matches ? replay.evaluation : { day, outcome: row.repetitions === 0 ? 'again' : 'advance' };
-    const updated = { ...row, evaluation };
-    if (oldVersion === 1) {
-      if (matches && replay.firstMastered) updated.firstMastered = replay.firstMastered;
-      else if (isMastered(row)) updated.firstMastered = null;
-    }
-    return updated;
-  });
-  for (const log of firstFree.values()) migrated.push(evaluateReview(undefined, log));
-  return migrated;
 }
 
 export function dayOffset(day, offset) {

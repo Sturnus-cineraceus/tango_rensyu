@@ -1,6 +1,9 @@
+import { dayMilliseconds, memoryPolicies, reviewInterval, updateMemory } from './memory.js';
+
 export const types = ['word', 'sentence'];
 export const ratings = ['again', 'hard', 'good', 'easy'];
 export const limits = ['newLimit', 'reviewLimit'];
+export const latestTimestamp = 8.64e15;
 export const defaultLimits = {
   word: { newLimit: 20, reviewLimit: 100 },
   sentence: { newLimit: 5, reviewLimit: 20 },
@@ -14,19 +17,30 @@ export function localDay(time) {
 }
 
 export function nextProgress(type, cardId, previous, rating, now) {
-  // SM-2 quality scores for the four self-assessment buttons.
-  const quality = { again: 1, hard: 3, good: 4, easy: 5 }[rating];
-  const previousEase = previous?.ease ?? 2.5;
-  const repetitions = quality < 3 ? 0 : (previous?.repetitions ?? 0) + 1;
-  const ease = Math.max(1.3, previousEase + 0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
-  let interval = 1;
-  if (repetitions === 2) interval = 6;
-  if (repetitions > 2) interval = Math.min(36500, Math.ceil(previous.interval * ease));
+  if (!types.includes(type) || !Number.isSafeInteger(now) || now <= 0 || now >= latestTimestamp) {
+    throw new RangeError('学習評価の種別または日時が不正です。');
+  }
+  const policy = memoryPolicies[type];
+  const elapsed = previous?.reviewedAt == null ? 0 : (now - previous.reviewedAt) / dayMilliseconds;
+  const memory = updateMemory(previous?.memory, rating, elapsed, policy);
+  const interval = reviewInterval(memory, policy);
 
+  return { type, cardId, memory, dueAt: reviewDueAt(now, interval), reviewedAt: now };
+}
+
+export function reviewDueAt(now, interval) {
   const due = new Date(now);
   due.setDate(due.getDate() + interval);
   due.setHours(0, 0, 0, 0);
-  return { type, cardId, repetitions, ease, interval, dueAt: due.getTime(), reviewedAt: now };
+  const dueAt = due.getTime();
+  return Number.isFinite(dueAt) ? dueAt : latestTimestamp;
+}
+
+export function acceptsEvaluation(previous, log, early) {
+  const sameDay = previous?.evaluation?.day === log.day;
+  if (sameDay && previous.evaluation.outcome === 'again') return false;
+  if (log.rating === 'again') return true;
+  return log.mode !== 'today' && !sameDay && !early;
 }
 
 export function getDailyUsage(logs) {

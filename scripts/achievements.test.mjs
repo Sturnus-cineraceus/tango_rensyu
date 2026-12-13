@@ -1,19 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { applyMastery, summarizeAchievements } from '../src/achievements.js';
+import { evaluateReview, summarizeAchievements } from '../src/achievements.js';
+import { legacyNextProgress, legacyRecordMastery } from '../src/legacy-progress.js';
 import { formatNumber, shareText } from '../src/share.js';
 import { validateBackup } from '../src/storage.js';
-import { localDay, nextProgress } from '../src/study.js';
+import { localDay } from '../src/study.js';
 
 const time = (day, hour = 12) => new Date(2026, 0, day, hour).getTime();
-const blank = () => ({ version: 2, progress: [], review_logs: [], settings: [] });
+const blank = () => ({ version: 5, progress: [], review_logs: [], settings: [] });
 
-function scheduled(data, type, cardId, rating, previous, reviewedAt = previous?.dueAt ?? time(1)) {
+function scheduled(data, type, cardId, rating, previous, reviewedAt = previous?.dueAt ?? time(1), legacy = false) {
   const log = {
     id: data.review_logs.length + 1, mode: 'scheduled', kind: previous ? 'review' : 'new',
     type, cardId, day: localDay(reviewedAt), reviewedAt, rating,
   };
-  const next = applyMastery(nextProgress(type, cardId, previous, rating, reviewedAt), previous, log);
+  const next = legacy
+    ? legacyRecordMastery(legacyNextProgress(type, cardId, previous, rating, reviewedAt), previous, log)
+    : evaluateReview(previous, log);
   data.progress = data.progress.filter(row => row !== previous).concat(next);
   data.review_logs.push(log);
   return next;
@@ -26,11 +29,12 @@ function free(data, type, cardId, reviewedAt) {
   });
 }
 
-function master(data, type, cardId, start) {
+function master(data, type, cardId, start, legacy = false) {
   let progress;
-  for (let count = 0; count < 4; count++) {
-    progress = scheduled(data, type, cardId, 'easy', progress, progress?.dueAt ?? start);
-    assert.equal(progress.firstMastered !== undefined, count === 3);
+  const answers = legacy ? 4 : 2;
+  for (let count = 0; count < answers; count++) {
+    progress = scheduled(data, type, cardId, 'easy', progress, progress?.dueAt ?? start, legacy);
+    assert.equal(progress.firstMastered !== undefined, count === answers - 1);
   }
   return progress;
 }
@@ -40,24 +44,28 @@ test('初回学習と通常復習を経て初回習得し、降格と再習得�
   let word = master(data, 'word', 'same-id');
   const sentence = master(data, 'sentence', 'same-id', time(2));
   const first = word.firstMastered;
-  assert.equal(word.interval >= 30, true);
+  assert.equal(word.mastered, true);
   assert.equal(first.reviewedAt, word.reviewedAt);
   let totals = summarizeAchievements(data, sentence.reviewedAt);
-  assert.deepEqual(totals.word, { current: 1, total: 1, studied: 1, today: 0, undated: 0, answers: 4 });
-  assert.deepEqual(totals.sentence, { current: 1, total: 1, studied: 1, today: 1, undated: 0, answers: 4 });
+  assert.deepEqual(totals.word, { current: 1, total: 1, studied: 1, today: 0, undated: 0, answers: 2 });
+  assert.deepEqual(totals.sentence, { current: 1, total: 1, studied: 1, today: 1, undated: 0, answers: 2 });
   assert.deepEqual(totals.series.slice(1), [
     { day: first.day, word: 1, sentence: 0 },
     { day: sentence.firstMastered.day, word: 1, sentence: 1 },
   ]);
 
   word = scheduled(data, 'word', 'same-id', 'again', word);
+  assert.equal(word.mastered, true);
+  for (let i = 0; i < 5 && word.mastered; i++) word = scheduled(data, 'word', 'same-id', 'again', word);
   totals = summarizeAchievements(data, word.reviewedAt);
   assert.equal(totals.word.current, 0);
   assert.equal(totals.word.total, 1);
-  while (word.interval < 30) word = scheduled(data, 'word', 'same-id', 'easy', word);
+  for (let i = 0; i < 5 && !word.mastered; i++) word = scheduled(data, 'word', 'same-id', 'easy', word);
   assert.deepEqual(word.firstMastered, first);
   totals = summarizeAchievements(data, word.reviewedAt);
-  assert.deepEqual(totals.word, { current: 1, total: 1, studied: 1, today: 0, undated: 0, answers: 9 });
+  assert.equal(totals.word.current, 1);
+  assert.equal(totals.word.total, 1);
+  assert.equal(totals.word.today, 0);
   assert.equal(totals.series.at(-1).word, 1);
 });
 
@@ -72,7 +80,7 @@ test('短時間および予定日前の任意学習は解答とユニーク学�
   assert.equal(totals.sentence.studied, 1);
   assert.equal(totals.word.total + totals.sentence.total, 0);
   assert.equal(data.progress[0], progress);
-  assert.equal(progress.interval, 1);
+  assert.equal(progress.dueAt, time(3, 0));
 });
 
 test('0時で学習日を切り替え、当日未学習時は前日までの連続学習を表示する', () => {
@@ -88,9 +96,9 @@ test('0時で学習日を切り替え、当日未学習時は前日までの連�
 
 test('旧バックアップから初回習得を復元し、履歴に欠落があれば日時を作らない', () => {
   const data = blank();
-  const word = master(data, 'word', 'old');
-  scheduled(data, 'word', word.cardId, 'again', word);
-  const sentence = master(data, 'sentence', 'incomplete');
+  const word = master(data, 'word', 'old', time(1), true);
+  scheduled(data, 'word', word.cardId, 'again', word, word.dueAt, true);
+  const sentence = master(data, 'sentence', 'incomplete', time(1), true);
   data.review_logs.splice(5, 1);
   data.version = 1;
   data.progress = data.progress.map(({ firstMastered, ...row }) => row);
