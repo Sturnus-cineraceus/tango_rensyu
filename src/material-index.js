@@ -1,6 +1,6 @@
 import { element } from './dom.js';
 import { renderSentenceAnalysis } from './sentence-analysis.js';
-import { formatNumber } from './share.js';
+import { formatNumber } from './format.js';
 import { partOfSpeechLabel } from './word-answer.js';
 
 const alphabet = new Intl.Collator('en', { sensitivity: 'base' });

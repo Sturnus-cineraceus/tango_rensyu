@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { evaluateReview, summarizeAchievements } from '../src/achievements.js';
 import { legacyNextProgress, legacyRecordMastery } from '../src/legacy-progress.js';
-import { formatNumber, shareText } from '../src/share.js';
+import { formatNumber } from '../src/format.js';
+import { shareText } from '../src/share.js';
 import { validateBackup } from '../src/storage.js';
 import { localDay } from '../src/study.js';
 
