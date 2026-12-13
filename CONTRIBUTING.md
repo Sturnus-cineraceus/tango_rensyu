@@ -33,6 +33,13 @@ node scripts/validate-data.mjs
 node --test scripts/*.test.mjs
 ```
 
+英文タグ処理を変更した場合は、開発用ライブラリを導入してタグ処理のテストも実行する。
+
+```sh
+npm ci --prefix scripts/sentence-tools
+node --test scripts/sentence-tools/*.test.mjs
+```
+
 ### 動詞の和訳の編集
 
 `node scripts/edit_verbs.mjs count` で、優先学習フラグを問わず `VERB` の件数を確認する。

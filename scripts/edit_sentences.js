@@ -18,6 +18,9 @@ const grammarTags = new Set([
 const usage = [
   'node scripts/edit_sentences.js extract [--count 件数] [--output ファイル]',
   'node scripts/edit_sentences.js lookup 見出し語 [見出し語 ...]',
+  'node scripts/edit_sentences.js match "英文"',
+  'node scripts/edit_sentences.js match --input 下書きJSON [--output 候補JSON]',
+  'node scripts/edit_sentences.js apply --input 下書きJSON --output 追加用JSON [--review 判断JSON]',
   'node scripts/edit_sentences.js append 追加用JSON',
   'node scripts/edit_sentences.js stats',
 ].join('\n');
@@ -52,12 +55,21 @@ function validateEntries(words, sentences, entries) {
   const seen = new Set(sentences.map(card => sentenceKey(card.sentence)));
   const errors = [];
   for (const [index, entry] of entries.entries()) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry) || Object.hasOwn(entry, 'id')) {
+      errors.push(`追加用JSONの ${index + 1} 件目: 各項目は id を含まない英文オブジェクトで指定してください。`);
+    }
+  }
+  if (errors.length) throw new Error(errors.join('\n'));
+
+  // 既存の検証を一括実行し、単語教材の検証とID索引の構築を一度にまとめる。
+  try {
+    validateMaterials(words, entries.map((entry, index) => ({ ...entry, id: `draft-${index + 1}` })));
+  } catch (error) {
+    throw new Error(error.message.replace(/^draft-(\d+) … /, '追加用JSONの $1 件目: '));
+  }
+
+  for (const [index, entry] of entries.entries()) {
     try {
-      if (!entry || typeof entry !== 'object' || Array.isArray(entry) || Object.hasOwn(entry, 'id')) {
-        throw new Error('各項目は id を含まない英文オブジェクトで指定してください。');
-      }
-      // 既存の検証関数に渡す仮ID。実際の採番は全件の検証後に行う。
-      validateMaterials(words, [{ ...entry, id: 'draft' }]);
       if (entry.level !== 'university_entrance') {
         throw new Error('level は university_entrance を指定してください。');
       }
@@ -73,10 +85,51 @@ function validateEntries(words, sentences, entries) {
       if (seen.has(key)) throw new Error('同じ英文があります。');
       seen.add(key);
     } catch (error) {
-      errors.push(`追加用JSONの ${index + 1} 件目: ${error.message.replace(/^draft … /, '')}`);
+      errors.push(`追加用JSONの ${index + 1} 件目: ${error.message}`);
     }
   }
   if (errors.length) throw new Error(errors.join('\n'));
+}
+
+async function outputJson(value, output) {
+  const result = JSON.stringify(value, null, 2) + '\n';
+  if (output === undefined) {
+    process.stdout.write(result);
+    return;
+  }
+  await mkdir(dirname(output), { recursive: true });
+  await writeFile(output, result, { flag: 'wx' });
+}
+
+async function runTagCommand(command, args, words) {
+  const { values, positionals } = parseArgs({ args, allowPositionals: true, options: {
+    input: { type: 'string' },
+    output: { type: 'string' },
+    ...(command === 'apply' && { review: { type: 'string' } }),
+  } });
+  const { input, output, review } = values;
+  const directMatch = command === 'match' && input === undefined;
+  if (positionals.length !== Number(directMatch) || (command === 'apply' && (!input || !output))) {
+    throw new Error(usage);
+  }
+
+  const drafts = input === undefined ? [{ sentence: positionals[0] }]
+    : jsonArray(await readFile(input, 'utf8'), '下書きJSON');
+  const { createWordIndex, matchDrafts, applyTags } = await import('./sentence-tools/match.mjs').catch(error => {
+    if (error.code === 'ERR_MODULE_NOT_FOUND') {
+      throw new Error('npm ci --prefix scripts/sentence-tools で英文タグ用の依存関係をインストールしてください。');
+    }
+    throw error;
+  });
+  const index = createWordIndex(words);
+  if (command === 'match') {
+    await outputJson(matchDrafts(drafts, index), output);
+    return;
+  }
+  const reviews = review === undefined ? [] : jsonArray(await readFile(review, 'utf8'), '判断JSON');
+  const entries = applyTags(drafts, reviews, index);
+  validateEntries(words, [], entries);
+  await outputJson(entries, output);
 }
 
 function numberEntries(sentences, entries) {
@@ -146,6 +199,8 @@ async function main([command, ...args]) {
   }
   const validArguments = {
     lookup: args.length > 0,
+    match: args.length > 0,
+    apply: args.length > 0,
     append: args.length === 1,
     extract: true,
     stats: args.length === 0,
@@ -153,6 +208,10 @@ async function main([command, ...args]) {
   if (!Object.hasOwn(validArguments, command) || !validArguments[command]) throw new Error(usage);
 
   const words = jsonArray(await readFile(wordsFile, 'utf8'), '単語教材');
+  if (command === 'match' || command === 'apply') {
+    await runTagCommand(command, args, words);
+    return;
+  }
   if (command === 'lookup') {
     const queries = new Set(args.map(headwordKey));
     const matches = words.filter(word => queries.has(headwordKey(word.word)))
@@ -189,13 +248,7 @@ async function main([command, ...args]) {
     throw new Error('--count は正の整数で指定してください。');
   }
   const selected = shuffledCards(unused).slice(0, count).map(generationFields);
-  const result = JSON.stringify(selected, null, 2) + '\n';
-  if (values.output !== undefined) {
-    await mkdir(dirname(values.output), { recursive: true });
-    await writeFile(values.output, result, { flag: 'wx' });
-  } else {
-    process.stdout.write(result);
-  }
+  await outputJson(selected, values.output);
   if (selected.length === 0) console.error('優先学習単語の網羅が完了しました。');
 }
 
