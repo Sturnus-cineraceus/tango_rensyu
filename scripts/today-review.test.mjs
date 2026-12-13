@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { evaluateReview, summarizeAchievements } from '../src/achievements.js';
 import { validateBackup } from '../src/storage.js';
+import { legacyNextProgress } from '../src/legacy-progress.js';
 import { availableCards, dailyStudy, getDailyUsage, localDay, shuffledCards } from '../src/study.js';
 
 const now = new Date(2026, 0, 2, 23, 59).getTime();
@@ -23,7 +24,7 @@ test('通常学習の完了、設定の変更、午前0時に応じて開始ボ�
   const settings = { newLimit: 1, reviewLimit: 0 };
   const scheduled = { mode: 'scheduled', enabled: true };
   const disabled = { mode: 'today', enabled: false, reviewCards: [] };
-  const log = answer('new');
+  const log = answer('new', { rating: 'again' });
   const progress = [evaluateReview(undefined, log)];
   assert.deepEqual(dailyButton([], [], settings), scheduled);
   assert.deepEqual(dailyButton([log], progress, settings), {
@@ -119,11 +120,16 @@ test('新旧のバックアップを復元でき、今日の復習には出題�
   const legacy = {
     version: 3,
     settings: [],
-    progress: [scheduled, free].map(log => evaluateReview(undefined, log)),
+    progress: [scheduled, free].map(log => ({
+      ...legacyNextProgress(log.type, log.cardId, undefined, log.rating, log.reviewedAt),
+      evaluation: { day: log.day, outcome: 'advance', before: null },
+    })),
     review_logs: [{ id: 1, ...scheduled }, { id: 2, ...free }],
   };
   const upgraded = validateBackup(legacy);
-  assert.deepEqual(upgraded, { ...legacy, version: 4 });
+  assert.equal(upgraded.version, 5);
+  assert.deepEqual(upgraded.review_logs, legacy.review_logs);
+  assert.deepEqual(upgraded.progress.map(row => row.dueAt), legacy.progress.map(row => row.dueAt));
   const backup = { ...upgraded, review_logs: [...upgraded.review_logs, { id: 3, ...today }] };
   assert.deepEqual(validateBackup(JSON.parse(JSON.stringify(backup))), backup);
   assert.throws(() => validateBackup({ ...backup, version: 3 }));

@@ -51,7 +51,7 @@ test('優先対象外と旧IDは出題や現在の集計から外れ、累計に
   const reviewed = [retained.id, inactive.id, 'retired-card'];
   const data = {
     progress: reviewed.map(cardId => ({
-      type: 'word', cardId, dueAt: now, interval: 30, firstMastered: { day, reviewedAt: now },
+      type: 'word', cardId, dueAt: now, mastered: true, firstMastered: { day, reviewedAt: now },
     })),
     review_logs: reviewed.map(cardId => ({ type: 'word', cardId, day, mode: 'free' })),
   };

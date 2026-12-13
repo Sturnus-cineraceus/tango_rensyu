@@ -2,7 +2,7 @@ import { loadMaterials } from './materials.js';
 import { claimBackupReminder, openDatabase, readBackupSnapshot, readData, recordBackupOperation, restoreData, saveReview, saveSettings, validateBackup } from './storage.js';
 import { createBackupFile, downloadBackup } from './backup.js';
 import { availableCards, dailyStudy, defaultLimits, limits, localDay, ratings, shuffledCards, studyQueue, types } from './study.js';
-import { dayOffset, weekStart, masteryInterval, summarizeAchievements } from './achievements.js';
+import { dayOffset, weekStart, summarizeAchievements } from './achievements.js';
 import { bindAchievementCharts } from './achievement-chart.js';
 import { bindShare, formatNumber } from './share.js';
 import { appVersion, loadDataVersions } from './version.js';
@@ -210,7 +210,6 @@ async function renderAchievements() {
     group.append(element('h3', typeLabels[type]), stats);
     return group;
   }));
-  $('mastery-description').textContent = `通常学習・任意学習で共通の復習間隔が ${masteryInterval} 日以上になると習得済みになります。`;
   $('achievement-activity').replaceChildren(
     definition('累計解答数', `${formatNumber(totals.answers)} 回`),
     definition('累計学習日数', `${formatNumber(totals.days)} 日`),

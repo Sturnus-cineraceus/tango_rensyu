@@ -35,7 +35,7 @@ test('月末の期間境界、日付不明、未来日、習得記録のない�
     progress: [
       { type: 'word', cardId: 'first', firstMastered: { day: '2024-01-15' } },
       { type: 'sentence', cardId: 'boundary', firstMastered: { day: '2024-02-29' } },
-      { type: 'word', cardId: 'undated', interval: 30, firstMastered: null },
+      { type: 'word', cardId: 'undated', mastered: true, firstMastered: null },
       { type: 'sentence', cardId: 'future', firstMastered: { day: '2024-04-01' } },
     ],
   }, new Date(2024, 2, 31, 12).getTime());

@@ -1,14 +1,16 @@
-import { defaultLimits, getDailyUsage, isScheduledAnswer, limits, localDay, ratings, types } from './study.js';
-import { evaluateReview, migrateProgress } from './achievements.js';
+import { defaultLimits, getDailyUsage, isScheduledAnswer, latestTimestamp, limits, localDay, ratings, types } from './study.js';
+import { evaluateReview } from './achievements.js';
+import { migrateLegacyProgress } from './legacy-progress.js';
+import { isMemory, memoryPolicies } from './memory.js';
 
 const stores = ['progress', 'review_logs', 'settings'];
 const backupMetadata = 'backup_metadata';
-const databaseVersion = 4;
-const backupVersion = 4;
+const databaseVersion = 5;
+const backupVersion = 5;
 const positiveInteger = value => Number.isSafeInteger(value) && value > 0;
 const nonnegativeInteger = value => value === 0 || positiveInteger(value);
 const timestamp = value => positiveInteger(value) && Number.isFinite(new Date(value).getTime());
-const cardId = value => typeof value === 'string' && value.trim().length > 0;
+const validCardId = value => typeof value === 'string' && value.trim().length > 0;
 function calendarDay(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value);
@@ -27,15 +29,18 @@ export function openDatabase() {
           .createIndex('day', ['type', 'day']);
         db.createObjectStore('settings', { keyPath: 'type' });
       }
-      if (oldVersion === 1 || oldVersion === 2) {
-        const progress = request.transaction.objectStore('progress');
+      if (oldVersion < 4) request.result.createObjectStore(backupMetadata);
+      if (oldVersion > 0 && oldVersion < 5) {
+        const tx = request.transaction;
+        const progress = tx.objectStore('progress');
         const rows = progress.getAll();
-        const logs = request.transaction.objectStore('review_logs').getAll();
+        const logs = tx.objectStore('review_logs').getAll();
         logs.onsuccess = () => {
-          for (const row of migrateProgress(rows.result, logs.result, oldVersion)) progress.put(row);
+          const migrated = migrateLegacyProgress(rows.result, logs.result, oldVersion);
+          for (const row of migrated) progress.put(row);
+          if (migrated.length) markDataChanged(tx);
         };
       }
-      if (oldVersion < 4) request.result.createObjectStore(backupMetadata);
     };
     request.onerror = () => reject(request.error);
     request.onblocked = () => reject(new Error('別のタブを閉じてから再読み込みしてください。'));
@@ -167,14 +172,20 @@ export function saveSettings(db, settings) {
 export function saveReview(db, { type, cardId, rating, mode, day }, now = Date.now()) {
   const names = mode === 'scheduled' ? stores : ['progress', 'review_logs'];
   return transaction(db, [...names, backupMetadata], 'readwrite', (tx, done, abort) => {
+    const reviewDay = localDay(now);
+    if (!types.includes(type) || !validCardId(cardId) || !ratings.includes(rating) ||
+        !['scheduled', 'free', 'today'].includes(mode) || !timestamp(now) || now >= latestTimestamp ||
+        !calendarDay(reviewDay)) {
+      abort(new Error('学習評価の入力が不正です。'));
+      return;
+    }
     const logs = tx.objectStore('review_logs');
-    const log = { type, cardId, rating, mode, reviewedAt: now, day: localDay(now) };
+    const log = { type, cardId, rating, mode, reviewedAt: now, day: reviewDay };
     const progress = tx.objectStore('progress');
     // Read and update the shared state under the same write lock across tabs.
     const current = progress.get([type, cardId]);
     function save(previous) {
-      // Today's review already has a scheduled answer for this card and day.
-      const next = mode === 'today' && rating !== 'again' ? previous : evaluateReview(previous, log);
+      const next = evaluateReview(previous, log);
       if (next !== previous) progress.put(next);
       logs.add(log);
       markDataChanged(tx);
@@ -227,21 +238,25 @@ export function validateBackup(data) {
     }
     return true;
   };
-  const hasCard = row => types.includes(row.type) && cardId(row.cardId) && timestamp(row.reviewedAt);
+  const hasCard = row => types.includes(row.type) && validCardId(row.cardId) && timestamp(row.reviewedAt);
   const validMastery = value => value === undefined || value === null ||
     (timestamp(value.reviewedAt) && calendarDay(value.day));
   const validSchedule = row => row && nonnegativeInteger(row.repetitions) &&
     Number.isFinite(row.ease) && row.ease >= 1.3 && positiveInteger(row.interval);
-  const validEvaluation = value => value && calendarDay(value.day) &&
+  const validState = (row, policy) => row && typeof row.mastered === 'boolean' && isMemory(row.memory, policy);
+  const validEvaluation = (value, validBefore) => value && calendarDay(value.day) &&
     (value.outcome === 'again' && value.before === undefined ||
-      value.outcome === 'advance' && (value.before === undefined || value.before === null || validSchedule(value.before)));
-  if (![1, 2, 3, backupVersion].includes(data?.version) ||
+      value.outcome === 'advance' && (value.before === undefined || value.before === null || validBefore(value.before)));
+  if (![1, 2, 3, 4, backupVersion].includes(data?.version) ||
       !valid('settings', row => types.includes(row.type) &&
         limits.every(limit => nonnegativeInteger(row[limit])), row => row.type) ||
       !valid('progress', row => hasCard(row) && timestamp(row.dueAt) &&
-        row.dueAt > row.reviewedAt && validSchedule(row) &&
+        row.dueAt > row.reviewedAt &&
         (data.version === 1 || validMastery(row.firstMastered)) &&
-        (data.version < 3 || validEvaluation(row.evaluation)),
+        (data.version < 5
+          ? validSchedule(row) && (data.version < 3 || validEvaluation(row.evaluation, validSchedule))
+          : validState(row, memoryPolicies[row.type]) && validEvaluation(row.evaluation, before =>
+            validState(before, memoryPolicies[row.type]) && (before.reviewedAt === null || timestamp(before.reviewedAt)))),
         row => JSON.stringify([row.type, row.cardId])) ||
       !valid('review_logs', row => hasCard(row) && positiveInteger(row.id) &&
         ratings.includes(row.rating) && calendarDay(row.day) &&
@@ -250,8 +265,15 @@ export function validateBackup(data) {
     throw new Error('対応していない形式か、学習データに不整合があります。');
   }
   // Keep only fields defined by this version of the backup format.
-  let progress = data.progress.map(({ type, cardId, dueAt, reviewedAt, repetitions, ease, interval, firstMastered, evaluation }) => {
-    const row = { type, cardId, dueAt, reviewedAt, repetitions, ease, interval };
+  const memoryState = ({ memory, mastered, reviewedAt }) => ({
+    memory: { version: memory.version, stability: memory.stability, difficulty: memory.difficulty },
+    mastered, reviewedAt,
+  });
+  const progress = data.progress.map(source => {
+    const { type, cardId, dueAt, reviewedAt, repetitions, ease, interval, firstMastered, evaluation } = source;
+    const row = { type, cardId, dueAt, reviewedAt };
+    if (data.version < 5) Object.assign(row, { repetitions, ease, interval });
+    else Object.assign(row, memoryState(source));
     if (data.version >= 2 && firstMastered !== undefined) {
       row.firstMastered = firstMastered && { reviewedAt: firstMastered.reviewedAt, day: firstMastered.day };
     }
@@ -259,16 +281,17 @@ export function validateBackup(data) {
       const { day, outcome, before } = evaluation;
       row.evaluation = { day, outcome };
       if (before !== undefined) {
-        row.evaluation.before = before && { repetitions: before.repetitions, ease: before.ease, interval: before.interval };
+        row.evaluation.before = before && (data.version < 5
+          ? { repetitions: before.repetitions, ease: before.ease, interval: before.interval }
+          : memoryState(before));
       }
     }
     return row;
   });
-  if (data.version < 3) progress = migrateProgress(progress, data.review_logs, data.version);
   return {
     version: backupVersion,
     settings: data.settings.map(({ type, newLimit, reviewLimit }) => ({ type, newLimit, reviewLimit })),
-    progress,
+    progress: data.version < 5 ? migrateLegacyProgress(progress, data.review_logs, data.version) : progress,
     review_logs: data.review_logs.map(({ id, type, cardId, reviewedAt, day, rating, mode, kind }) =>
       ({ id, type, cardId, reviewedAt, day, rating, mode, ...(mode === 'scheduled' ? { kind } : {}) })),
   };
