@@ -395,13 +395,88 @@ test('保存の再試行中に連打とブラウザ履歴の移動があって�
     new Map([['/data/words.json', exampleWords], ['/data/sentences.json', exampleSentences]]),
   ));
 
+test('一覧の読み上げは対象と状態を保ち、ページ移動や画面移動で停止する', browserOptions, () => runBrowserTest(
+  `<!doctype html><iframe src="/index.html" width="320" height="740"></iframe><pre id="result">running</pre><script>
+  (async () => {
+    const result = document.getElementById('result'), frame = document.querySelector('iframe');
+    const wait = async condition => { for (let i = 0; i < 500; i++) { if (condition()) return; await new Promise(r => setTimeout(r, 20)); } throw Error('timeout'); };
+    const check = (value, message) => { if (!value) throw Error(message); };
+    try {
+      await wait(() => frame.contentDocument?.getElementById('home')?.hidden === false);
+      const doc = frame.contentDocument, win = frame.contentWindow;
+      const { openDatabase, readBackupSnapshot } = await import('/src/storage.js');
+      const db = await openDatabase(), before = JSON.stringify(await readBackupSnapshot(db));
+      let spoken, cancelled = 0;
+      win.speechSynthesis.speak = value => { spoken = value; };
+      win.speechSynthesis.cancel = () => { cancelled++; };
+      const go = async id => {
+        doc.querySelector('[data-page="' + id + '"]').click();
+        await wait(() => !doc.getElementById(id).hidden);
+        await new Promise(resolve => setTimeout(resolve, 0));
+      };
+      await go('settings');
+      for (const id of ['word-index', 'sentence-index']) {
+        await go(id);
+        const section = doc.getElementById(id), entries = section.querySelector('[data-material-entries]');
+        let buttons = entries.querySelectorAll('.read-button');
+        check(buttons.length > 1, id + ' buttons');
+        const expected = id === 'word-index' ? entries.querySelector('th span').textContent : entries.querySelector('h2').textContent;
+        buttons[0].click();
+        check(spoken.text === expected && spoken.lang === 'en-US' && spoken.rate === 1, id + ' text and settings');
+        check(buttons[0].hasAttribute('data-reading'), id + ' active');
+        const old = spoken;
+        const beforeSwitch = cancelled;
+        buttons[1].click();
+        check(!buttons[0].hasAttribute('data-reading') && buttons[1].hasAttribute('data-reading'), id + ' switching');
+        check(cancelled === beforeSwitch + 1, id + ' switching cancels the previous utterance');
+        old.onend();
+        check(buttons[1].hasAttribute('data-reading'), id + ' stale end');
+        spoken.onerror();
+        check(!buttons[1].hasAttribute('data-reading'), id + ' error');
+        buttons[0].click(); buttons[0].click();
+        check(!buttons[0].hasAttribute('data-reading'), id + ' toggle');
+        if (id === 'sentence-index') {
+          entries.querySelector('summary').click(); buttons[0].click();
+          check(spoken.text === expected, 'expanded sentence'); spoken.onend();
+        }
+        buttons[0].click();
+        const count = cancelled;
+        section.querySelector('[data-step="next"]').click();
+        check(cancelled === count + 1 && !buttons[0].hasAttribute('data-reading'), id + ' pagination stops');
+        buttons = entries.querySelectorAll('.read-button'); buttons[0].click();
+        check(spoken.text === (id === 'word-index' ? entries.querySelector('th span').textContent : entries.querySelector('h2').textContent), id + ' new page');
+        check(doc.documentElement.scrollWidth <= win.innerWidth && buttons[0].getBoundingClientRect().width >= 44, id + ' mobile layout');
+        const beforeBack = cancelled;
+        const secondPageButton = buttons[0];
+        win.history.back();
+        await wait(() => !secondPageButton.isConnected);
+        check(cancelled === beforeBack + 1 && !secondPageButton.hasAttribute('data-reading'), id + ' history back stops');
+        const restoredButton = entries.querySelector('.read-button');
+        restoredButton.click();
+        check(spoken.text === expected, id + ' restored page');
+        const beforeForward = cancelled;
+        win.history.forward();
+        await wait(() => !restoredButton.isConnected);
+        check(cancelled === beforeForward + 1 && !restoredButton.hasAttribute('data-reading'), id + ' history forward stops');
+        entries.querySelector('.read-button').click();
+        check(entries.querySelector('[data-reading]'), id + ' can read after history forward');
+        const previous = cancelled;
+        await go('settings');
+        check(cancelled === previous + 1, id + ' navigation stops');
+      }
+      check(JSON.stringify(await readBackupSnapshot(db)) === before, 'learning data changed');
+      db.close(); result.textContent = 'PASS';
+    } catch (error) { result.textContent = 'FAIL: ' + error.message; }
+  })();</script>`,
+));
+
 test('単語の例文を同じ問題の解答前後に閲覧でき、復帰後の評価だけが記録される', browserOptions, () => runBrowserTest(
   `<!doctype html><iframe src="/index.html" width="320" height="740"></iframe><pre id="result">running</pre>
   <script>(${verifyWordExamples})(${JSON.stringify(exampleSentences)});</script>`,
   new Map([['/data/words.json', exampleWords], ['/data/sentences.json', exampleSentences]]),
 ));
 
-test('音声 API 非対応時は問題と例文の読み上げボタンを表示しない', browserOptions, () => runBrowserTest(
+test('音声 API 非対応時は練習画面と一覧に読み上げボタンを表示しない', browserOptions, () => runBrowserTest(
   `<!doctype html><iframe src="/index.html"></iframe><pre id="result">running</pre><script>
   (async () => {
     const result = document.getElementById('result');
@@ -416,6 +491,18 @@ test('音声 API 非対応時は問題と例文の読み上げボタンを表示
     try {
       await wait(() => frame.contentDocument?.getElementById('home')?.hidden === false);
       const doc = frame.contentDocument;
+      const go = async id => {
+        doc.querySelector('[data-page="' + id + '"]').click();
+        await wait(() => !doc.getElementById(id).hidden);
+        await new Promise(resolve => setTimeout(resolve, 0));
+      };
+      await go('settings');
+      for (const id of ['word-index', 'sentence-index']) {
+        await go(id);
+        if (doc.getElementById(id).querySelector('[data-material-entries] .read-button')) throw Error(id + ' button visible');
+        await go('settings');
+      }
+      await go('home');
       frame.contentWindow.Math.random = () => 0.99;
       doc.querySelector('.mode[data-type="word"] [data-daily-study]').click();
       await wait(() => !doc.getElementById('study-question').hidden);
