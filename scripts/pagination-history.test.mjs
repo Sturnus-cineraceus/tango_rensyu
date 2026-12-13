@@ -306,6 +306,60 @@ async function verifyWordExamples(sentences) {
 const browserOptions = { skip: !browser, timeout: 60000 };
 test('一覧のページ送りとSPA画面遷移はブラウザ履歴で復元される', browserOptions, () => runBrowserTest(harness));
 
+test('一覧の読み上げは対象と状態を保ち、ページ移動や画面移動で停止する', browserOptions, () => runBrowserTest(
+  `<!doctype html><iframe src="/index.html" width="320" height="740"></iframe><pre id="result">running</pre><script>
+  (async () => {
+    const result = document.getElementById('result'), frame = document.querySelector('iframe');
+    const wait = async condition => { for (let i = 0; i < 500; i++) { if (condition()) return; await new Promise(r => setTimeout(r, 20)); } throw Error('timeout'); };
+    const check = (value, message) => { if (!value) throw Error(message); };
+    try {
+      await wait(() => frame.contentDocument?.getElementById('home')?.hidden === false);
+      const doc = frame.contentDocument, win = frame.contentWindow;
+      const { openDatabase, readBackupSnapshot } = await import('/src/storage.js');
+      const db = await openDatabase(), before = JSON.stringify(await readBackupSnapshot(db));
+      let spoken, cancelled = 0;
+      win.speechSynthesis.speak = value => { spoken = value; };
+      win.speechSynthesis.cancel = () => { cancelled++; };
+      const go = async id => { doc.querySelector('[data-page="' + id + '"]').click(); await wait(() => !doc.getElementById(id).hidden); };
+      await go('settings');
+      for (const id of ['word-index', 'sentence-index']) {
+        await go(id);
+        const section = doc.getElementById(id), entries = section.querySelector('[data-material-entries]');
+        let buttons = entries.querySelectorAll('.read-button');
+        check(buttons.length > 1, id + ' buttons');
+        const expected = id === 'word-index' ? entries.querySelector('th span').textContent : entries.querySelector('h2').textContent;
+        buttons[0].click();
+        check(spoken.text === expected && spoken.lang === 'en-US' && spoken.rate === 1, id + ' text and settings');
+        check(buttons[0].hasAttribute('data-reading'), id + ' active');
+        const old = spoken;
+        buttons[1].click();
+        check(!buttons[0].hasAttribute('data-reading') && buttons[1].hasAttribute('data-reading'), id + ' switching');
+        old.onend();
+        check(buttons[1].hasAttribute('data-reading'), id + ' stale end');
+        spoken.onerror();
+        check(!buttons[1].hasAttribute('data-reading'), id + ' error');
+        buttons[0].click(); buttons[0].click();
+        check(!buttons[0].hasAttribute('data-reading'), id + ' toggle');
+        if (id === 'sentence-index') {
+          entries.querySelector('summary').click(); buttons[0].click();
+          check(spoken.text === expected, 'expanded sentence'); spoken.onend();
+        }
+        buttons[0].click();
+        const count = cancelled;
+        section.querySelector('[data-step="next"]').click();
+        check(cancelled === count + 1 && !buttons[0].hasAttribute('data-reading'), id + ' pagination stops');
+        buttons = entries.querySelectorAll('.read-button'); buttons[0].click();
+        check(spoken.text === (id === 'word-index' ? entries.querySelector('th span').textContent : entries.querySelector('h2').textContent), id + ' new page');
+        check(doc.documentElement.scrollWidth <= win.innerWidth && buttons[0].getBoundingClientRect().width >= 44, id + ' mobile layout');
+        const previous = cancelled; await go('settings');
+        check(cancelled === previous + 1, id + ' navigation stops');
+      }
+      check(JSON.stringify(await readBackupSnapshot(db)) === before, 'learning data changed');
+      db.close(); result.textContent = 'PASS';
+    } catch (error) { result.textContent = 'FAIL: ' + error.message; }
+  })();</script>`,
+));
+
 test('単語の例文を同じ問題の解答前後に閲覧でき、復帰後の評価だけが記録される', browserOptions, () => runBrowserTest(
   `<!doctype html><iframe src="/index.html" width="320" height="740"></iframe><pre id="result">running</pre>
   <script>(${verifyWordExamples})(${JSON.stringify(exampleSentences)});</script>`,
@@ -327,6 +381,17 @@ test('音声 API 非対応時は問題と例文の読み上げボタンを表示
     try {
       await wait(() => frame.contentDocument?.getElementById('home')?.hidden === false);
       const doc = frame.contentDocument;
+      doc.querySelector('[data-page="settings"]').click();
+      await wait(() => !doc.getElementById('settings').hidden);
+      for (const id of ['word-index', 'sentence-index']) {
+        doc.querySelector('[data-page="' + id + '"]').click();
+        await wait(() => !doc.getElementById(id).hidden);
+        if (doc.getElementById(id).querySelector('[data-material-entries] .read-button')) throw Error(id + ' button visible');
+        doc.querySelector('[data-page="settings"]').click();
+        await wait(() => !doc.getElementById('settings').hidden);
+      }
+      doc.querySelector('[data-page="home"]').click();
+      await wait(() => !doc.getElementById('home').hidden);
       frame.contentWindow.Math.random = () => 0.99;
       doc.querySelector('.mode[data-type="word"] [data-daily-study]').click();
       await wait(() => !doc.getElementById('study-question').hidden);

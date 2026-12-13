@@ -336,7 +336,7 @@ function stopReading() {
 }
 
 function toggleReading(button, text, panel, label) {
-  if (busy || page !== 'study' || panel.hidden || button.hidden) return;
+  if (busy || panel.closest('.page')?.id !== page || panel.hidden || button.hidden) return;
   if (reading) {
     const sameButton = reading.button === button;
     stopReading();
@@ -521,7 +521,7 @@ function bind() {
   renderCharts = bindAchievementCharts($('achievement-chart'), $('weekly-chart'));
   renderIndexes = bindMaterialIndexes(materials, indexPage => {
     history.pushState({ tangoPage: page, indexPage }, '');
-  });
+  }, { available: canReadQuestion, toggle: toggleReading, stop: stopReading });
   document.querySelectorAll('[data-page]').forEach(button => {
     button.disabled = false;
     button.addEventListener('click', () => navigate(button.dataset.page));
