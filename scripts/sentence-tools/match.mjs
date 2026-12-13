@@ -6,6 +6,9 @@ const nlp = winkNLP(model, ['sbd', 'pos']);
 const { its } = nlp;
 const inflectedParts = new Set(['NOUN', 'VERB', 'AUX', 'ADJ']);
 const subjectPronouns = new Set(['i', 'you', 'he', 'she', 'it', 'we', 'they']);
+// 単語教材に片方の用法しかなく、推定品詞から区別しにくい語。
+// that の関係詞用法と online、tomorrow の副詞用法は文脈で確認する。
+const contextSensitiveHeadwords = new Set(['that', 'online', 'tomorrow']);
 const normalize = text => text.toLowerCase().replaceAll('’', "'").replace(/[‐‑]/g, '-');
 const lexicalTokens = text => [...text.matchAll(/[\p{L}\p{M}\p{N}]+(?:['’‐‑-][\p{L}\p{M}\p{N}]+)*/gu)];
 const cardFields = ({ id, word, pos, meaning }) => ({ id, word, pos, meaning });
@@ -116,6 +119,7 @@ function allMatches(sentence, tokens, { headwords, phrases }) {
 
 function supportsPartOfSpeech(sentence, tokens, index, cards, headwords) {
   const token = tokens[index];
+  if (contextSensitiveHeadwords.has(token.key)) return false;
   if (cards.every(card => card.pos === token.pos)) return true;
   const previous = tokens[index - 1];
   const next = tokens[index + 1];

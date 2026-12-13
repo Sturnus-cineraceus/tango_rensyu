@@ -18,6 +18,9 @@ const cards = [
   card('can', 'can', 'AUX'),
   card('to-p', 'to', 'PART'),
   card('to-a', 'to', 'ADP'),
+  card('that', 'that', 'SCONJ'),
+  card('online', 'online', 'ADJ'),
+  card('tomorrow', 'tomorrow', 'NOUN'),
   card('dry', 'dry', 'VERB'),
   card('build', 'build', 'VERB'),
   card('building', 'building', 'NOUN'),
@@ -89,6 +92,14 @@ test('否定の助動詞は原文の語形を保ち、品詞推定と活用が�
 test('後続語の品詞が辞書から確認できない to は候補を残す', () => {
   const match = matchOne('The gate is open from dawn to dusk.');
   assert.deepEqual(match.review.find(group => group.form === 'to').options.map(card => card.id), ['to-p', 'to-a']);
+});
+
+test('単語教材が片方の用法だけを収録する語も、別用法の可能性があれば判断に回す', () => {
+  const match = matchOne('The books that you ordered online will arrive tomorrow.');
+  for (const id of ['that', 'online', 'tomorrow']) {
+    assert.ok(match.review.some(group => group.options.some(card => card.id === id)));
+    assert.ok(!match.confirmed.some(tag => tag.id === id));
+  }
 });
 
 test('指定品詞と異なる同綴りの対象語を自動付与しない', () => {
