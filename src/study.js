@@ -104,3 +104,15 @@ export function studyQueue({ fresh, due, newCount, reviewCount }, type) {
   }
   return queue.concat(newCards.reverse(), reviews.reverse());
 }
+
+export function settingsFor(data, type) {
+  return data.settings.find(row => row.type === type) ?? defaultLimits[type];
+}
+
+export function recordsFor(materials, data, type, now) {
+  const progress = data.progress.filter(row => row.type === type);
+  const logs = data.review_logs.filter(row => row.type === type);
+  const cards = materials[type];
+  const today = localDay(now);
+  return { cards, logs, today, available: availableCards(cards, progress, logs, settingsFor(data, type), today, now) };
+}

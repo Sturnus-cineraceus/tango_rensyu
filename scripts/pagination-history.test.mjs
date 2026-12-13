@@ -135,6 +135,12 @@ async function verifyWordExamples(sentences) {
       check(spoken?.text === text && spoken.lang === 'en-US' && spoken.rate === 1, 'question pronunciation');
       check($('read-question').hasAttribute('data-reading'), 'reading state');
     };
+    const readExample = () => {
+      click('#read-example');
+      check(spoken?.text === $('example-sentence').textContent && spoken.lang === 'en-US' && spoken.rate === 1, 'example pronunciation');
+      check($('read-example').hasAttribute('data-reading') && $('read-example').getAttribute('aria-label') === '例文の読み上げを停止する', 'example reading state');
+      return spoken;
+    };
     let spoken;
     let cancelled = 0;
     win.speechSynthesis.speak = utterance => { spoken = utterance; };
@@ -159,11 +165,36 @@ async function verifyWordExamples(sentences) {
       'before revealing, only the English sentence is shown');
       check(doc.documentElement.scrollWidth <= win.innerWidth &&
         $('close-example').getBoundingClientRect().height >= 44, 'example fits a 320px viewport');
+      check(visible('read-example') && $('read-example').getBoundingClientRect().width >= 44 &&
+        $('example-sentence').getBoundingClientRect().right <= $('read-example').getBoundingClientRect().left, 'example button fits beside sentence');
+      const first = readExample();
+      click('#read-example');
+      check(!$('read-example').hasAttribute('data-reading'), 'toggle stops example');
+      const second = readExample();
+      first.onend();
+      check($('read-example').hasAttribute('data-reading'), 'stale end does not reset current reading');
+      second.onerror();
+      check(!$('read-example').hasAttribute('data-reading') && $('read-example').getAttribute('aria-label') === '例文を読み上げる', 'error resets button');
+      readExample().onend();
+      check(!$('read-example').hasAttribute('data-reading'), 'end resets button');
+      readExample();
+      const beforeClose = cancelled;
       await close();
+      check(cancelled === beforeClose + 1 && !$('read-example').hasAttribute('data-reading'), 'close stops example');
       check(state() === question, 'return to unanswered question');
       win.history.forward();
       await wait(() => visible('study-example'));
       check($('example-sentence').textContent === sentences[1].sentence && !visible('example-details'), 'forward restores the example');
+      readExample();
+      const beforeBack = cancelled;
+      win.history.back();
+      await wait(() => visible('study-question'));
+      check(cancelled === beforeBack + 1 && !$('read-example').hasAttribute('data-reading'), 'history back stops example');
+      read('record');
+      const beforeForward = cancelled;
+      win.history.forward();
+      await wait(() => visible('study-example'));
+      check(cancelled === beforeForward + 1 && !$('read-question').hasAttribute('data-reading'), 'history forward stops question');
       win.history.back();
       await wait(() => visible('study-question'));
       check(state() === question, 'browser back returns to unanswered question');
@@ -173,6 +204,7 @@ async function verifyWordExamples(sentences) {
       for (let i = 0; i < 2; i++) {
         open();
         check($('example-sentence').textContent === sentences[1].sentence && selections === 1, 'one selection per question');
+        readExample().onend();
         check(visible('example-details') && $('example-translation').textContent === sentences[1].translation, 'model translation');
         check($('example-analysis').querySelector('.structure-node') &&
           $('example-analysis').querySelector('[data-explanation]').textContent === sentences[1].explanation &&
@@ -233,6 +265,7 @@ async function verifyWordExamples(sentences) {
         click('#reveal');
         open();
         check($('example-sentence').textContent === sentences[0].sentence && visible('example-details'), label + ' selects a new example');
+        readExample().onend();
         await close();
         await unchanged(current);
         await rate('問題 2 / 3');
@@ -251,11 +284,12 @@ async function verifyWordExamples(sentences) {
       await wait(() => visible('study-question'));
       check(!visible('open-example') && !visible('study-example'), 'sentence practice has no example view');
       read(sentences[0].sentence);
+      const beforeNext = cancelled;
       click('#reveal');
       check(visible('translation') && $('translation').textContent === sentences[0].translation &&
         visible('sentence-analysis') && visible('target-words') && visible('ratings'), 'sentence practice retains its original answer');
       await rate('問題 2 / 3');
-      check(cancelled === 2, 'moving to the next sentence stops reading');
+      check(cancelled === beforeNext + 1, 'moving to the next sentence stops reading');
       check((await snapshot()).data.review_logs.at(-1).type === 'sentence', 'sentence practice still records answers');
     } finally {
       db.close();
@@ -266,11 +300,100 @@ async function verifyWordExamples(sentences) {
   }
 }
 
+async function verifyHistoryDuringReview() {
+  const result = document.getElementById('result');
+  const frame = document.querySelector('iframe');
+  const win = frame.contentWindow;
+  const $ = id => frame.contentDocument.getElementById(id);
+  const visible = id => $(id)?.getClientRects().length > 0;
+  const wait = async (condition, message) => {
+    for (let i = 0; i < 250; i++) {
+      if (condition()) return;
+      await new Promise(resolve => setTimeout(resolve, 20));
+    }
+    throw Error(message);
+  };
+  const check = (condition, message) => { if (!condition) throw Error(message); };
+  const click = selector => frame.contentDocument.querySelector(selector).click();
+  const traverse = direction => new Promise(resolve => {
+    win.addEventListener('popstate', resolve, { once: true });
+    win.history[direction]();
+  });
+  let db;
+  let release;
+  try {
+    await wait(() => visible('home'), 'home did not load');
+    const { openDatabase, readBackupSnapshot, saveSettings } = await import('/src/storage.js');
+    db = await openDatabase();
+    const newLimit = limit => saveSettings(db, [{ type: 'word', newLimit: limit, reviewLimit: 0 }]);
+    await newLimit(1);
+    click('nav [data-page="settings"]');
+    await wait(() => visible('settings'), 'settings did not load');
+    click('nav [data-page="home"]');
+    await wait(() => visible('home'), 'home did not load');
+    click('.mode[data-type="word"] [data-daily-study]');
+    await wait(() => visible('study-question'), 'study did not start');
+    check($('counter').textContent === '問題 1 / 1', 'the rating must finish the session');
+    click('#reveal');
+    const rating = $('ratings').querySelector('button');
+
+    await newLimit(0);
+    rating.click();
+    await wait(() => $('notice').textContent.includes('出題状況が変わりました'), 'the stale scheduled review should fail');
+    check(visible('answer') && !rating.disabled, 'the failed save must leave the answer available for retry');
+    check((await readBackupSnapshot(db)).data.review_logs.length === 0, 'the failed save created a review');
+
+    await newLimit(1);
+    const lock = db.transaction('progress', 'readwrite');
+    const store = lock.objectStore('progress');
+    await new Promise(resolve => {
+      let holding = true;
+      release = () => { holding = false; };
+      function keepAlive() {
+        if (holding) store.count().onsuccess = keepAlive;
+      }
+      store.count().onsuccess = () => { keepAlive(); resolve(); };
+    });
+
+    const length = win.history.length;
+    rating.click();
+    rating.click();
+    check(rating.disabled, 'the retry is in flight');
+    await traverse('back');
+    check(win.history.state.tangoPage === 'home', 'first back entry');
+    await traverse('back');
+    check(win.history.state.tangoPage === 'settings' && visible('answer'), 'second back while the write is pending');
+    release();
+    await wait(() => visible('settings'), 'the newest history entry was not shown');
+    check(win.history.length === length && !visible('finished'), 'completion must not add another history entry');
+    check((await readBackupSnapshot(db)).data.review_logs.length === 1, 'the successful retry must be recorded once');
+
+    await traverse('forward');
+    await wait(() => visible('home'), 'forward did not show home');
+    await traverse('forward');
+    await wait(() => win.history.state.tangoPage === 'home', 'the old study entry was not replaced');
+    check(visible('home') && !visible('study') && !visible('finished'), 'the old session must be discarded');
+    result.textContent = 'PASS';
+  } catch (error) {
+    result.textContent = 'FAIL: ' + error.message;
+  } finally {
+    release?.();
+    db?.close();
+  }
+}
+
 // 制限付きの Windows 環境では、一時プロファイル内の IndexedDB を開けず、
 // 「Internal error opening backing store for indexedDB.open.」でホーム画面の表示待ちが失敗することがある。
 // 通常の環境で再実行するか、TMP/TEMP を書き込み可能な場所に設定して再確認する。
 const browserOptions = { skip: !browser, timeout: 60000 };
 test('一覧のページ送りとSPA画面遷移はブラウザ履歴で復元される', browserOptions, () => runBrowserTest(harness));
+
+test('保存の再試行中に連打とブラウザ履歴の移動があっても1件だけ保存し、最後の画面へ復帰する',
+  browserOptions, () => runBrowserTest(
+    `<!doctype html><iframe src="/index.html"></iframe><pre id="result">running</pre>
+    <script>(${verifyHistoryDuringReview})();</script>`,
+    new Map([['/data/words.json', exampleWords], ['/data/sentences.json', exampleSentences]]),
+  ));
 
 test('単語の例文を同じ問題の解答前後に閲覧でき、復帰後の評価だけが記録される', browserOptions, () => runBrowserTest(
   `<!doctype html><iframe src="/index.html" width="320" height="740"></iframe><pre id="result">running</pre>
@@ -278,7 +401,36 @@ test('単語の例文を同じ問題の解答前後に閲覧でき、復帰後�
   new Map([['/data/words.json', exampleWords], ['/data/sentences.json', exampleSentences]]),
 ));
 
-async function runBrowserTest(testPage, fixtures = new Map()) {
+test('音声 API 非対応時は問題と例文の読み上げボタンを表示しない', browserOptions, () => runBrowserTest(
+  `<!doctype html><iframe src="/index.html"></iframe><pre id="result">running</pre><script>
+  (async () => {
+    const result = document.getElementById('result');
+    const frame = document.querySelector('iframe');
+    const wait = async condition => {
+      for (let i = 0; i < 250; i++) {
+        if (condition()) return;
+        await new Promise(resolve => setTimeout(resolve, 20));
+      }
+      throw Error('Timed out');
+    };
+    try {
+      await wait(() => frame.contentDocument?.getElementById('home')?.hidden === false);
+      const doc = frame.contentDocument;
+      frame.contentWindow.Math.random = () => 0.99;
+      doc.querySelector('.mode[data-type="word"] [data-daily-study]').click();
+      await wait(() => !doc.getElementById('study-question').hidden);
+      if (!doc.getElementById('read-question').hidden) throw Error('question button visible');
+      await new Promise(resolve => setTimeout(resolve, 50));
+      doc.getElementById('open-example').click();
+      if (doc.getElementById('study-example').hidden || !doc.getElementById('read-example').hidden)
+        throw Error('example button visible or example unavailable');
+      result.textContent = 'PASS';
+    } catch (error) { result.textContent = 'FAIL: ' + error.message; }
+  })();</script>`,
+  new Map([['/data/words.json', exampleWords], ['/data/sentences.json', exampleSentences]]), true,
+));
+
+async function runBrowserTest(testPage, fixtures = new Map(), noSpeech = false) {
   const root = resolve('.');
   const server = createServer(async (request, response) => {
     if (request.url === '/test') {
@@ -291,7 +443,10 @@ async function runBrowserTest(testPage, fixtures = new Map()) {
     if (!path.startsWith(root + sep)) { response.writeHead(403).end(); return; }
     try {
       const type = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css' }[extname(path)];
-      const data = await readFile(path);
+      let data = await readFile(path);
+      if (noSpeech && new URL(request.url, 'http://localhost').pathname === '/src/app.js') {
+        data = Buffer.concat([Buffer.from('Object.defineProperty(window, "speechSynthesis", { value: undefined });\n'), data]);
+      }
       response.writeHead(200, { 'Content-Type': type ?? 'application/octet-stream' }).end(data);
     } catch { response.writeHead(404).end(); }
   });
