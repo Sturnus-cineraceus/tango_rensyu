@@ -42,7 +42,7 @@ async function start() {
   const backup = bindBackup({ db, navigation, renderSettings: settings, requestPersistence, tell,
     openSettings: focusTarget => navigate('settings', focusTarget) });
   const study = bindStudy({ db, materials, navigation, speech, refresh, requestPersistence, tell });
-  const indexes = bindMaterialIndexes(materials, navigation);
+  const indexes = bindMaterialIndexes(materials, navigation, speech);
 
   function requestPersistence() {
     if (persistenceRequested || !navigator.storage?.persist) return;
