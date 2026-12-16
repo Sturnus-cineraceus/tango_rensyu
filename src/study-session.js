@@ -1,3 +1,4 @@
+import { StudyDayChangedError } from './storage.js';
 import { dailyStudy, ratings, shuffledCards, studyQueue } from './study.js';
 
 export function selectStudy(records, type, requestedMode) {
@@ -50,6 +51,7 @@ export function createStudySession({ save, examplesFor, random = () => Math.rand
 
   function restore({ studyId, exampleId }) {
     if (!session || session.id !== studyId || ['saving', 'finished'].includes(session.phase)) return;
+    if (session.phase === 'day-changed') return current();
     const answered = session.phase === 'answer' || session.phase === 'answer-example';
     const phase = answered ? 'answer' : 'question';
     session.phase = session.example && exampleId === session.position ? phase + '-example' : phase;
@@ -66,7 +68,7 @@ export function createStudySession({ save, examplesFor, random = () => Math.rand
     try {
       firstMastered = await save({ type, cardId, rating, mode, day });
     } catch (error) {
-      active.phase = 'answer';
+      active.phase = error instanceof StudyDayChangedError ? 'day-changed' : 'answer';
       throw error;
     }
     if (session !== active) return;

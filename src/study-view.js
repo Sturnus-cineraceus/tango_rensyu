@@ -74,6 +74,15 @@ export function bindStudyView(materials, canReadQuestion, rate) {
   }
 
   function render(view) {
+    const dayChanged = view.phase === 'day-changed';
+    $('study-day-changed').hidden = !dayChanged;
+    if (dayChanged) {
+      $('study-question').hidden = true;
+      $('study-example').hidden = true;
+      rendered = view;
+      $('study-day-changed-title').focus();
+      return;
+    }
     const newQuestion = rendered?.id !== view.id || rendered.position !== view.position;
     const inExample = view.phase.endsWith('-example');
     const answered = view.phase === 'answer' || view.phase === 'answer-example';
@@ -120,5 +129,5 @@ export function bindStudyView(materials, canReadQuestion, rate) {
   }
 
   return { render, setSaving, showFinished, showFinishedReview, renderFinishedStats,
-    clear: () => { rendered = undefined; } };
+    clear: () => { rendered = undefined; $('study-day-changed').hidden = true; } };
 }
