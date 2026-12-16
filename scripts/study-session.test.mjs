@@ -112,3 +112,17 @@ test('保存が失敗した問題は再評価でき、中断したセッショ�
   assert.equal(session.current().phase, 'question');
   assert.equal(session.current().position, 0);
 });
+
+test('日付変更で拒否された問題は再評価せず、復帰しても案内状態を保つ', async () => {
+  const { StudyDayChangedError } = await import('../src/storage.js');
+  let calls = 0;
+  const session = createStudySession({ save: async () => { calls++; throw new StudyDayChangedError(); }, examplesFor: () => [] });
+  start(session);
+  session.reveal();
+  await assert.rejects(session.rate('good'), StudyDayChangedError);
+  assert.equal(session.current().phase, 'day-changed');
+  assert.equal(session.current().position, 0);
+  assert.equal(await session.rate('good'), undefined);
+  assert.equal(session.restore({ studyId: 'session' }).phase, 'day-changed');
+  assert.equal(calls, 1);
+});

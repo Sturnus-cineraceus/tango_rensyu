@@ -499,3 +499,81 @@ test('別タブの回答を直列化し、出題上限と同日の不正解に�
     assert.equal(result.final.data.review_logs.length, 3);
     assert.equal(result.final.revision, 4);
   }));
+
+test('日付をまたいだ評価は保存せず、ホームから新しい日の学習を開始できる',
+  { skip: !chrome, timeout: 60000 }, async () => {
+    for (const mode of ['scheduled', 'today']) await withBrowser(async (browser, url) => {
+      const ev = (fn, ...args) => browser.evaluate(fn, ...args);
+      const click = selector => ev(selector => document.querySelector(selector).click(), selector);
+      const page = () => ev(() => document.querySelector('.page:not([hidden])')?.id);
+      const data = () => ev(async () => {
+        const { openDatabase, readData } = await import('/src/storage.js');
+        const db = await openDatabase();
+        try { return await readData(db); } finally { db.close(); }
+      });
+      await browser.send('Page.navigate', { url });
+      await until(async () => await page() === 'home');
+      await ev(() => { window.clock = new Date(2026, 11, 11, 23, 59).getTime(); });
+      if (mode === 'today') {
+        await ev(async () => {
+          const { openDatabase, saveSettings } = await import('/src/storage.js');
+          const db = await openDatabase();
+          try { await saveSettings(db, [{ type: 'word', newLimit: 1, reviewLimit: 0 }]); } finally { db.close(); }
+        });
+      }
+      await click('.mode[data-type="word"] [data-daily-study]');
+      await until(async () => await page() === 'study');
+      await click('#reveal');
+      await click('#ratings button:nth-child(3)');
+      if (mode === 'today') {
+        await until(async () => await page() === 'finished');
+        await click('#finished-today-review');
+        await until(async () => await page() === 'study');
+      } else {
+        await until(() => ev(() => document.querySelector('#counter').textContent.startsWith('問題 2')));
+      }
+      await click('#reveal');
+      const saved = await data();
+      assert.equal(saved.review_logs.length, 1);
+      await ev(() => { window.clock = new Date(2026, 11, 12, 0, 0).getTime(); });
+      await click('#ratings button:nth-child(3)');
+      await until(() => ev(() => !document.querySelector('#study-day-changed').hidden));
+      assert.equal(await ev(() => document.querySelector('#study-question').hidden), true);
+      await click('#ratings button:nth-child(3)');
+      assert.deepEqual(await data(), saved);
+      await click('#study-day-changed [data-page="home"]');
+      await until(async () => await page() === 'home');
+      await click('.mode[data-type="word"] [data-daily-study]');
+      await until(async () => await page() === 'study');
+      await click('#reveal');
+      await click('#ratings button:nth-child(3)');
+      await until(async () => (await data()).review_logs.length === 2);
+      assert.deepEqual((await data()).review_logs.map(row => row.day), ['2026-12-11', '2026-12-12']);
+    });
+  });
+
+test('日付変更以外の拒否と任意学習の日付またぎを区別する',
+  { skip: !chrome, timeout: 60000 }, () => withBrowser(async (browser, url) => {
+    await browser.send('Page.navigate', { url });
+    await until(() => browser.evaluate(() => document.querySelector('.page:not([hidden])')?.id === 'home'));
+    const result = await browser.evaluate(async () => {
+      const { openDatabase, readData, saveReview, saveSettings, StudyDayChangedError } = await import('/src/storage.js');
+      const db = await openDatabase();
+      const old = new Date(2026, 11, 11, 23, 59).getTime();
+      const now = new Date(2026, 11, 12, 0, 0).getTime();
+      try {
+        await saveReview(db, { type: 'word', cardId: 'fictional-free', rating: 'good', mode: 'free', day: '2026-12-11' }, now);
+        await saveSettings(db, [{ type: 'word', newLimit: 0, reviewLimit: 0 }]);
+        const before = await readData(db);
+        let other;
+        try {
+          await saveReview(db, { type: 'word', cardId: 'fictional-new', rating: 'good', mode: 'scheduled', day: '2026-12-12' }, now);
+        } catch (error) { other = { dayChanged: error instanceof StudyDayChangedError, message: error.message }; }
+        return { before, after: await readData(db), other, old };
+      } finally { db.close(); }
+    });
+    assert.equal(result.before.review_logs[0].day, '2026-12-12');
+    assert.equal(result.before.review_logs[0].mode, 'free');
+    assert.deepEqual(result.after, result.before);
+    assert.deepEqual(result.other, { dayChanged: false, message: '出題状況が変わりました。ホームに戻り、学習を開始し直してください。' });
+  }));

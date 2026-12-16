@@ -169,6 +169,13 @@ export function saveSettings(db, settings) {
   });
 }
 
+export class StudyDayChangedError extends Error {
+  constructor() {
+    super('日付が変わったため、この回答は保存されませんでした。ホームに戻り、学習を開始し直してください。');
+    this.name = 'StudyDayChangedError';
+  }
+}
+
 export function saveReview(db, { type, cardId, rating, mode, day }, now = Date.now()) {
   const names = mode === 'scheduled' ? stores : ['progress', 'review_logs'];
   return transaction(db, [...names, backupMetadata], 'readwrite', (tx, done, abort) => {
@@ -198,7 +205,7 @@ export function saveReview(db, { type, cardId, rating, mode, day }, now = Date.n
 
     const changed = () => abort(new Error('出題状況が変わりました。ホームに戻り、学習を開始し直してください。'));
     if (day !== log.day) {
-      changed();
+      abort(new StudyDayChangedError());
       return;
     }
     const settings = mode === 'scheduled' ? tx.objectStore('settings').get(type) : undefined;
