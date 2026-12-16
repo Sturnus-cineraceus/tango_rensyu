@@ -1,5 +1,5 @@
 import { $ } from './dom.js';
-import { readData, saveReview } from './storage.js';
+import { readData, saveReview, StudyDayChangedError } from './storage.js';
 import { createStudySession, selectStudy } from './study-session.js';
 import { bindStudyView } from './study-view.js';
 import { dailyStudy, recordsFor } from './study.js';
@@ -69,6 +69,12 @@ export function bindStudy({ db, materials, navigation, speech, refresh, requestP
           if (isCurrent()) refreshFinished(data, Date.now());
         } else {
           view.render(state);
+        }
+      } catch (error) {
+        if (!(error instanceof StudyDayChangedError)) throw error;
+        if (isCurrent()) {
+          speech.stop();
+          view.render(session.current());
         }
       } finally {
         view.setSaving(false);
