@@ -4,6 +4,8 @@
 
 ## 候補の抽出
 
+AIは単語・英文の教材JSONを直接読み書きしない。登録済みの問題の偏りは `stats` が返す難易度別・分野別の件数で確認する。問題作成に必要な原文・和訳・文法解説は `extract` で候補に絞って取得する。
+
 ```sh
 node scripts/edit_grammar_exercises.js stats
 node scripts/edit_grammar_exercises.js extract --count 30 --output tmp/grammar-targets.json
@@ -40,7 +42,8 @@ node scripts/edit_grammar_exercises.js validate --input tmp/grammar-drafts.json
 node scripts/edit_grammar_exercises.js apply --input tmp/grammar-drafts.json
 node scripts/edit_grammar_exercises.js stats
 node scripts/validate-data.mjs
-node --test scripts/*.test.mjs
 ```
 
-AIは data/sentences.json を直接編集しない。スクリプトがUTF-16範囲を算出し、apply 時にも全件を再検証して一括反映する。失敗時は下書きを修正する。差分で既存項目の維持と問題の品質を確認し、登録件数、難易度別・分野別内訳を報告する。
+スクリプトがUTF-16範囲を算出し、`apply` 時にも全件を再検証して一括反映する。失敗時は下書きを修正する。教材JSONだけを変更した場合は、上記の検証で十分であり、`node --test scripts/*.test.mjs` の実行は不要。
+
+差分で既存項目の維持と追加した問題の品質を確認する。登録前後の `stats` の差から、今回の登録件数と難易度別・分野別の内訳を報告する。

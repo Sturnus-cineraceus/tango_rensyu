@@ -52,13 +52,20 @@ node scripts/serve.mjs
 
 ## 開発時の検証
 
+教材JSONだけを変更した場合は、教材の編集手順に沿って内容を確認し、次のコマンドで検証します。
+
 ```sh
 node scripts/validate-data.mjs
+```
+
+アプリやスクリプトを変更した場合は、変更内容に応じてテストを実行します。
+
+```sh
 node --test scripts/*.test.mjs
 ```
 
 データの構造と学習スケジュールは [基本設計](docs/design.md) を参照してください。
-英文を追加するときは [AIによる英文教材の追加](docs/sentence-generation.md) に従います。
+教材の追加には [AIによる英文教材の追加](docs/sentence-generation.md) と [文法問題の追加](docs/grammar-exercise-generation.md) の各手順を参照してください。
 ブランチ、PR、リリースの運用は [開発・リリース手順](CONTRIBUTING.md)、AIエージェント向けのルールは [AGENTS.md](AGENTS.md) を参照してください。
 
 ### テスト用サンプル学習データ
