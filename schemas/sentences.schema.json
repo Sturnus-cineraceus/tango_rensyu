@@ -37,6 +37,26 @@
             }
           }
         },
+        "grammar_exercise": {
+          "type": "object",
+          "required": ["focus_tag", "difficulty", "blanks", "distractors", "explanation"],
+          "properties": {
+            "focus_tag": { "$ref": "#/$defs/text" },
+            "difficulty": { "enum": ["basic", "standard", "advanced"] },
+            "blanks": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object", "required": ["start", "end"],
+                "properties": {
+                  "start": { "type": "integer", "minimum": 0 },
+                  "end": { "type": "integer", "minimum": 1 }
+                }
+              }
+            },
+            "distractors": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+            "explanation": { "$ref": "#/$defs/text" }
+          }
+        },
         "grammar_tags": { "$ref": "#/$defs/uniqueTexts" },
         "explanation": { "$ref": "#/$defs/text" }
       }
