@@ -1,3 +1,5 @@
+import { validateExercise } from './grammar.js';
+
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 const roles = ['S', 'V', 'O', 'C', 'M'];
 
@@ -87,6 +89,7 @@ export function validateMaterials(words, sentences) {
         }
       }
       validateStructure(card);
+      validateExercise(card);
     } catch (error) {
       throw new Error(`${card.id} … ${error.message}`);
     }
@@ -99,7 +102,7 @@ export function validateMaterials(words, sentences) {
       sentencesByWordId.get(id).push(card);
     }
   }
-  return { word, sentence: sentences, wordMap: new Map(word.map(card => [card.id, card])), sentencesByWordId };
+  return { word, sentence: sentences, grammar: sentences.filter(card => card.grammar_exercise), wordMap: new Map(word.map(card => [card.id, card])), sentencesByWordId };
 }
 
 export async function loadMaterials() {

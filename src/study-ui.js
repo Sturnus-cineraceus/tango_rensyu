@@ -129,7 +129,7 @@ export function bindStudy({ db, materials, navigation, speech, refresh, requestP
   if (speech.available) {
     $('read-question').addEventListener('click', () => {
       const state = session.current();
-      if (isStudyIdle() && ['question', 'answer'].includes(state?.phase)) {
+      if (isStudyIdle() && state?.type !== 'grammar' && ['question', 'answer'].includes(state?.phase)) {
         speech.toggle($('read-question'), state.card.word ?? state.card.sentence, '問題');
       }
     });

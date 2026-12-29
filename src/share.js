@@ -3,18 +3,19 @@ import { formatNumber } from './format.js';
 const appName = '単語練習';
 const heading = '英語学習の積み重ね';
 
-export function shareText({ word, sentence, answers, streak, day }) {
+export function shareText({ word, sentence, grammar, answers, streak, day }) {
   return [
     heading, '',
     `習得単語数：${formatNumber(word.total)}語`,
     `習得英文数：${formatNumber(sentence.total)}文`,
+    `習得文法問題数：${formatNumber(grammar.total)}問`,
     `累計解答数：${formatNumber(answers)}回`,
     `連続学習：${formatNumber(streak)}日`, '',
     `${appName} ｜ ${day} 集計`,
   ].join('\n');
 }
 
-function shareImage({ word, sentence, answers, streak, day }) {
+function shareImage({ word, sentence, grammar, answers, streak, day }) {
   const canvas = document.createElement('canvas');
   canvas.width = 1200;
   canvas.height = 630;
@@ -35,14 +36,15 @@ function shareImage({ word, sentence, answers, streak, day }) {
 
   for (const [x, title, value, unit, type] of [
     [60, '累計習得単語数', word.total, '語', 'word'],
-    [612, '累計習得英文数', sentence.total, '文', 'sentence'],
+    [426, '累計習得英文数', sentence.total, '文', 'sentence'],
+    [792, '累計習得文法問題数', grammar.total, '問', 'grammar'],
   ]) {
     ctx.fillStyle = color(`--${type}-tint`);
     ctx.beginPath();
-    ctx.roundRect(x, 165, 528, 276, 24);
+    ctx.roundRect(x, 165, 348, 276, 24);
     ctx.fill();
-    label(title, x + 36, 236, 39, color('--ink'));
-    label(`${formatNumber(value)} ${unit}`, x + 36, 377, 112, color(`--${type}`), 800, 456);
+    label(title, x + 36, 236, 29, color('--ink'));
+    label(`${formatNumber(value)} ${unit}`, x + 36, 377, 88, color(`--${type}`), 800, 276);
   }
   label(`累計解答 ${formatNumber(answers)}回`, 60, 517, 40, color('--ink'), 700, 510);
   label(`連続学習 ${formatNumber(streak)}日`, 612, 517, 40, color('--ink'), 700, 528);

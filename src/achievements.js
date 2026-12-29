@@ -1,4 +1,4 @@
-import { acceptsEvaluation, localDay, nextProgress } from './study.js';
+import { acceptsEvaluation, localDay, nextProgress, types } from './study.js';
 import { evaluateMastery, memoryPolicies, recallAt } from './memory.js';
 
 export const isMastered = progress => progress?.mastered === true;
@@ -47,14 +47,11 @@ export function summarizeAchievements({ progress, review_logs: logs }, now = Dat
   const day = localDay(now);
   const days = new Set();
   const counts = () => ({ current: 0, total: 0, studied: 0, today: 0, undated: 0, answers: 0 });
-  const word = counts();
-  const sentence = counts();
-  const byType = { word, sentence };
-  const studied = { word: new Set(), sentence: new Set() };
-  const currentIds = materials && {
-    word: materials.wordMap,
-    sentence: new Set(materials.sentence.map(card => card.id)),
-  };
+  const perType = create => Object.fromEntries(types.map(type => [type, create(type)]));
+  const byType = perType(counts);
+  const studied = perType(() => new Set());
+  const currentIds = materials && perType(type => type === 'word' ? materials.wordMap :
+    new Set((materials[type] ?? []).map(card => card.id)));
   const isCurrent = row => !currentIds || currentIds[row.type].has(row.cardId);
   const byDay = new Map();
   for (const log of logs) {
@@ -81,24 +78,21 @@ export function summarizeAchievements({ progress, review_logs: logs }, now = Dat
     }
     const firstDay = row.firstMastered.day;
     if (firstDay === day) count.today++;
-    if (!byDay.has(firstDay)) byDay.set(firstDay, { word: 0, sentence: 0 });
+    if (!byDay.has(firstDay)) byDay.set(firstDay, perType(() => 0));
     byDay.get(firstDay)[row.type]++;
   }
-  word.studied = studied.word.size;
-  sentence.studied = studied.sentence.size;
+  for (const type of types) byType[type].studied = studied[type].size;
 
   const series = [];
   if (byDay.size) {
-    byDay.set(day, byDay.get(day) ?? { word: 0, sentence: 0 });
+    const cumulative = perType(() => 0);
+    if (!byDay.has(day)) byDay.set(day, { ...cumulative });
     const dates = [...byDay.keys()].sort();
-    series.push({ day: dayOffset(dates[0], -1), word: 0, sentence: 0 });
-    let words = 0;
-    let sentences = 0;
+    series.push({ day: dayOffset(dates[0], -1), ...cumulative });
     for (const date of dates) {
-      words += byDay.get(date).word;
-      sentences += byDay.get(date).sentence;
-      series.push({ day: date, word: words, sentence: sentences });
+      for (const type of types) cumulative[type] += byDay.get(date)[type];
+      series.push({ day: date, ...cumulative });
     }
   }
-  return { day, word, sentence, answers: logs.length, days: days.size, streak, series };
+  return { day, ...byType, answers: logs.length, days: days.size, streak, series };
 }

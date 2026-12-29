@@ -1,3 +1,4 @@
+import { createAttempt } from './grammar.js';
 import { StudyDayChangedError } from './storage.js';
 import { dailyStudy, ratings, shuffledCards, studyQueue } from './study.js';
 
@@ -20,11 +21,13 @@ export function createStudySession({ save, examplesFor, random = () => Math.rand
     if (!session) return;
     const { id, type, mode, queue, position, phase, examples, example } = session;
     return { id, type, mode, total: queue.length, position, phase, card: queue[position],
+      ...(session.attempt && { attempt: session.attempt }),
       hasExamples: !!examples.length, example };
   }
 
   function prepareQuestion(active) {
     active.phase = 'question';
+    active.attempt = active.type === 'grammar' ? createAttempt(active.queue[active.position]) : undefined;
     active.example = undefined;
     active.examples = active.type === 'word' ? examplesFor(active.queue[active.position].id) ?? [] : [];
   }
@@ -38,6 +41,7 @@ export function createStudySession({ save, examplesFor, random = () => Math.rand
 
   function reveal() {
     if (session?.phase !== 'question') return;
+    if (session.attempt && !session.attempt.submit()) return;
     session.phase = 'answer';
     return current();
   }
@@ -61,6 +65,7 @@ export function createStudySession({ save, examplesFor, random = () => Math.rand
   async function rate(rating) {
     const active = session;
     if (active?.phase !== 'answer' || !ratings.includes(rating)) return;
+    if (active.attempt && !active.attempt.allowedRatings.includes(rating)) return;
     active.phase = 'saving';
     const { type, mode, day, queue, position } = active;
     const cardId = queue[position].id;
@@ -78,6 +83,7 @@ export function createStudySession({ save, examplesFor, random = () => Math.rand
       prepareQuestion(active);
     } else {
       active.phase = 'finished';
+      active.attempt = undefined;
       active.example = undefined;
       active.examples = [];
     }

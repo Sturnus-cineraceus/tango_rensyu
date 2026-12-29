@@ -15,3 +15,8 @@
 - 英文追加の指示を受けた場合は [AIによる英文教材の追加](docs/sentence-generation.md) を参照し、英文追加用の `sentences/*` ブランチと開発ルールに従う。
 - 件数指定がない場合は10件を追加する。対象単語の抽出、検索、検証、追加には `node scripts/edit_sentences.js` を使用する。
 - AIは追加用JSONを一時ファイルに出力し、既存の `data/sentences.json` を直接編集しない。
+
+## 文法問題追加
+
+- [文法問題の追加](docs/grammar-exercise-generation.md) に従い、指定がなければ10問追加する。教材のみの場合は `sentences/*` ブランチを使用する。
+- `node scripts/edit_grammar_exercises.js` で未登録英文を抽出し、一時JSONを検証・反映する。英文JSONの直接編集は禁止する。品質を確認し、登録件数と難易度・分野の内訳を報告する。

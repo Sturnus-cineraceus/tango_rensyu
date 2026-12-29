@@ -216,7 +216,27 @@
     "grammar_tags": [
       "embedded_question"
     ],
-    "explanation": "疑問の内容を含む節の中では、the ice が melted より前に置かれる。"
+    "explanation": "疑問の内容を含む節の中では、the ice が melted より前に置かれる。",
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 34,
+          "end": 37
+        },
+        {
+          "start": 38,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 48
+        }
+      ],
+      "distractors": [],
+      "explanation": "how quickly に続く間接疑問では主語 the ice を動詞の前に置く。観察したときの出来事を過去形 melted で表す。"
+    }
   },
   {
     "id": "s000003",
@@ -444,7 +464,26 @@
       "comparison",
       "relative_clause"
     ],
-    "explanation": "requires less water を「必要とする水がより少ない」と読むと、比較対象が明確になる。"
+    "explanation": "requires less water を「必要とする水がより少ない」と読むと、比較対象が明確になる。",
+    "grammar_exercise": {
+      "focus_tag": "comparison",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 26,
+          "end": 30
+        },
+        {
+          "start": 37,
+          "end": 41
+        }
+      ],
+      "distractors": [
+        "fewer",
+        "as"
+      ],
+      "explanation": "水の量を比べるので、数えられない water には less を使う。比較の相手は than で導く。fewer は数えられる名詞の複数形に付く。"
+    }
   },
   {
     "id": "s000006",
@@ -508,7 +547,22 @@
     "grammar_tags": [
       "participial_clause"
     ],
-    "explanation": "adapt to は「～に適応する」。more quickly の比較対象は文中では明示されていない。"
+    "explanation": "adapt to は「～に適応する」。more quickly の比較対象は文中では明示されていない。",
+    "grammar_exercise": {
+      "focus_tag": "participial_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "distractors": [
+        "Keeping",
+        "Keep"
+      ],
+      "explanation": "苗は日陰に置かれる側なので、受け身の意味を持つ過去分詞 Kept で状況を添える。主節の主語 the seedlings と分詞の関係に注目しよう。"
+    }
   },
   {
     "id": "s000007",
@@ -592,7 +646,34 @@
       "inversion",
       "complement"
     ],
-    "explanation": "did が過去時制を担うため、identify は原形になる。"
+    "explanation": "did が過去時制を担うため、identify は原形になる。",
+    "grammar_exercise": {
+      "focus_tag": "inversion",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 38,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 45
+        },
+        {
+          "start": 46,
+          "end": 50
+        },
+        {
+          "start": 51,
+          "end": 59
+        }
+      ],
+      "distractors": [
+        "identified",
+        "identifying"
+      ],
+      "explanation": "「～して初めて」を表す Only after の節が文頭に来ると、主節で倒置が起こる。過去の助動詞 did を主語 the team の前に出し、動詞を原形 identify に戻す。"
+    }
   },
   {
     "id": "s000008",
@@ -690,7 +771,26 @@
       "free_relative",
       "verb_pattern"
     ],
-    "explanation": "it は the door を指す。"
+    "explanation": "it は the door を指す。",
+    "grammar_exercise": {
+      "focus_tag": "verb_pattern",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 24,
+          "end": 28
+        },
+        {
+          "start": 29,
+          "end": 36
+        }
+      ],
+      "distractors": [
+        "to",
+        "close"
+      ],
+      "explanation": "prevent A from doing で「A が～するのを妨げる」。前置詞 from の後ろに動名詞 closing を置く。"
+    }
   },
   {
     "id": "s000009",
@@ -830,7 +930,23 @@
     "grammar_tags": [
       "relative_clause"
     ],
-    "explanation": "benefit は他動詞で「～の役に立つ」。"
+    "explanation": "benefit は他動詞で「～の役に立つ」。",
+    "grammar_exercise": {
+      "focus_tag": "relative_clause",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 13,
+          "end": 18
+        }
+      ],
+      "distractors": [
+        "that",
+        "where",
+        "whom"
+      ],
+      "explanation": "コンマの後で図書館について補足し、stays の主語になるのは which。場所を表す where には主語の働きがなく、補足用法では that も使えない。"
+    }
   },
   {
     "id": "s000010",
@@ -1103,7 +1219,22 @@
     "grammar_tags": [
       "verb_pattern"
     ],
-    "explanation": "mistake が原因、delay が結果を表す。"
+    "explanation": "mistake が原因、delay が結果を表す。",
+    "grammar_exercise": {
+      "focus_tag": "verb_pattern",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 27,
+          "end": 29
+        }
+      ],
+      "distractors": [
+        "from",
+        "to"
+      ],
+      "explanation": "result in の後ろには結果が来る。ここでは小さな間違いが原因で、遅れがその結果。result from では原因と結果が逆になる。"
+    }
   },
   {
     "id": "s000014",
@@ -1717,6 +1848,25 @@
     "word_forms": {
       "w005047": "directed",
       "w002058": "students"
+    },
+    "grammar_exercise": {
+      "focus_tag": "infinitive",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 34,
+          "end": 36
+        },
+        {
+          "start": 37,
+          "end": 42
+        }
+      ],
+      "distractors": [
+        "leaving",
+        "left"
+      ],
+      "explanation": "direct A to do で「A に～するよう指示する」。指示を受けた生徒たちが leave の意味上の主語になる。"
     }
   },
   {
@@ -2002,6 +2152,21 @@
       "w002699": "depends",
       "w002494": "Whether",
       "w003805": "depends on"
+    },
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "distractors": [
+        "If",
+        "That"
+      ],
+      "explanation": "「屋外で開くかどうか」という節全体が depends の主語になる。文頭の主語節で二者択一を表す場合は whether を使う。that では開くことを事実として述べてしまう。"
     }
   },
   {
@@ -35299,6 +35464,25 @@
       "w002009": "had",
       "w003533": "published",
       "w002860": "findings"
+    },
+    "grammar_exercise": {
+      "focus_tag": "condition",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 18,
+          "end": 21
+        },
+        {
+          "start": 59,
+          "end": 64
+        }
+      ],
+      "distractors": [
+        "have",
+        "will"
+      ],
+      "explanation": "昨年の事実に反する条件には過去完了 had published を使う。結果は now が示す現在のことなので、主節は would に原形 know を続ける。"
     }
   },
   {
