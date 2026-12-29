@@ -1,3 +1,4 @@
+import { renderExercise } from './grammar-view.js';
 import { summarizeAchievements } from './achievements.js';
 import { $, definition, element } from './dom.js';
 import { formatNumber } from './format.js';
@@ -15,8 +16,9 @@ export function bindStudyView(materials, canReadQuestion, rate) {
   });
   $('ratings').replaceChildren(...buttons);
   let rendered;
+  let updateExercise;
 
-  function renderQuestion({ type, mode, total, position, card, hasExamples }) {
+  function renderQuestion({ type, mode, total, position, card, hasExamples, attempt }) {
     $('open-example').hidden = !hasExamples;
     $('study').dataset.type = type;
     $('study-title').textContent = `${titles[type]} · ${modeLabels[mode]}`;
@@ -27,6 +29,16 @@ export function bindStudyView(materials, canReadQuestion, rate) {
     $('study-actions').hidden = false;
     $('reveal').hidden = false;
     $('reveal').setAttribute('aria-expanded', 'false');
+    $('grammar-controls').hidden = !attempt;
+    $('reveal').textContent = attempt ? '解答する' : '答えを見る';
+    $('reveal').disabled = false;
+    updateExercise = undefined;
+    if (attempt) {
+      $('instruction').textContent = card.translation;
+      $('read-question').hidden = true;
+      updateExercise = renderExercise(card, attempt);
+      return;
+    }
     $('instruction').textContent = type === 'word' ?
       '次の英単語の意味を思い出してください。' : '次の英文を日本語に訳してください。';
     $('question').textContent = type === 'word' ? card.word : card.sentence;
@@ -47,12 +59,24 @@ export function bindStudyView(materials, canReadQuestion, rate) {
     $('close-example').disabled = false;
   }
 
-  function renderAnswer({ type, card, hasExamples }) {
+  function renderAnswer({ type, card, hasExamples, attempt }) {
     const sentence = type === 'sentence';
+    $('rating-heading').textContent = attempt ? '評価を記録して次へ' : '自己評価';
+    buttons.forEach((button, i) => {
+      button.hidden = !!attempt && !attempt.allowedRatings.includes(ratings[i]);
+    });
+    $('translation').hidden = type === 'word';
+    $('translation').lang = attempt ? 'en' : 'ja';
+    $('word-answer').hidden = type !== 'word';
+    $('grammar-explanation').hidden = !attempt;
     $('answer-title').textContent = sentence ? '模範和訳' : '単語の意味';
-    $('translation').hidden = !sentence;
-    $('word-answer').hidden = sentence;
-    if (sentence) $('translation').textContent = card.translation;
+    if (attempt) {
+      updateExercise();
+      $('grammar-controls').hidden = true;
+      $('answer-title').textContent = attempt.result.every(Boolean) ? '正解' : '不正解';
+      $('translation').textContent = card.sentence;
+      $('grammar-explanation').textContent = card.grammar_exercise.explanation;
+    } else if (sentence) $('translation').textContent = card.translation;
     else $('word-answer').replaceChildren(...wordAnswer(card, materials.word)
       .map(({ pos, meaning }) => definition(pos, meaning)));
     $('sentence-detail').hidden = !sentence;
@@ -118,13 +142,15 @@ export function bindStudyView(materials, canReadQuestion, rate) {
   }
 
   function renderFinishedStats({ type, total }, data, confirmedMasteries) {
-    const { word, sentence } = summarizeAchievements(data);
+    const { word, sentence, grammar } = summarizeAchievements(data);
     $('finished-stats').replaceChildren(
       definition('今回の解答数', `${formatNumber(total)} 回`),
       definition('今回新たに習得した単語', `${formatNumber(type === 'word' ? confirmedMasteries : 0)} 語`),
       definition('今回新たに習得した英文', `${formatNumber(type === 'sentence' ? confirmedMasteries : 0)} 文`),
+      definition('今回新たに習得した文法問題', `${formatNumber(type === 'grammar' ? confirmedMasteries : 0)} 問`),
       definition('累計習得単語数', `${formatNumber(word.total)} 語`),
       definition('累計習得英文数', `${formatNumber(sentence.total)} 文`),
+      definition('累計習得文法問題数', `${formatNumber(grammar.total)} 問`),
     );
   }
 

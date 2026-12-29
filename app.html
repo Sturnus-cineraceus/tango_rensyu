@@ -1,4 +1,4 @@
-<meta name="app-modules" content="achievement-chart.js achievements.js app.js backup-ui.js backup.js dashboard.js dom.js format.js grammar.js legacy-progress.js material-index.js materials.js memory.js navigation.js sentence-analysis.js settings.js share.js speech.js storage.js study-labels.js study-session.js study-ui.js study-view.js study.js version.js word-answer.js">
+<meta name="app-modules" content="achievement-chart.js achievements.js app.js backup-ui.js backup.js dashboard.js dom.js format.js grammar-view.js grammar.js legacy-progress.js material-index.js materials.js memory.js navigation.js sentence-analysis.js settings.js share.js speech.js storage.js study-labels.js study-session.js study-ui.js study-view.js study.js version.js word-answer.js">
   <header class="site-header">
     <div class="shell header-content">
       <span class="brand">単語練習</span>
@@ -59,6 +59,20 @@
             <button type="button" data-mode="free">任意学習</button>
           </div>
         </article>
+        <article class="panel mode" data-type="grammar">
+          <div class="mode-heading">
+            <span class="symbol" aria-hidden="true">＋</span>
+            <div><h3>文法練習</h3><p class="muted">和訳を手がかりに英文の空欄を埋める</p></div>
+          </div>
+          <dl class="counts">
+            <div><dt>新規</dt><dd data-count="new"></dd></div>
+            <div><dt>復習</dt><dd data-count="review"></dd></div>
+          </dl>
+          <div class="actions">
+            <button type="button" class="primary" data-daily-study>通常学習</button>
+            <button type="button" data-mode="free">任意学習</button>
+          </div>
+        </article>
       </div>
       <section class="panel">
         <div class="panel-heading"><h2>今週の学習</h2><p id="week-count" class="muted"></p></div>
@@ -95,6 +109,10 @@
             </svg>
           </button>
         </div>
+        <div id="grammar-controls" hidden>
+          <p class="muted">単語を選んで空欄を押すか、ドラッグして入れます。入れた単語を押すと外せます。</p>
+          <div id="grammar-options" lang="en"></div>
+        </div>
         <div id="study-actions" class="actions">
           <button id="reveal" type="button" class="primary" aria-controls="answer" aria-expanded="false">答えを見る</button>
           <button id="open-example" type="button" aria-controls="study-example" hidden>例文</button>
@@ -103,6 +121,7 @@
           <section class="answer-section model-answer">
             <h3 id="answer-title" tabindex="-1"></h3>
             <p id="translation" class="model-translation"></p>
+            <p id="grammar-explanation" hidden></p>
             <dl id="word-answer"></dl>
           </section>
           <div id="sentence-detail" hidden>
@@ -113,7 +132,7 @@
             </section>
           </div>
           <section class="answer-section">
-            <h3>自己評価</h3>
+            <h3 id="rating-heading">自己評価</h3>
             <div id="ratings" class="ratings"></div>
           </section>
         </div>
@@ -183,7 +202,7 @@
         <p class="muted" data-chart-empty>初回習得日の記録があると、ここに推移が表示されます。</p>
         <div class="chart-plot" hidden>
           <ul class="chart-legend">
-            <li data-type="word">単語</li><li data-type="sentence">英文</li>
+            <li data-type="word">単語</li><li data-type="sentence">英文</li><li data-type="grammar">文法</li>
           </ul>
           <svg role="group" aria-label="累計習得数の折れ線グラフ"></svg>
           <p class="chart-detail"><span class="sr-only">左右の矢印キーで日付を移動できます。</span><span data-chart-detail aria-live="polite"></span></p>
@@ -195,7 +214,7 @@
         <p class="muted" data-chart-empty hidden>直近8週間の初回習得はありません。</p>
         <div class="chart-plot" hidden>
           <ul class="chart-legend">
-            <li data-type="word">単語</li><li data-type="sentence">英文</li>
+            <li data-type="word">単語</li><li data-type="sentence">英文</li><li data-type="grammar">文法</li>
           </ul>
           <svg role="group" aria-label="週間新規習得数の棒グラフ"></svg>
           <p class="chart-detail"><span class="sr-only">左右の矢印キーで週を移動できます。</span><span data-chart-detail aria-live="polite"></span></p>
@@ -203,7 +222,7 @@
       </section>
       <div class="columns">
         <section class="panel">
-          <h2>単語と英文の習得状況</h2>
+          <h2>単語・英文・文法の習得状況</h2>
           <div id="achievement-mastery" class="mastery-breakdown"></div>
         </section>
         <section class="panel">
@@ -244,6 +263,11 @@
               <legend>英文和訳練習</legend>
               <label>新規の上限 <input name="sentence-newLimit" type="number" min="0" step="1" required></label>
               <label>復習の上限 <input name="sentence-reviewLimit" type="number" min="0" step="1" required></label>
+            </fieldset>
+            <fieldset data-type="grammar">
+              <legend>文法練習</legend>
+              <label>新規の上限 <input name="grammar-newLimit" type="number" min="0" step="1" required></label>
+              <label>復習の上限 <input name="grammar-reviewLimit" type="number" min="0" step="1" required></label>
             </fieldset>
           </div>
           <button class="primary" type="submit">保存する</button>

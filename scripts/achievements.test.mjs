@@ -51,8 +51,8 @@ test('初回学習と通常復習を経て初回習得し、降格と再習得�
   assert.deepEqual(totals.word, { current: 1, total: 1, studied: 1, today: 0, undated: 0, answers: 2 });
   assert.deepEqual(totals.sentence, { current: 1, total: 1, studied: 1, today: 1, undated: 0, answers: 2 });
   assert.deepEqual(totals.series.slice(1), [
-    { day: first.day, word: 1, sentence: 0 },
-    { day: sentence.firstMastered.day, word: 1, sentence: 1 },
+    { day: first.day, word: 1, sentence: 0, grammar: 0 },
+    { day: sentence.firstMastered.day, word: 1, sentence: 1, grammar: 0 },
   ]);
 
   word = scheduled(data, 'word', 'same-id', 'again', word);
@@ -140,8 +140,8 @@ test('累計解答数を桁数にかかわらず3桁区切りで表示する', (
 
 test('投稿文には累計習得数、解答数、連続日数、集計日とアプリ名を含める', () => {
   const text = shareText({
-    word: { total: 1248, current: 40 }, sentence: { total: 386, current: 20 },
+    word: { total: 1248, current: 40 }, sentence: { total: 386, current: 20 }, grammar: { total: 3 },
     answers: 8642, streak: 32, day: '2026-01-25',
   });
-  assert.equal(text, '英語学習の積み重ね\n\n習得単語数：1,248語\n習得英文数：386文\n累計解答数：8,642回\n連続学習：32日\n\n単語練習 ｜ 2026-01-25 集計');
+  assert.equal(text, '英語学習の積み重ね\n\n習得単語数：1,248語\n習得英文数：386文\n習得文法問題数：3問\n累計解答数：8,642回\n連続学習：32日\n\n単語練習 ｜ 2026-01-25 集計');
 });

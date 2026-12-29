@@ -1,3 +1,5 @@
+import { shuffledCards } from './study.js';
+
 const word = /[A-Za-z]+(?:['’-][A-Za-z]+)*/g;
 
 export function tokens(sentence) {
@@ -34,4 +36,34 @@ export function validateExercise(card) {
     options.add(value.toLowerCase());
   }
   if (options.size < 2) throw new Error('異なる選択肢が2種類以上必要です。');
+}
+
+export function createAttempt(card) {
+  const expected = answers(card);
+  const choices = shuffledCards([...expected, ...card.grammar_exercise.distractors]);
+  const slots = expected.map(() => null);
+  let result;
+
+  function place(choice, index) {
+    if (result || !Number.isInteger(index) || index < 0 || index >= slots.length) return;
+    if (choice !== null && (!Number.isInteger(choice) || choice < 0 || choice >= choices.length)) return;
+    const previous = choice === null ? -1 : slots.indexOf(choice);
+    if (previous >= 0) slots[previous] = slots[index];
+    slots[index] = choice;
+  }
+
+  return {
+    choices, slots, place,
+    get complete() { return !slots.includes(null); },
+    get result() { return result; },
+    get allowedRatings() {
+      if (!result) return [];
+      return result.every(Boolean) ? ['good', 'easy'] : ['again'];
+    },
+    submit() {
+      if (!this.complete) return false;
+      result ??= slots.map((id, index) => choices[id] === expected[index]);
+      return true;
+    },
+  };
 }
