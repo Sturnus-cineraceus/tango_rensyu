@@ -1,12 +1,13 @@
 import { dayMilliseconds, memoryPolicies, reviewInterval, updateMemory } from './memory.js';
 
-export const types = ['word', 'sentence'];
+export const types = ['word', 'sentence', 'grammar'];
 export const ratings = ['again', 'hard', 'good', 'easy'];
 export const limits = ['newLimit', 'reviewLimit'];
 export const latestTimestamp = 8.64e15;
 export const defaultLimits = {
   word: { newLimit: 20, reviewLimit: 100 },
   sentence: { newLimit: 5, reviewLimit: 20 },
+  grammar: { newLimit: 5, reviewLimit: 20 },
 };
 
 export function localDay(time) {

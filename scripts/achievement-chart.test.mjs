@@ -40,10 +40,10 @@ test('月末の期間境界、日付不明、未来日、習得記録のない�
     ],
   }, new Date(2024, 2, 31, 12).getTime());
   assert.deepEqual(cumulativeRange(totals, 1), [
-    { day: '2024-02-29', word: 1, sentence: 1 },
-    { day: '2024-03-31', word: 1, sentence: 1 },
+    { day: '2024-02-29', word: 1, sentence: 1, grammar: 0 },
+    { day: '2024-03-31', word: 1, sentence: 1, grammar: 0 },
   ]);
-  assert.deepEqual(cumulativeRange(totals, 0).at(-1), { day: '2024-03-31', word: 1, sentence: 1 });
+  assert.deepEqual(cumulativeRange(totals, 0).at(-1), { day: '2024-03-31', word: 1, sentence: 1, grammar: 0 });
   const weeks = weeklyMastery(totals);
   assert.equal(weeks.reduce((sum, row) => sum + row.word, 0), 0);
   assert.equal(weeks.find(row => row.day === '2024-02-26').sentence, 1);

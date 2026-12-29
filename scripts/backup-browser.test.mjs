@@ -577,3 +577,111 @@ test('日付変更以外の拒否と任意学習の日付またぎを区別す�
     assert.deepEqual(result.after, result.before);
     assert.deepEqual(result.other, { dayChanged: false, message: '出題状況が変わりました。ホームに戻り、学習を開始し直してください。' });
   }));
+
+test('文法練習でマウスとタッチの配置・採点、今日の復習、再読み込みと復元を確認する',
+  { skip: !chrome, timeout: 60000 }, () => withBrowser(async ({ send, evaluate }, url) => {
+    const page = name => until(() => evaluate(name => document.querySelector('.page:not([hidden])')?.id === name, name));
+    const click = selector => evaluate(s => document.querySelector(s).click(), selector);
+    const point = selector => evaluate(s => {
+      const { x, y, width, height } = document.querySelector(s).getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    }, selector);
+    const slot = index => '[data-slot="' + index + '"]';
+    const option = word => evaluate(word => {
+      const list = [...document.querySelectorAll('#grammar-options button')];
+      return '#grammar-options button:nth-child(' + (list.findIndex(b => b.textContent === word) + 1) + ')';
+    }, word);
+    const touch = (type, p) => send('Input.dispatchTouchEvent', { type, touchPoints: p ? [p] : [] });
+    const drag = async (source, target, mobile) => {
+      const from = await point(source);
+      const to = await point(target);
+      if (mobile) {
+        await touch('touchStart', from);
+        await touch('touchMove', to);
+        await touch('touchEnd');
+      } else {
+        const mouse = (type, p) => send('Input.dispatchMouseEvent', { type, ...p, button: 'left', clickCount: 1 });
+        await mouse('mousePressed', from);
+        await mouse('mouseMoved', to);
+        await mouse('mouseReleased', to);
+      }
+    };
+    await send('Page.navigate', { url });
+    await page('home');
+    await evaluate(async () => {
+      const storage = await import('/src/storage.js');
+      const db = await storage.openDatabase();
+      try {
+        await storage.saveSettings(db, [{ type: 'grammar', newLimit: 1, reviewLimit: 1 }]);
+        // 新規問題が教材の先頭に追加されても同じ並べ替え問題から始める。
+        const { loadMaterials } = await import('/src/materials.js');
+        const { grammar } = await loadMaterials();
+        for (const card of grammar) {
+          if (card.id === 's000002') break;
+          await storage.saveReview(db, { type: 'grammar', cardId: card.id, rating: 'easy', mode: 'free' });
+        }
+        await storage.saveReview(db, { type: 'sentence', cardId: 's000002', rating: 'easy', mode: 'free' });
+      } finally { db.close(); }
+    });
+    await click('.mode[data-type="grammar"] [data-daily-study]');
+    await page('study');
+    assert.ok(await evaluate(() => document.querySelector('#reveal').disabled && document.querySelector('#read-question').hidden));
+    await drag(await option('ice'), slot(0), false);
+    await drag(slot(0), slot(1), false);
+    assert.equal(await evaluate(() => document.querySelector('[data-slot="1"]').textContent), 'ice');
+    await click(slot(1));
+    await click(await option('melted'));
+    await click(slot(0));
+    await click(await option('ice'));
+    await click(slot(1));
+    await click(await option('the'));
+    await click(slot(2));
+    assert.equal(await evaluate(() => document.querySelectorAll('[data-correct]').length), 0);
+    await click('#reveal');
+    assert.deepEqual(await evaluate(() => [...document.querySelectorAll('[data-correct]')].map(b => b.dataset.correct)),
+      ['false', 'true', 'false']);
+    assert.equal(await evaluate(() => document.querySelector('#ratings button:not([hidden])').textContent), '不正解');
+    await click('#ratings button:not([hidden])');
+    await page('finished');
+    await until(() => evaluate(() => !document.querySelector('#finished-today-review').hidden));
+    await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
+    await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+    await click('#finished-today-review');
+    await page('study');
+    assert.ok(await evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await drag(await option('the'), slot(0), true);
+    for (const selector of [await option('ice'), slot(1), await option('melted'), slot(2)]) {
+      await touch('touchStart', await point(selector));
+      await touch('touchEnd');
+    }
+    assert.ok(await evaluate(() => !document.querySelector('#reveal').disabled));
+    await click('#reveal');
+    assert.equal(await evaluate(() => document.querySelector('#answer-title').textContent), '正解');
+    await click('#ratings button:nth-child(3)');
+    await page('finished');
+    const token = (await evaluate(pageState)).loadToken;
+    await send('Page.reload');
+    await until(async () => (await evaluate(pageState))?.loadToken !== token);
+    await page('home');
+    const [snapshot, restored] = await evaluate(async () => {
+      const storage = await import('/src/storage.js');
+      const db = await storage.openDatabase();
+      try {
+        const { data } = await storage.readBackupSnapshot(db);
+        await storage.restoreData(db, { version: 5, progress: [], settings: [], review_logs: [] });
+        await storage.restoreData(db, JSON.parse(JSON.stringify(data)));
+        return [data, await storage.readData(db)];
+      } finally { db.close(); }
+    });
+    assert.deepEqual(restored, snapshot);
+    const matching = row => row.cardId === 's000002';
+    assert.deepEqual(snapshot.review_logs.filter(matching).map(r => [r.type, r.mode, r.rating]),
+      [['sentence', 'free', 'easy'], ['grammar', 'scheduled', 'again'], ['grammar', 'today', 'good']]);
+    const progress = snapshot.progress.filter(matching);
+    assert.equal(progress.length, 2);
+    assert.equal(progress.find(r => r.type === 'grammar').evaluation.outcome, 'again');
+    assert.equal(progress.find(r => r.type === 'sentence').evaluation.outcome, 'advance');
+    const count = snapshot.review_logs.filter(r => r.type === 'grammar').length;
+    assert.equal(await evaluate(() => document.querySelector('#home-answer-totals [data-type="grammar"] strong').textContent),
+      count.toLocaleString('ja-JP'));
+  }));

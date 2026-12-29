@@ -12,6 +12,7 @@ const defaults = {
 export const memoryPolicies = Object.freeze({
   word: Object.freeze({ ...defaults }),
   sentence: Object.freeze({ ...defaults }),
+  grammar: Object.freeze({ ...defaults }),
 });
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));

@@ -1,7 +1,7 @@
 import { dayOffset, weekStart } from './achievements.js';
 import { formatNumber } from './format.js';
+import { types } from './study.js';
 
-const types = ['word', 'sentence'];
 const dayLength = 86_400_000;
 const isoDay = date => date.toISOString().slice(0, 10);
 
@@ -30,7 +30,7 @@ export function weeklyMastery({ series, day }) {
   const rows = Array.from({ length: 8 }, (_, index) => {
     const start = dayOffset(firstWeek, index * 7);
     const end = dayOffset(start, 6);
-    return { day: start, end: end < day ? end : day, word: 0, sentence: 0 };
+    return { day: start, end: end < day ? end : day, word: 0, sentence: 0, grammar: 0 };
   });
   for (let index = 1; index < series.length; index++) {
     const point = series[index];
@@ -43,7 +43,7 @@ export function weeklyMastery({ series, day }) {
 }
 
 const shortDay = day => day.slice(5).split('-').map(Number).join('/');
-const describe = row => `${row.day}${row.end ? `〜${row.end}` : ''}　単語 ${formatNumber(row.word)}語 / 英文 ${formatNumber(row.sentence)}文`;
+const describe = row => `${row.day}${row.end ? `〜${row.end}` : ''}　単語 ${formatNumber(row.word)}語 / 英文 ${formatNumber(row.sentence)}文 / 文法 ${formatNumber(row.grammar)}問`;
 
 function svgElement(parent, name, attrs, content) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -54,7 +54,7 @@ function svgElement(parent, name, attrs, content) {
 }
 
 function chartLayout(svg, rows, width) {
-  const maximum = rows.reduce((max, row) => Math.max(max, row.word, row.sentence), 1);
+  const maximum = rows.reduce((max, row) => Math.max(max, row.word, row.sentence, row.grammar), 1);
   const scale = 10 ** Math.floor(Math.log10(Math.max(1, maximum / 4)));
   const tick = [1, 2, 5, 10].find(value => value * scale >= maximum / 4) * scale;
   const top = Math.ceil(maximum / tick) * tick;
@@ -92,11 +92,11 @@ function drawChart(svg, rows, width, bars) {
     rows.forEach((row, index) => {
       if (width >= 450 || index % 2 === 0) label(row.day, positions[index]);
     });
-    const barWidth = Math.min(24, slot * 0.32);
+    const barWidth = Math.min(24, slot * 0.24);
     rows.forEach((row, index) => {
       for (const [series, type] of types.entries()) {
         svgElement(axes, 'rect', {
-          x: positions[index] + (series ? 1 : -barWidth - 1),
+          x: positions[index] + (series - 1) * (barWidth + 2) - barWidth / 2,
           y: y(row[type]), width: barWidth, height: baseline - y(row[type]),
           rx: 2, class: 'chart-bar', 'data-type': type,
         });
@@ -230,11 +230,11 @@ export function bindAchievementCharts(cumulativePanel, weeklyPanel) {
 
   return summary => {
     totals = summary;
-    const { word, sentence } = totals;
-    unknown.hidden = word.undated + sentence.undated === 0;
-    unknown.textContent = `初回習得日が不明な単語 ${formatNumber(word.undated)}語、英文 ${formatNumber(sentence.undated)}文はグラフの集計対象外です。`;
+    const { word, sentence, grammar } = totals;
+    unknown.hidden = word.undated + sentence.undated + grammar.undated === 0;
+    unknown.textContent = `初回習得日が不明な単語 ${formatNumber(word.undated)}語、英文 ${formatNumber(sentence.undated)}文、文法 ${formatNumber(grammar.undated)}問はグラフの集計対象外です。`;
     renderCumulative();
     const weeks = weeklyMastery(totals);
-    weekly(weeks, weeks.some(row => row.word || row.sentence));
+    weekly(weeks, weeks.some(row => row.word || row.sentence || row.grammar));
   };
 }
