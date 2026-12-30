@@ -613,11 +613,11 @@ test('文法練習でマウスとタッチの配置・採点、今日の復習�
       const db = await storage.openDatabase();
       try {
         await storage.saveSettings(db, [{ type: 'grammar', newLimit: 1, reviewLimit: 1 }]);
-        // 新規問題が教材の先頭に追加されても同じ並べ替え問題から始める。
+        // 操作を検証する並べ替え問題だけを新規候補に残す。
         const { loadMaterials } = await import('/src/materials.js');
         const { grammar } = await loadMaterials();
         for (const card of grammar) {
-          if (card.id === 's000002') break;
+          if (card.id === 's000002') continue;
           await storage.saveReview(db, { type: 'grammar', cardId: card.id, rating: 'easy', mode: 'free' });
         }
         await storage.saveReview(db, { type: 'sentence', cardId: 's000002', rating: 'easy', mode: 'free' });

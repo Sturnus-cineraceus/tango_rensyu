@@ -84,11 +84,19 @@ test('新規候補が0件の場合や当日の新規枠を消費済みの場合�
   assert.equal(random.mock.callCount(), 0);
 });
 
-test('英文和訳の新規カードは教材順で選ぶ', ({ mock }) => {
-  const cards = [{ id: 'first' }, { id: 'middle' }, { id: 'last' }];
-  const available = availableCards(cards, [], [], { newLimit: 2, reviewLimit: 0 }, today, now);
-  const random = mock.method(Math, 'random');
+for (const type of ['word', 'sentence', 'grammar']) {
+  test(`${type} の通常学習は新規全件から上限まで抽選し、復習の期限順を保つ`, ({ mock }) => {
+    const cards = ['later', 'first', 'middle', 'oldest', 'last'].map(id => ({ id }));
+    const progress = [
+      { cardId: 'later', dueAt: now },
+      { cardId: 'oldest', dueAt: now - 1 },
+    ];
+    const available = availableCards(cards, progress, [], { newLimit: 2, reviewLimit: 2 }, today, now);
+    const draws = [0, 0, 0, 0.9, 0];
+    mock.method(Math, 'random', () => draws.shift());
 
-  assert.deepEqual(ids(studyQueue(available, 'sentence')), ['first', 'middle']);
-  assert.equal(random.mock.callCount(), 0);
-});
+    const queueIds = ids(studyQueue(available, type));
+    assert.deepEqual(queueIds, ['middle', 'oldest', 'last', 'later']);
+    assert.equal(new Set(queueIds).size, queueIds.length);
+  });
+}
