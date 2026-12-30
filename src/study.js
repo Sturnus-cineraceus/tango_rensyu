@@ -94,7 +94,7 @@ export function dailyStudy({ cards, logs, today, available }, type) {
 }
 
 export function studyQueue({ fresh, due, newCount, reviewCount }, type) {
-  const newCandidates = type === 'word' && newCount > 0 ? shuffledCards(fresh) : fresh;
+  const newCandidates = newCount > 0 ? shuffledCards(fresh) : fresh;
   const newCards = newCandidates.slice(0, newCount).reverse();
   const reviews = due.slice(0, reviewCount).reverse();
   const queue = [];
