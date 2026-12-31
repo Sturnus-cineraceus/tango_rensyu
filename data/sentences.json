@@ -1265,7 +1265,27 @@
     "grammar_tags": [
       "verb_pattern"
     ],
-    "explanation": "faced の目的語は a shortage of water である。"
+    "explanation": "faced の目的語は a shortage of water である。",
+    "grammar_exercise": {
+      "focus_tag": "verb_pattern",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 12,
+          "end": 17
+        },
+        {
+          "start": 18,
+          "end": 19
+        },
+        {
+          "start": 20,
+          "end": 28
+        }
+      ],
+      "distractors": [],
+      "explanation": "face は問題などを直接目的語に取る。ここでは a shortage が村の直面した事態を表す。"
+    }
   },
   {
     "id": "s000013",
@@ -1776,7 +1796,22 @@
     "grammar_tags": [
       "verb_pattern"
     ],
-    "explanation": "命令文の動作を before 以下の出来事より前に行う。"
+    "explanation": "命令文の動作を before 以下の出来事より前に行う。",
+    "grammar_exercise": {
+      "focus_tag": "verb_pattern",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 7,
+          "end": 12
+        }
+      ],
+      "distractors": [
+        "closed",
+        "closing"
+      ],
+      "explanation": "Please で始まる依頼の文では、please の後に動詞の原形を置く。"
+    }
   },
   {
     "id": "s000020",
@@ -1955,6 +1990,26 @@
       "w002267": "sides",
       "w002334": "reached",
       "w002271": "months"
+    },
+    "grammar_exercise": {
+      "focus_tag": "verb_pattern",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 11,
+          "end": 18
+        },
+        {
+          "start": 19,
+          "end": 20
+        },
+        {
+          "start": 21,
+          "end": 31
+        }
+      ],
+      "distractors": [],
+      "explanation": "reach は「合意などに達する」の意味で目的語を直接取る。そのため a settlement の前に前置詞を置かない。"
     }
   },
   {
@@ -2201,6 +2256,21 @@
     "word_forms": {
       "w002226": "continued",
       "w002375": "agreed"
+    },
+    "grammar_exercise": {
+      "focus_tag": "verb_pattern",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 15,
+          "end": 24
+        }
+      ],
+      "distractors": [
+        "continuing",
+        "continuation"
+      ],
+      "explanation": "主語 The discussion に対する過去形の動詞は continued。until 節は議論が続いた期間の終点を示す。"
     }
   },
   {
@@ -2689,6 +2759,22 @@
     "word_forms": {
       "w002098": "friends",
       "w002180": "moved"
+    },
+    "grammar_exercise": {
+      "focus_tag": "comparison",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 19,
+          "end": 23
+        },
+        {
+          "start": 24,
+          "end": 29
+        }
+      ],
+      "distractors": [],
+      "explanation": "訪問の頻度が下がったことを表すには、頻度の副詞 often の前に less を置く。"
     }
   },
   {
@@ -2813,7 +2899,26 @@
     "grammar_tags": [
       "verb_pattern"
     ],
-    "explanation": "when は「～するとき」という時を表す節を導く。"
+    "explanation": "when は「～するとき」という時を表す節を導く。",
+    "grammar_exercise": {
+      "focus_tag": "verb_pattern",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 7,
+          "end": 12
+        },
+        {
+          "start": 13,
+          "end": 15
+        }
+      ],
+      "distractors": [
+        "at",
+        "for"
+      ],
+      "explanation": "refer to は「〜を参照する」の意味。参照先 the chart は前置詞 to の後に置く。"
+    }
   },
   {
     "id": "s000033",
@@ -2864,7 +2969,26 @@
     "grammar_tags": [
       "infinitive"
     ],
-    "explanation": "to 不定詞が目的を表す。"
+    "explanation": "to 不定詞が目的を表す。",
+    "grammar_exercise": {
+      "focus_tag": "infinitive",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 20,
+          "end": 22
+        },
+        {
+          "start": 23,
+          "end": 28
+        }
+      ],
+      "distractors": [
+        "relaxed",
+        "relaxes"
+      ],
+      "explanation": "ピアノを弾く目的が「くつろぐこと」なので、to に動詞の原形 relax を続ける。"
+    }
   },
   {
     "id": "s000034",
@@ -2937,7 +3061,27 @@
     "grammar_tags": [
       "verb_pattern"
     ],
-    "explanation": "before は「～する前に」という時を表す節を導く。"
+    "explanation": "before は「～する前に」という時を表す節を導く。",
+    "grammar_exercise": {
+      "focus_tag": "verb_pattern",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 18,
+          "end": 25
+        },
+        {
+          "start": 26,
+          "end": 29
+        },
+        {
+          "start": 30,
+          "end": 37
+        }
+      ],
+      "distractors": [],
+      "explanation": "check は確かめる対象を直接目的語に取る。ここで編集者が確認したものは the article。"
+    }
   },
   {
     "id": "s000035",
@@ -2989,6 +3133,25 @@
     "explanation": "be 動詞と過去分詞による受動態である。",
     "word_forms": {
       "w002001": "was"
+    },
+    "grammar_exercise": {
+      "focus_tag": "verb_pattern",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 20,
+          "end": 23
+        },
+        {
+          "start": 24,
+          "end": 28
+        }
+      ],
+      "distractors": [
+        "leaving",
+        "leave"
+      ],
+      "explanation": "鍵は置いていかれた側なので、受け身の was left を使う。left は leave の過去分詞。"
     }
   },
   {
@@ -3037,6 +3200,20 @@
     "explanation": "fundamental to は「～にとって基本的に重要な」を表す。",
     "word_forms": {
       "w002001": "is"
+    },
+    "grammar_exercise": {
+      "focus_tag": "complement",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 15,
+          "end": 26
+        }
+      ],
+      "distractors": [
+        "fundamentally"
+      ],
+      "explanation": "be動詞の後ろに主語の性質を述べる形容詞 fundamental を置く。to human health は何にとって重要かを示す。"
     }
   },
   {
@@ -3214,7 +3391,27 @@
     "grammar_tags": [
       "verb_pattern"
     ],
-    "explanation": "because は理由を表す節を導く。"
+    "explanation": "because は理由を表す節を導く。",
+    "grammar_exercise": {
+      "focus_tag": "verb_pattern",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 12,
+          "end": 23
+        },
+        {
+          "start": 24,
+          "end": 27
+        },
+        {
+          "start": 28,
+          "end": 30
+        }
+      ],
+      "distractors": [],
+      "explanation": "accompany は同行する相手を直接目的語に取る。her の後ろの to the station が行き先を示す。"
+    }
   },
   {
     "id": "s000039",
@@ -3396,7 +3593,27 @@
     "grammar_tags": [
       "verb_pattern"
     ],
-    "explanation": "help O do は「Oが～するのを助ける」を表す。"
+    "explanation": "help O do は「Oが～するのを助ける」を表す。",
+    "grammar_exercise": {
+      "focus_tag": "verb_pattern",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 20,
+          "end": 23
+        },
+        {
+          "start": 24,
+          "end": 31
+        },
+        {
+          "start": 32,
+          "end": 35
+        }
+      ],
+      "distractors": [],
+      "explanation": "help A do は「Aが〜するのを助ける」の意味。helped の目的語 the library が buy の動作主になる。"
+    }
   },
   {
     "id": "s000042",
@@ -4438,7 +4655,26 @@
     "grammar_tags": [
       "relative_clause"
     ],
-    "explanation": "主節の動詞は belongs で、that から road までは土地の位置を示す。"
+    "explanation": "主節の動詞は belongs で、that から road までは土地の位置を示す。",
+    "grammar_exercise": {
+      "focus_tag": "relative_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 9,
+          "end": 13
+        },
+        {
+          "start": 14,
+          "end": 18
+        }
+      ],
+      "distractors": [
+        "where",
+        "lying"
+      ],
+      "explanation": "関係代名詞 that は the land を受け、関係詞節の主語になる。単数の land に合わせて lies を続ける。"
+    }
   },
   {
     "id": "s000054",
@@ -4556,7 +4792,22 @@
       "condition",
       "infinitive"
     ],
-    "explanation": "コンマまでが条件で、その後が丁寧な依頼を表す命令文になっている。"
+    "explanation": "コンマまでが条件で、その後が丁寧な依頼を表す命令文になっている。",
+    "grammar_exercise": {
+      "focus_tag": "condition",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "distractors": [
+        "Unless",
+        "Because"
+      ],
+      "explanation": "予約を希望する場合に電話するよう求めているので If を使う。予約を望まない場合を表す Unless では条件が逆になる。"
+    }
   },
   {
     "id": "s000055",
@@ -5864,7 +6115,27 @@
     "grammar_tags": [
       "infinitive"
     ],
-    "explanation": "just as 以下で、その物音に起こされた瞬間の状況を示す。"
+    "explanation": "just as 以下で、その物音に起こされた瞬間の状況を示す。",
+    "grammar_exercise": {
+      "focus_tag": "infinitive",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 35,
+          "end": 40
+        },
+        {
+          "start": 41,
+          "end": 43
+        },
+        {
+          "start": 44,
+          "end": 48
+        }
+      ],
+      "distractors": [],
+      "explanation": "be about to do は「まさに〜しようとしている」の意味。眠りに落ちそうになった瞬間を表す。"
+    }
   },
   {
     "id": "s000066",
@@ -5977,7 +6248,26 @@
       "infinitive",
       "relative_clause"
     ],
-    "explanation": "refused の内容は to sign 以下。that 節は、どのような供述書だったかを説明する。"
+    "explanation": "refused の内容は to sign 以下。that 節は、どのような供述書だったかを説明する。",
+    "grammar_exercise": {
+      "focus_tag": "infinitive",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 20,
+          "end": 22
+        },
+        {
+          "start": 23,
+          "end": 27
+        }
+      ],
+      "distractors": [
+        "signed",
+        "signs"
+      ],
+      "explanation": "refuse は、拒んだ行為を to不定詞で続ける。to sign が「署名すること」に当たる。"
+    }
   },
   {
     "id": "s000067",
@@ -6302,7 +6592,25 @@
       "that_clause",
       "past_perfect"
     ],
-    "explanation": "that 節が分析で分かった内容を示し、had reacted は分析結果が判明する前の反応を述べている。"
+    "explanation": "that 節が分析で分かった内容を示し、had reacted は分析結果が判明する前の反応を述べている。",
+    "grammar_exercise": {
+      "focus_tag": "past_perfect",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 42,
+          "end": 45
+        },
+        {
+          "start": 46,
+          "end": 53
+        }
+      ],
+      "distractors": [
+        "react"
+      ],
+      "explanation": "分析で判明した時点より前の反応を述べるので、had に react の過去分詞 reacted を続ける。"
+    }
   },
   {
     "id": "s000070",
@@ -6536,7 +6844,27 @@
     "grammar_tags": [
       "infinitive"
     ],
-    "explanation": "Each はランプを一つずつ指すので、of の後ろが複数形でも動詞には is を使う。"
+    "explanation": "Each はランプを一つずつ指すので、of の後ろが複数形でも動詞には is を使う。",
+    "grammar_exercise": {
+      "focus_tag": "infinitive",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 28,
+          "end": 34
+        },
+        {
+          "start": 35,
+          "end": 37
+        },
+        {
+          "start": 38,
+          "end": 43
+        }
+      ],
+      "distractors": [],
+      "explanation": "形容詞 bright に enough を続け、その明るさで何ができるかを to light 以下で示す。"
+    }
   },
   {
     "id": "s000072",
@@ -6624,7 +6952,26 @@
     "grammar_tags": [
       "relative_clause"
     ],
-    "explanation": "that 節でどのリンゴかを示し、were の後ろでその状態を述べている。"
+    "explanation": "that 節でどのリンゴかを示し、were の後ろでその状態を述べている。",
+    "grammar_exercise": {
+      "focus_tag": "relative_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 11,
+          "end": 15
+        },
+        {
+          "start": 16,
+          "end": 20
+        }
+      ],
+      "distractors": [
+        "what",
+        "fallen"
+      ],
+      "explanation": "先行詞 The apples を受ける that が関係詞節の主語。嵐の間に落ちたという過去の動作を fell で表す。"
+    }
   },
   {
     "id": "s000073",
@@ -7067,7 +7414,26 @@
     "grammar_tags": [
       "infinitive"
     ],
-    "explanation": "最初の不定詞句が購入の目的を示し、must 以下がそのために必要な手順を述べる。"
+    "explanation": "最初の不定詞句が購入の目的を示し、must 以下がそのために必要な手順を述べる。",
+    "grammar_exercise": {
+      "focus_tag": "infinitive",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 2
+        },
+        {
+          "start": 3,
+          "end": 10
+        }
+      ],
+      "distractors": [
+        "Qualifies",
+        "Qualified"
+      ],
+      "explanation": "割引の適用を受ける目的を、文頭の To と動詞の原形 qualify で表す。"
+    }
   },
   {
     "id": "s000077",
@@ -7297,7 +7663,30 @@
     "grammar_tags": [
       "relative_clause"
     ],
-    "explanation": "mainly が頼り先の中心を示し、who 以下はどのような人たちに頼っているかを説明する。"
+    "explanation": "mainly が頼り先の中心を示し、who 以下はどのような人たちに頼っているかを説明する。",
+    "grammar_exercise": {
+      "focus_tag": "relative_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 39,
+          "end": 42
+        },
+        {
+          "start": 43,
+          "end": 46
+        },
+        {
+          "start": 47,
+          "end": 54
+        }
+      ],
+      "distractors": [
+        "where",
+        "which"
+      ],
+      "explanation": "先行詞は人を表す複数形 volunteers なので、who を節の主語にして are trained と続ける。"
+    }
   },
   {
     "id": "s000079",
@@ -7496,7 +7885,22 @@
     "grammar_tags": [
       "condition"
     ],
-    "explanation": "east は head にかかる方向の副詞で、by noon は到着できる期限を示す。"
+    "explanation": "east は head にかかる方向の副詞で、by noon は到着できる期限を示す。",
+    "grammar_exercise": {
+      "focus_tag": "condition",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "distractors": [
+        "Unless",
+        "But"
+      ],
+      "explanation": "東に向かうことが正午までに海岸へ着ける条件なので If を使う。Unless では条件が逆になる。"
+    }
   },
   {
     "id": "s000081",
@@ -7612,7 +8016,26 @@
     "grammar_tags": [
       "relative_clause"
     ],
-    "explanation": "文頭の動名詞句が絆を生んだ行動を示し、that 以下がその絆について説明する。"
+    "explanation": "文頭の動名詞句が絆を生んだ行動を示し、that 以下がその絆について説明する。",
+    "grammar_exercise": {
+      "focus_tag": "relative_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 56,
+          "end": 60
+        },
+        {
+          "start": 61,
+          "end": 67
+        }
+      ],
+      "distractors": [
+        "what",
+        "lasting"
+      ],
+      "explanation": "先行詞 a bond を受ける that が関係詞節の主語になる。過去の動作を示す lasted を続ける。"
+    }
   },
   {
     "id": "s000082",
@@ -8068,7 +8491,27 @@
       "that_clause",
       "past_perfect"
     ],
-    "explanation": "few に a が付いていないため、気づいた人の少なさを強調している。"
+    "explanation": "few に a が付いていないため、気づいた人の少なさを強調している。",
+    "grammar_exercise": {
+      "focus_tag": "past_perfect",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 44,
+          "end": 47
+        },
+        {
+          "start": 48,
+          "end": 55
+        },
+        {
+          "start": 56,
+          "end": 60
+        }
+      ],
+      "distractors": [],
+      "explanation": "終電が出たのは乗客が気づいた時より前。had と過去分詞 left の間に already を置いて「すでに出ていた」と表す。"
+    }
   },
   {
     "id": "s000086",
@@ -8289,7 +8732,30 @@
     "grammar_tags": [
       "relative_clause"
     ],
-    "explanation": "would give は、検討している変更を実施すれば生じる結果を述べている。"
+    "explanation": "would give は、検討している変更を実施すれば生じる結果を述べている。",
+    "grammar_exercise": {
+      "focus_tag": "relative_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 37,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 47
+        },
+        {
+          "start": 48,
+          "end": 52
+        }
+      ],
+      "distractors": [
+        "what",
+        "giving"
+      ],
+      "explanation": "先行詞 a radical change を受ける that を関係詞節の主語とし、変更後に生じる効果を would give で述べる。"
+    }
   },
   {
     "id": "s000088",
@@ -8871,7 +9337,22 @@
       "concession",
       "infinitive"
     ],
-    "explanation": "Although 節で話題の深刻さを示し、主節で聴衆を和ませるために取った工夫を述べている。"
+    "explanation": "Although 節で話題の深刻さを示し、主節で聴衆を和ませるために取った工夫を述べている。",
+    "grammar_exercise": {
+      "focus_tag": "concession",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 8
+        }
+      ],
+      "distractors": [
+        "Because",
+        "Unless"
+      ],
+      "explanation": "話題は深刻だったが、話し手はユーモアを使ったという譲歩を Although で表す。"
+    }
   },
   {
     "id": "s000093",
@@ -8982,7 +9463,30 @@
     "grammar_tags": [
       "relative_clause"
     ],
-    "explanation": "拡大するのは写真で、拡大して見るのは数字。二つの動詞の目的語を区別すると読みやすい。"
+    "explanation": "拡大するのは写真で、拡大して見るのは数字。二つの動詞の目的語を区別すると読みやすい。",
+    "grammar_exercise": {
+      "focus_tag": "relative_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 45,
+          "end": 49
+        },
+        {
+          "start": 50,
+          "end": 53
+        },
+        {
+          "start": 54,
+          "end": 61
+        }
+      ],
+      "distractors": [
+        "what",
+        "printing"
+      ],
+      "explanation": "先行詞 the numbers が複数で、数字は印刷される側。関係代名詞 that に受け身の are printed を続ける。"
+    }
   },
   {
     "id": "s000094",
@@ -9676,7 +10180,30 @@
     "grammar_tags": [
       "condition"
     ],
-    "explanation": "will wait は条件が満たされた場合の対応を表す。starting の意味上の主語は先生。"
+    "explanation": "will wait は条件が満たされた場合の対応を表す。starting の意味上の主語は先生。",
+    "grammar_exercise": {
+      "focus_tag": "condition",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 18,
+          "end": 25
+        },
+        {
+          "start": 44,
+          "end": 48
+        },
+        {
+          "start": 49,
+          "end": 53
+        }
+      ],
+      "distractors": [
+        "arrive",
+        "waiting"
+      ],
+      "explanation": "未来の条件を if 節では現在形 arrives で述べ、条件が成り立った場合の対応を主節の will wait で示す。"
+    }
   },
   {
     "id": "s000100",
@@ -9799,7 +10326,39 @@
     "grammar_tags": [
       "infinitive"
     ],
-    "explanation": "the peak は到達した場所で、the valley below はそこから見下ろそうとした場所である。"
+    "explanation": "the peak は到達した場所で、the valley below はそこから見下ろそうとした場所である。",
+    "grammar_exercise": {
+      "focus_tag": "infinitive",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 50,
+          "end": 53
+        },
+        {
+          "start": 54,
+          "end": 59
+        },
+        {
+          "start": 60,
+          "end": 63
+        },
+        {
+          "start": 64,
+          "end": 66
+        },
+        {
+          "start": 67,
+          "end": 69
+        },
+        {
+          "start": 70,
+          "end": 73
+        }
+      ],
+      "distractors": [],
+      "explanation": "too thick は厚さが限度を超えていることを表す。for us が不定詞の動作主を示し、to see 以下が何ができないかを述べる。"
+    }
   },
   {
     "id": "s000101",
@@ -9954,7 +10513,39 @@
     "grammar_tags": [
       "infinitive"
     ],
-    "explanation": "料理をする人は for の直後にある two people である。"
+    "explanation": "料理をする人は for の直後にある two people である。",
+    "grammar_exercise": {
+      "focus_tag": "infinitive",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 21,
+          "end": 27
+        },
+        {
+          "start": 28,
+          "end": 31
+        },
+        {
+          "start": 32,
+          "end": 35
+        },
+        {
+          "start": 36,
+          "end": 42
+        },
+        {
+          "start": 43,
+          "end": 45
+        },
+        {
+          "start": 46,
+          "end": 50
+        }
+      ],
+      "distractors": [],
+      "explanation": "large enough の後に for two people を置いて不定詞の動作主を示し、to cook 以下で可能な行動を述べる。"
+    }
   },
   {
     "id": "s000103",
@@ -10156,7 +10747,26 @@
     "grammar_tags": [
       "condition"
     ],
-    "explanation": "it は条件節に出てくる a straight line を指す。"
+    "explanation": "it は条件節に出てくる a straight line を指す。",
+    "grammar_exercise": {
+      "focus_tag": "condition",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 7,
+          "end": 11
+        },
+        {
+          "start": 55,
+          "end": 62
+        }
+      ],
+      "distractors": [
+        "drawing",
+        "crossing"
+      ],
+      "explanation": "この if 節では you に draw を続けて条件を表し、主節では単数の主語 it に crosses を続けて結果を述べる。"
+    }
   },
   {
     "id": "s000105",
@@ -10346,7 +10956,27 @@
     "grammar_tags": [
       "infinitive"
     ],
-    "explanation": "explaining 以下は直前の a guide を修飾し、案内冊子の内容を示す。"
+    "explanation": "explaining 以下は直前の a guide を修飾し、案内冊子の内容を示す。",
+    "grammar_exercise": {
+      "focus_tag": "infinitive",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 43,
+          "end": 46
+        },
+        {
+          "start": 47,
+          "end": 49
+        },
+        {
+          "start": 50,
+          "end": 58
+        }
+      ],
+      "distractors": [],
+      "explanation": "how＋to不定詞で「どのように分別するか」を表し、全体が explaining の目的語になる。"
+    }
   },
   {
     "id": "s000107",
@@ -10558,7 +11188,31 @@
     "grammar_tags": [
       "embedded_question"
     ],
-    "explanation": "何が説明されたかは what 以下をまとめて読むと分かる。"
+    "explanation": "何が説明されたかは what 以下をまとめて読むと分かる。",
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 26,
+          "end": 30
+        },
+        {
+          "start": 31,
+          "end": 36
+        },
+        {
+          "start": 37,
+          "end": 45
+        },
+        {
+          "start": 46,
+          "end": 51
+        }
+      ],
+      "distractors": [],
+      "explanation": "explained の目的語は「調査結果が何を意味したか」という間接疑問。what の後は主語 their findings、動詞 meant の順になる。"
+    }
   },
   {
     "id": "s000109",
@@ -10639,7 +11293,26 @@
     "grammar_tags": [
       "infinitive"
     ],
-    "explanation": "駅は元の行き先で、図書館は本を返す場所である。"
+    "explanation": "駅は元の行き先で、図書館は本を返す場所である。",
+    "grammar_exercise": {
+      "focus_tag": "infinitive",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 37,
+          "end": 39
+        },
+        {
+          "start": 40,
+          "end": 46
+        }
+      ],
+      "distractors": [
+        "returning",
+        "returned"
+      ],
+      "explanation": "立ち止まった目的は本を返すことなので、stopped に to return を続ける。stopped returning なら「返すのをやめた」になる。"
+    }
   },
   {
     "id": "s000110",
@@ -10799,7 +11472,22 @@
     "grammar_tags": [
       "that_clause"
     ],
-    "explanation": "plain はこの文では「明白な」を意味する。"
+    "explanation": "plain はこの文では「明白な」を意味する。",
+    "grammar_exercise": {
+      "focus_tag": "that_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 21,
+          "end": 25
+        }
+      ],
+      "distractors": [
+        "what",
+        "if"
+      ],
+      "explanation": "古い屋根を修理できないことが明らかになった。that 以下の平叙文が、形式主語 It の受ける内容を示す。"
+    }
   },
   {
     "id": "s000112",
@@ -10989,7 +11677,25 @@
     "grammar_tags": [
       "comparison"
     ],
-    "explanation": "形式上の主語 the missing page は、意味の上では replace の目的語に当たる。"
+    "explanation": "形式上の主語 the missing page は、意味の上では replace の目的語に当たる。",
+    "grammar_exercise": {
+      "focus_tag": "comparison",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 21,
+          "end": 27
+        },
+        {
+          "start": 39,
+          "end": 43
+        }
+      ],
+      "distractors": [
+        "hard"
+      ],
+      "explanation": "予想した場合と比較するため hard の比較級 harder を使い、比較の基準を than で導く。"
+    }
   },
   {
     "id": "s000114",
@@ -11173,7 +11879,23 @@
     "grammar_tags": [
       "embedded_question"
     ],
-    "explanation": "最後の it は、寸法を測った出入り口を指す。"
+    "explanation": "最後の it は、寸法を測った出入り口を指す。",
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 36,
+          "end": 40
+        },
+        {
+          "start": 41,
+          "end": 45
+        }
+      ],
+      "distractors": [],
+      "explanation": "「どの大きさの机が通るか」では、what size が desk を修飾し、what size desk 全体が would fit の主語になる。"
+    }
   },
   {
     "id": "s000116",
@@ -11404,7 +12126,26 @@
     "grammar_tags": [
       "free_relative"
     ],
-    "explanation": "was の後ろで、驚いた内容を具体的に説明している。"
+    "explanation": "was の後ろで、驚いた内容を具体的に説明している。",
+    "grammar_exercise": {
+      "focus_tag": "free_relative",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 4
+        },
+        {
+          "start": 5,
+          "end": 14
+        }
+      ],
+      "distractors": [
+        "That",
+        "Which"
+      ],
+      "explanation": "「子どもたちを驚かせたこと」を先行詞を含む What で表す。What は節内で surprised の主語となる。"
+    }
   },
   {
     "id": "s000118",
@@ -11659,7 +12400,22 @@
     "grammar_tags": [
       "concession"
     ],
-    "explanation": "barely は changed にかかり、「ほとんど変わっていなかった」となる。"
+    "explanation": "barely は changed にかかり、「ほとんど変わっていなかった」となる。",
+    "grammar_exercise": {
+      "focus_tag": "concession",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 8
+        }
+      ],
+      "distractors": [
+        "Because",
+        "Unless"
+      ],
+      "explanation": "都市が急速に成長したのに、インフラはほとんど変化しなかったという関係を Although で示す。"
+    }
   },
   {
     "id": "s000121",
@@ -11853,7 +12609,30 @@
     "grammar_tags": [
       "relative_clause"
     ],
-    "explanation": "often は主節の reflect にかかり、質問が不安を反映する頻度を示す。"
+    "explanation": "often は主節の reflect にかかり、質問が不安を反映する頻度を示す。",
+    "grammar_exercise": {
+      "focus_tag": "relative_clause",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 14,
+          "end": 18
+        },
+        {
+          "start": 19,
+          "end": 27
+        },
+        {
+          "start": 28,
+          "end": 31
+        }
+      ],
+      "distractors": [
+        "what",
+        "asking"
+      ],
+      "explanation": "that は先行詞 The questions を受ける目的格の関係代名詞で、関係詞節の中では ask の目的語に当たる。"
+    }
   },
   {
     "id": "s000123",
@@ -12298,7 +13077,37 @@
     "grammar_tags": [
       "relative_clause"
     ],
-    "explanation": "had rented は、事業を始める前に車庫を借りていたことを示す。"
+    "explanation": "had rented は、事業を始める前に車庫を借りていたことを示す。",
+    "grammar_exercise": {
+      "focus_tag": "relative_clause",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 31,
+          "end": 35
+        },
+        {
+          "start": 36,
+          "end": 39
+        },
+        {
+          "start": 40,
+          "end": 46
+        },
+        {
+          "start": 47,
+          "end": 50
+        },
+        {
+          "start": 51,
+          "end": 57
+        }
+      ],
+      "distractors": [
+        "where"
+      ],
+      "explanation": "that は先行詞 a garage を受け、had rented の目的語に当たる。節内では the owners が主語になる。"
+    }
   },
   {
     "id": "s000128",
@@ -13341,7 +14150,25 @@
     "grammar_tags": [
       "comparison"
     ],
-    "explanation": "because 以下では、同じ量の水を動かすときの電力で効率を比較している。"
+    "explanation": "because 以下では、同じ量の水を動かすときの電力で効率を比較している。",
+    "grammar_exercise": {
+      "focus_tag": "comparison",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 47,
+          "end": 51
+        },
+        {
+          "start": 52,
+          "end": 63
+        }
+      ],
+      "distractors": [
+        "fewer"
+      ],
+      "explanation": "electricity は数えない名詞なので、「より少ない電力」は less electricity で表す。"
+    }
   },
   {
     "id": "s000138",
@@ -13712,7 +14539,26 @@
     "grammar_tags": [
       "embedded_question"
     ],
-    "explanation": "regardless of で「～に関係なく」。勝敗にかかわらず両チームを招待する。"
+    "explanation": "regardless of で「～に関係なく」。勝敗にかかわらず両チームを招待する。",
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 14,
+          "end": 17
+        },
+        {
+          "start": 18,
+          "end": 22
+        }
+      ],
+      "distractors": [
+        "whom",
+        "win"
+      ],
+      "explanation": "前置詞 of の目的語は who wins という節全体。who 自体は wins の主語になるので、目的格 whom を選ばない。"
+    }
   },
   {
     "id": "s000142",
@@ -13881,7 +14727,30 @@
     "grammar_tags": [
       "relative_clause"
     ],
-    "explanation": "主節の動詞は offers で、ホテルが提供しているものを述べている。"
+    "explanation": "主節の動詞は offers で、ホテルが提供しているものを述べている。",
+    "grammar_exercise": {
+      "focus_tag": "relative_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 10,
+          "end": 15
+        },
+        {
+          "start": 16,
+          "end": 18
+        },
+        {
+          "start": 19,
+          "end": 25
+        }
+      ],
+      "distractors": [
+        "which",
+        "staying"
+      ],
+      "explanation": "先行詞 The hotel は滞在場所。we stayed が主語と動詞を備えているので、場所を補う関係副詞 where を使う。"
+    }
   },
   {
     "id": "s000144",
@@ -14447,7 +15316,35 @@
     "grammar_tags": [
       "that_clause"
     ],
-    "explanation": "would はコーチが期待していた過去の時点から見て、その後に起こることを表す。"
+    "explanation": "would はコーチが期待していた過去の時点から見て、その後に起こることを表す。",
+    "grammar_exercise": {
+      "focus_tag": "that_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 16,
+          "end": 20
+        },
+        {
+          "start": 21,
+          "end": 22
+        },
+        {
+          "start": 23,
+          "end": 31
+        },
+        {
+          "start": 32,
+          "end": 37
+        },
+        {
+          "start": 38,
+          "end": 43
+        }
+      ],
+      "distractors": [],
+      "explanation": "hoped の目的語は「練習試合が自信を高めること」という that 節。過去の hoped に続く節で、その時点から先に期待したことを would で示す。"
+    }
   },
   {
     "id": "s000150",
@@ -15208,7 +16105,35 @@
     "grammar_tags": [
       "embedded_question"
     ],
-    "explanation": "asked の後ろに、尋ねた相手と尋ねた内容が続く。"
+    "explanation": "asked の後ろに、尋ねた相手と尋ねた内容が続く。",
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 21,
+          "end": 26
+        },
+        {
+          "start": 27,
+          "end": 31
+        },
+        {
+          "start": 32,
+          "end": 34
+        },
+        {
+          "start": 35,
+          "end": 39
+        },
+        {
+          "start": 40,
+          "end": 45
+        }
+      ],
+      "distractors": [],
+      "explanation": "which type of tree が「どの種類の木」を意味し、間接疑問の中で would grow の主語になる。"
+    }
   },
   {
     "id": "s000158",
@@ -15323,7 +16248,31 @@
     "grammar_tags": [
       "that_clause"
     ],
-    "explanation": "clung は cling の過去形。until 以下は、手すりにつかまっていた時間の終点を表す。"
+    "explanation": "clung は cling の過去形。until 以下は、手すりにつかまっていた時間の終点を表す。",
+    "grammar_exercise": {
+      "focus_tag": "that_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 50,
+          "end": 54
+        },
+        {
+          "start": 55,
+          "end": 58
+        },
+        {
+          "start": 59,
+          "end": 64
+        },
+        {
+          "start": 65,
+          "end": 69
+        }
+      ],
+      "distractors": [],
+      "explanation": "sure の後ろの that 節が、何を確信したかを示す。節内は主語 the steps、動詞 were の順になる。"
+    }
   },
   {
     "id": "s000159",
@@ -17023,7 +17972,29 @@
     "grammar_tags": [
       "past_perfect"
     ],
-    "explanation": "learn to ride は、自転車に乗る技能を身につけることを表す。"
+    "explanation": "learn to ride は、自転車に乗る技能を身につけることを表す。",
+    "grammar_exercise": {
+      "focus_tag": "past_perfect",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 42,
+          "end": 45
+        },
+        {
+          "start": 46,
+          "end": 51
+        },
+        {
+          "start": 52,
+          "end": 61
+        }
+      ],
+      "distractors": [
+        "travel"
+      ],
+      "explanation": "自転車に乗れるようになった時点までの経験について述べるので、had never に過去分詞 travelled を続ける。"
+    }
   },
   {
     "id": "s000177",
@@ -17223,7 +18194,27 @@
     "grammar_tags": [
       "that_clause"
     ],
-    "explanation": "present はここでは「発表する」で、目的語 findings に調査結果が示されている。"
+    "explanation": "present はここでは「発表する」で、目的語 findings に調査結果が示されている。",
+    "grammar_exercise": {
+      "focus_tag": "that_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 38,
+          "end": 40
+        },
+        {
+          "start": 41,
+          "end": 48
+        },
+        {
+          "start": 49,
+          "end": 53
+        }
+      ],
+      "distractors": [],
+      "explanation": "so が副詞 clearly の程度を表し、that節が発表の明快さから生じた結果を述べる。"
+    }
   },
   {
     "id": "s000179",
@@ -17843,7 +18834,30 @@
     "grammar_tags": [
       "condition"
     ],
-    "explanation": "主節で、今出発した場合に昼食の時間が取れると述べている。"
+    "explanation": "主節で、今出発した場合に昼食の時間が取れると述べている。",
+    "grammar_exercise": {
+      "focus_tag": "condition",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 6,
+          "end": 11
+        },
+        {
+          "start": 20,
+          "end": 24
+        },
+        {
+          "start": 25,
+          "end": 29
+        }
+      ],
+      "distractors": [
+        "leaves",
+        "having"
+      ],
+      "explanation": "if 節では we に現在形 leave を続け、将来の結果は主節の will have で表す。"
+    }
   },
   {
     "id": "s000185",
@@ -18355,7 +19369,35 @@
     "grammar_tags": [
       "embedded_question"
     ],
-    "explanation": "made it clear の it は、後ろの why 節の内容を先に受けている。"
+    "explanation": "made it clear の it は、後ろの why 節の内容を先に受けている。",
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 30,
+          "end": 33
+        },
+        {
+          "start": 34,
+          "end": 37
+        },
+        {
+          "start": 38,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 49
+        },
+        {
+          "start": 50,
+          "end": 54
+        }
+      ],
+      "distractors": [],
+      "explanation": "why 以下は「二つの結果がなぜ異なったのか」を示す間接疑問。主語 the two results を were の前に置く。"
+    }
   },
   {
     "id": "s000190",
@@ -18630,7 +19672,22 @@
     "grammar_tags": [
       "complement"
     ],
-    "explanation": "until 節は、説明が筋の通ったものに見えていた期間の終わりを示す。"
+    "explanation": "until 節は、説明が筋の通ったものに見えていた期間の終わりを示す。",
+    "grammar_exercise": {
+      "focus_tag": "complement",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 23,
+          "end": 30
+        }
+      ],
+      "distractors": [
+        "logically",
+        "logic"
+      ],
+      "explanation": "seemed の後ろには主語 Her explanation の性質を述べる形容詞 logical を補語として置く。"
+    }
   },
   {
     "id": "s000193",
@@ -18737,7 +19794,34 @@
     "grammar_tags": [
       "free_relative"
     ],
-    "explanation": "was の後ろで、色を混ぜる手際の速さが驚きの理由だったと述べている。"
+    "explanation": "was の後ろで、色を混ぜる手際の速さが驚きの理由だったと述べている。",
+    "grammar_exercise": {
+      "focus_tag": "free_relative",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 4
+        },
+        {
+          "start": 5,
+          "end": 15
+        },
+        {
+          "start": 16,
+          "end": 19
+        },
+        {
+          "start": 20,
+          "end": 28
+        }
+      ],
+      "distractors": [
+        "Which",
+        "That"
+      ],
+      "explanation": "「来訪者を驚かせたこと」を What で始まる節で表す。この節全体が was の主語になる。"
+    }
   },
   {
     "id": "s000194",
@@ -19091,7 +20175,27 @@
     "grammar_tags": [
       "that_clause"
     ],
-    "explanation": "bottom は、子どもたちが立とうとしている水の底を指す。"
+    "explanation": "bottom は、子どもたちが立とうとしている水の底を指す。",
+    "grammar_exercise": {
+      "focus_tag": "that_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 14,
+          "end": 16
+        },
+        {
+          "start": 17,
+          "end": 21
+        },
+        {
+          "start": 22,
+          "end": 26
+        }
+      ],
+      "distractors": [],
+      "explanation": "so＋形容詞＋that節の形で、水深という程度と、子どもが底に足をつけられなかったという結果を結び付ける。"
+    }
   },
   {
     "id": "s000198",
@@ -19607,7 +20711,27 @@
     "grammar_tags": [
       "comparison"
     ],
-    "explanation": "yield はここでは「産出する」。予想したのは実際に収穫するより前である。"
+    "explanation": "yield はここでは「産出する」。予想したのは実際に収穫するより前である。",
+    "grammar_exercise": {
+      "focus_tag": "comparison",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 22,
+          "end": 26
+        },
+        {
+          "start": 27,
+          "end": 32
+        },
+        {
+          "start": 33,
+          "end": 37
+        }
+      ],
+      "distractors": [],
+      "explanation": "作物の収量を予想と比べるので more grain とし、比較の基準を than で導く。"
+    }
   },
   {
     "id": "s000204",
@@ -19957,7 +21081,30 @@
     "grammar_tags": [
       "condition"
     ],
-    "explanation": "主節では、その条件が成立した場合に追加の雇用が必要になると述べる。"
+    "explanation": "主節では、その条件が成立した場合に追加の雇用が必要になると述べる。",
+    "grammar_exercise": {
+      "focus_tag": "condition",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 10,
+          "end": 19
+        },
+        {
+          "start": 41,
+          "end": 45
+        },
+        {
+          "start": 46,
+          "end": 50
+        }
+      ],
+      "distractors": [
+        "continuing",
+        "needing"
+      ],
+      "explanation": "需要が伸び続けるという条件は if 節の現在形 continues で述べ、その場合の将来の必要性を will need で表す。"
+    }
   },
   {
     "id": "s000208",
@@ -20322,7 +21469,26 @@
     "grammar_tags": [
       "that_clause"
     ],
-    "explanation": "ready to use では、文脈上、人が機械を使えるという意味になる。"
+    "explanation": "ready to use では、文脈上、人が機械を使えるという意味になる。",
+    "grammar_exercise": {
+      "focus_tag": "that_clause",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 16,
+          "end": 21
+        },
+        {
+          "start": 22,
+          "end": 26
+        }
+      ],
+      "distractors": [
+        "what",
+        "where"
+      ],
+      "explanation": "緑のランプが示す内容を means の目的語として that 節で表す。後ろの節は the machine is ready と必要な要素がそろっている。"
+    }
   },
   {
     "id": "s000212",
@@ -20586,7 +21752,22 @@
     "grammar_tags": [
       "complement"
     ],
-    "explanation": "very much は、話し手がその本をどれほど気に入ったかを示す。"
+    "explanation": "very much は、話し手がその本をどれほど気に入ったかを示す。",
+    "grammar_exercise": {
+      "focus_tag": "complement",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 55,
+          "end": 59
+        }
+      ],
+      "distractors": [
+        "really",
+        "reality"
+      ],
+      "explanation": "felt は人物がどう感じられたかを述べる連結動詞。人物の印象を表す形容詞 real が補語になる。"
+    }
   },
   {
     "id": "s000215",
@@ -21031,7 +22212,26 @@
     "grammar_tags": [
       "past_perfect"
     ],
-    "explanation": "pointed at の後ろに、実際に指さした場所が示されている。"
+    "explanation": "pointed at の後ろに、実際に指さした場所が示されている。",
+    "grammar_exercise": {
+      "focus_tag": "past_perfect",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 49,
+          "end": 52
+        },
+        {
+          "start": 53,
+          "end": 58
+        }
+      ],
+      "distractors": [
+        "build",
+        "building"
+      ],
+      "explanation": "鳥が巣を作ったのはガイドがその場所を指した時より前。had に build の過去分詞 built を続ける。"
+    }
   },
   {
     "id": "s000220",
@@ -21307,7 +22507,22 @@
     "grammar_tags": [
       "concession"
     ],
-    "explanation": "末尾の on は、何の上を歩くかを示す前置詞で、その対象は the path である。"
+    "explanation": "末尾の on は、何の上を歩くかを示す前置詞で、その対象は the path である。",
+    "grammar_exercise": {
+      "focus_tag": "concession",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "distractors": [
+        "Although",
+        "Because"
+      ],
+      "explanation": "後ろに名詞句 the rain が続くので、前置詞 Despite を使う。Although には通常、主語と動詞を含む節を続ける。"
+    }
   },
   {
     "id": "s000223",
@@ -21497,7 +22712,35 @@
     "grammar_tags": [
       "that_clause"
     ],
-    "explanation": "it が指しているのは the soup である。"
+    "explanation": "it が指しているのは the soup である。",
+    "grammar_exercise": {
+      "focus_tag": "that_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 32,
+          "end": 34
+        },
+        {
+          "start": 35,
+          "end": 39
+        },
+        {
+          "start": 40,
+          "end": 43
+        },
+        {
+          "start": 44,
+          "end": 51
+        },
+        {
+          "start": 52,
+          "end": 57
+        }
+      ],
+      "distractors": [],
+      "explanation": "so that 節はスープを取り分けておいた目的を表す。弟が後で味見できるようにしたので、節内は her brother could try の順にする。"
+    }
   },
   {
     "id": "s000225",
@@ -21716,7 +22959,27 @@
     "grammar_tags": [
       "embedded_question"
     ],
-    "explanation": "spoken in the city は languages を後ろから修飾している。"
+    "explanation": "spoken in the city は languages を後ろから修飾している。",
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 18,
+          "end": 21
+        },
+        {
+          "start": 22,
+          "end": 33
+        },
+        {
+          "start": 34,
+          "end": 41
+        }
+      ],
+      "distractors": [],
+      "explanation": "explains の目的語は「移民が言語をどう変えたか」という間接疑問。how の後は immigration、changed の順に置く。"
+    }
   },
   {
     "id": "s000227",
@@ -21907,7 +23170,31 @@
     "grammar_tags": [
       "embedded_question"
     ],
-    "explanation": "in detail は、どの程度詳しく説明してほしいかを示す。"
+    "explanation": "in detail は、どの程度詳しく説明してほしいかを示す。",
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 28,
+          "end": 31
+        },
+        {
+          "start": 32,
+          "end": 35
+        },
+        {
+          "start": 36,
+          "end": 43
+        },
+        {
+          "start": 44,
+          "end": 51
+        }
+      ],
+      "distractors": [],
+      "explanation": "Could you explain に続く疑問節には、疑問文の倒置を持ち込まない。why の後は the machine、stopped の順になる。"
+    }
   },
   {
     "id": "s000229",
@@ -22562,7 +23849,31 @@
     "grammar_tags": [
       "embedded_question"
     ],
-    "explanation": "Could you で、合意の内容を要約するよう丁寧に頼んでいる。"
+    "explanation": "Could you で、合意の内容を要約するよう丁寧に頼んでいる。",
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 20,
+          "end": 24
+        },
+        {
+          "start": 25,
+          "end": 28
+        },
+        {
+          "start": 29,
+          "end": 37
+        },
+        {
+          "start": 38,
+          "end": 44
+        }
+      ],
+      "distractors": [],
+      "explanation": "「話し手たちが何をすることに同意したか」という間接疑問。what の後では主語 the speakers が agreed に先行する。"
+    }
   },
   {
     "id": "s000236",
@@ -23043,7 +24354,31 @@
     "grammar_tags": [
       "embedded_question"
     ],
-    "explanation": "spread out は文脈上過去形で、地図を見渡せるように広げたことを表す。"
+    "explanation": "spread out は文脈上過去形で、地図を見渡せるように広げたことを表す。",
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 43,
+          "end": 46
+        },
+        {
+          "start": 47,
+          "end": 50
+        },
+        {
+          "start": 51,
+          "end": 56
+        },
+        {
+          "start": 57,
+          "end": 66
+        }
+      ],
+      "distractors": [],
+      "explanation": "「道路がどのようにつながっていたか」という間接疑問を how で導き、主語 the roads を動詞 connected の前に置く。"
+    }
   },
   {
     "id": "s000241",
@@ -23510,7 +24845,26 @@
     "grammar_tags": [
       "embedded_question"
     ],
-    "explanation": "absolute certainty は、疑いがまったくない状態を表す。"
+    "explanation": "absolute certainty は、疑いがまったくない状態を表す。",
+    "grammar_exercise": {
+      "focus_tag": "embedded_question",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 63,
+          "end": 67
+        },
+        {
+          "start": 68,
+          "end": 76
+        }
+      ],
+      "distractors": [
+        "which",
+        "happening"
+      ],
+      "explanation": "about の後ろには「何が起きたか」という間接疑問を置く。what が happened の主語になる。"
+    }
   },
   {
     "id": "s000246",
@@ -24790,7 +26144,29 @@
     "grammar_tags": [
       "past_perfect"
     ],
-    "explanation": "regain consciousness は「意識を取り戻す」という意味。"
+    "explanation": "regain consciousness は「意識を取り戻す」という意味。",
+    "grammar_exercise": {
+      "focus_tag": "past_perfect",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 54,
+          "end": 58
+        },
+        {
+          "start": 59,
+          "end": 62
+        },
+        {
+          "start": 63,
+          "end": 71
+        }
+      ],
+      "distractors": [
+        "happen"
+      ],
+      "explanation": "remember の目的語である間接疑問の主語は what。意識を取り戻した時点より前の出来事を had happened で表す。"
+    }
   },
   {
     "id": "s000260",
@@ -24977,7 +26353,26 @@
     "grammar_tags": [
       "comparison"
     ],
-    "explanation": "so that 以下で、椅子を動かした目的を述べている。"
+    "explanation": "so that 以下で、椅子を動かした目的を述べている。",
+    "grammar_exercise": {
+      "focus_tag": "comparison",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 18,
+          "end": 24
+        },
+        {
+          "start": 25,
+          "end": 27
+        }
+      ],
+      "distractors": [
+        "with",
+        "at"
+      ],
+      "explanation": "窓との距離を縮めたことは closer で表し、近づいた先 the window は to で導く。"
+    }
   },
   {
     "id": "s000262",
@@ -26007,7 +27402,26 @@
     "grammar_tags": [
       "comparison"
     ],
-    "explanation": "actual cost は、あらかじめ用意した額に対し、実際にかかった費用を指す。"
+    "explanation": "actual cost は、あらかじめ用意した額に対し、実際にかかった費用を指す。",
+    "grammar_exercise": {
+      "focus_tag": "comparison",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 20,
+          "end": 25
+        },
+        {
+          "start": 26,
+          "end": 30
+        }
+      ],
+      "distractors": [
+        "lowest",
+        "then"
+      ],
+      "explanation": "実際の費用を確保済みの金額と比べるので lower を使い、比較の基準を than で示す。"
+    }
   },
   {
     "id": "s000272",
@@ -26840,7 +28254,26 @@
     "grammar_tags": [
       "free_relative"
     ],
-    "explanation": "easy to understand は、案内役の説明によって話題が理解しやすくなったことを示す。"
+    "explanation": "easy to understand は、案内役の説明によって話題が理解しやすくなったことを示す。",
+    "grammar_exercise": {
+      "focus_tag": "free_relative",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 15,
+          "end": 19
+        },
+        {
+          "start": 20,
+          "end": 27
+        }
+      ],
+      "distractors": [
+        "that",
+        "sounding"
+      ],
+      "explanation": "先行詞を含む what が「退屈な話題に聞こえたもの」を導き、その節全体が made の目的語になる。"
+    }
   },
   {
     "id": "s000282",
@@ -27207,7 +28640,22 @@
     "grammar_tags": [
       "concession"
     ],
-    "explanation": "mine は my conclusion に当たり、contrary to が両者の結論の関係を示している。"
+    "explanation": "mine は my conclusion に当たり、contrary to が両者の結論の関係を示している。",
+    "grammar_exercise": {
+      "focus_tag": "concession",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 8
+        }
+      ],
+      "distractors": [
+        "Because",
+        "Unless"
+      ],
+      "explanation": "同じ数字を見たのに結論が異なったことを表すため、譲歩の接続詞 Although を使う。"
+    }
   },
   {
     "id": "s000286",
@@ -28367,7 +29815,26 @@
     "grammar_tags": [
       "comparison"
     ],
-    "explanation": "even は、日程さえ知らされていない段階で申し込みがあったことを強調する。"
+    "explanation": "even は、日程さえ知らされていない段階で申し込みがあったことを強調する。",
+    "grammar_exercise": {
+      "focus_tag": "comparison",
+      "difficulty": "basic",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 4
+        },
+        {
+          "start": 5,
+          "end": 9
+        }
+      ],
+      "distractors": [
+        "Most",
+        "Then"
+      ],
+      "explanation": "人数が50人を超えたことは More than fifty people と表す。than の後ろに比較の基準となる数を置く。"
+    }
   },
   {
     "id": "s000298",
@@ -28993,7 +30460,26 @@
     "grammar_tags": [
       "past_perfect"
     ],
-    "explanation": "pass through は、入口を通ってその先に出る動きを表す。"
+    "explanation": "pass through は、入口を通ってその先に出る動きを表す。",
+    "grammar_exercise": {
+      "focus_tag": "past_perfect",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 32,
+          "end": 35
+        },
+        {
+          "start": 36,
+          "end": 42
+        }
+      ],
+      "distractors": [
+        "passing",
+        "pass"
+      ],
+      "explanation": "全員の通過が完了するまで待ったことを示すので、until 節では had と過去分詞 passed を使う。"
+    }
   },
   {
     "id": "s000305",
@@ -30425,7 +31911,31 @@
     "grammar_tags": [
       "comparison"
     ],
-    "explanation": "force は名詞で、扉を押すときに加えた力を指す。"
+    "explanation": "force は名詞で、扉を押すときに加えた力を指す。",
+    "grammar_exercise": {
+      "focus_tag": "comparison",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 15,
+          "end": 17
+        },
+        {
+          "start": 18,
+          "end": 22
+        },
+        {
+          "start": 23,
+          "end": 28
+        },
+        {
+          "start": 29,
+          "end": 31
+        }
+      ],
+      "distractors": [],
+      "explanation": "as much force as we could で「出せるだけの力」を表す。force は量として扱い、最初の as に much force を続ける。"
+    }
   },
   {
     "id": "s000321",
@@ -32039,6 +33549,30 @@
     "word_forms": {
       "w002001": "was",
       "w002806": "closed"
+    },
+    "grammar_exercise": {
+      "focus_tag": "complement",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 16,
+          "end": 20
+        },
+        {
+          "start": 21,
+          "end": 22
+        },
+        {
+          "start": 23,
+          "end": 27
+        },
+        {
+          "start": 28,
+          "end": 33
+        }
+      ],
+      "distractors": [],
+      "explanation": "be動詞の補語を含む in such a poor state が屋根の状態を説明し、その程度から生じた結果を後ろの that 節が示す。"
     }
   },
   {
@@ -32339,6 +33873,25 @@
       "w000598": "disappeared",
       "w002334": "reached",
       "w002009": "had"
+    },
+    "grammar_exercise": {
+      "focus_tag": "past_perfect",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 42,
+          "end": 45
+        },
+        {
+          "start": 46,
+          "end": 57
+        }
+      ],
+      "distractors": [
+        "disappears",
+        "disappearing"
+      ],
+      "explanation": "岸に着いた時点には霧がすでに消えていたことを、had と過去分詞 disappeared で示す。"
     }
   },
   {
@@ -32737,6 +34290,30 @@
       "w004348": "appealed",
       "w002868": "maps",
       "w002052": "found"
+    },
+    "grammar_exercise": {
+      "focus_tag": "complement",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 54,
+          "end": 58
+        },
+        {
+          "start": 59,
+          "end": 68
+        },
+        {
+          "start": 69,
+          "end": 71
+        },
+        {
+          "start": 72,
+          "end": 75
+        }
+      ],
+      "distractors": [],
+      "explanation": "find A C の C に形容詞 difficult を置き、Aに当たる地図をどう評価したかを示す。to use は何をするのが難しいかを表す。"
     }
   },
   {
@@ -32845,6 +34422,34 @@
       "w002407": "arrived",
       "w002001": "was",
       "w002052": "found"
+    },
+    "grammar_exercise": {
+      "focus_tag": "complement",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 2
+        },
+        {
+          "start": 3,
+          "end": 6
+        },
+        {
+          "start": 7,
+          "end": 11
+        },
+        {
+          "start": 12,
+          "end": 16
+        },
+        {
+          "start": 17,
+          "end": 21
+        }
+      ],
+      "distractors": [],
+      "explanation": "It を形式主語とし、何が幸運だったかを後ろの that 節で示す。good luck が be動詞の補語になる。"
     }
   },
   {
@@ -33320,6 +34925,21 @@
     "word_forms": {
       "w003731": "tasted",
       "w002607": "added"
+    },
+    "grammar_exercise": {
+      "focus_tag": "complement",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 16,
+          "end": 23
+        }
+      ],
+      "distractors": [
+        "sweetly",
+        "sweetness"
+      ],
+      "explanation": "tasted はスープの味を述べる連結動詞。主語の味が以前より甘くなったことを形容詞の比較級 sweeter で表す。"
     }
   },
   {
@@ -33509,6 +35129,34 @@
     ],
     "word_forms": {
       "w002151": "kept"
+    },
+    "grammar_exercise": {
+      "focus_tag": "complement",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 28,
+          "end": 32
+        },
+        {
+          "start": 33,
+          "end": 36
+        },
+        {
+          "start": 37,
+          "end": 46
+        },
+        {
+          "start": 47,
+          "end": 53
+        },
+        {
+          "start": 54,
+          "end": 58
+        }
+      ],
+      "distractors": [],
+      "explanation": "keep A C の形で、Aに当たる施設を C の状態に保ったことを表す。open は施設の状態を述べる補語。"
     }
   },
   {
@@ -33995,6 +35643,29 @@
       "w002009": "had",
       "w002001": "been",
       "w004379": "blocked"
+    },
+    "grammar_exercise": {
+      "focus_tag": "past_perfect",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 43,
+          "end": 46
+        },
+        {
+          "start": 47,
+          "end": 51
+        },
+        {
+          "start": 52,
+          "end": 59
+        }
+      ],
+      "distractors": [
+        "blocking",
+        "block"
+      ],
+      "explanation": "道がふさがれたのは雨が降り始めるより前であり、道はふさがれる側なので過去完了の受け身 had been blocked を使う。"
     }
   },
   {
@@ -34492,6 +36163,25 @@
       "w002009": "had",
       "w002167": "left",
       "w003972": "tracks"
+    },
+    "grammar_exercise": {
+      "focus_tag": "past_perfect",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 34,
+          "end": 37
+        },
+        {
+          "start": 38,
+          "end": 42
+        }
+      ],
+      "distractors": [
+        "leaves",
+        "leaving"
+      ],
+      "explanation": "ヘビが足跡を残したのはガイドがその場所を示した時より前。had と leave の過去分詞 left で時間関係を表す。"
     }
   },
   {
@@ -34861,6 +36551,29 @@
       "w004841": "whispered",
       "w002100": "children",
       "w002009": "had"
+    },
+    "grammar_exercise": {
+      "focus_tag": "past_perfect",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 32,
+          "end": 35
+        },
+        {
+          "start": 36,
+          "end": 43
+        },
+        {
+          "start": 44,
+          "end": 50
+        }
+      ],
+      "distractors": [
+        "fall",
+        "falling"
+      ],
+      "explanation": "子どもたちが寝ついたのは彼女がささやいた時点より前なので、had finally に fall の過去分詞 fallen を続ける。"
     }
   },
   {
@@ -38347,6 +40060,21 @@
     "word_forms": {
       "w002236": "stopped",
       "w002194": "Hearing"
+    },
+    "grammar_exercise": {
+      "focus_tag": "participial_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "distractors": [
+        "Heard",
+        "Hear"
+      ],
+      "explanation": "犬の声を聞いたのは主節の主語 we。能動の現在分詞 Hearing を節の先頭に置く。"
     }
   },
   {
@@ -40396,6 +42124,25 @@
     ],
     "word_forms": {
       "w002314": "stood"
+    },
+    "grammar_exercise": {
+      "focus_tag": "participial_clause",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 25,
+          "end": 31
+        },
+        {
+          "start": 32,
+          "end": 34
+        }
+      ],
+      "distractors": [
+        "taken",
+        "took"
+      ],
+      "explanation": "景色を眺めていたのは窓辺に立っていた she。主節の動作と同時に行う動作を taking in で補足する。"
     }
   },
   {
@@ -40538,6 +42285,30 @@
       "w002151": "keeping",
       "w002009": "had",
       "w002120": "learned"
+    },
+    "grammar_exercise": {
+      "focus_tag": "free_relative",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 53,
+          "end": 57
+        },
+        {
+          "start": 58,
+          "end": 59
+        },
+        {
+          "start": 60,
+          "end": 63
+        },
+        {
+          "start": 64,
+          "end": 71
+        }
+      ],
+      "distractors": [],
+      "explanation": "what は「学んだこと」を表し、節全体が remember の目的語になる。節の中では what が learned の目的語に当たる。"
     }
   },
   {
@@ -40987,6 +42758,29 @@
       "w006782": "matters",
       "w002032": "What",
       "w002001": "is"
+    },
+    "grammar_exercise": {
+      "focus_tag": "free_relative",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 4
+        },
+        {
+          "start": 5,
+          "end": 12
+        },
+        {
+          "start": 13,
+          "end": 17
+        }
+      ],
+      "distractors": [
+        "Which",
+        "That"
+      ],
+      "explanation": "What matters most が「最も重要なこと」を表す名詞節となり、is の主語を務める。"
     }
   },
   {
@@ -41640,6 +43434,21 @@
     "word_forms": {
       "w000032": "Although",
       "w002052": "finding"
+    },
+    "grammar_exercise": {
+      "focus_tag": "concession",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 8
+        }
+      ],
+      "distractors": [
+        "Because",
+        "Unless"
+      ],
+      "explanation": "運動の利点を認めつつ、時間を確保しにくいという別の事情を述べている。Although が前半を譲歩の節として導く。"
     }
   },
   {
@@ -43583,6 +45392,26 @@
       "w000032": "Although",
       "w002001": "is",
       "w002036": "used"
+    },
+    "grammar_exercise": {
+      "focus_tag": "concession",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 8
+        },
+        {
+          "start": 53,
+          "end": 56
+        },
+        {
+          "start": 57,
+          "end": 61
+        }
+      ],
+      "distractors": [],
+      "explanation": "前半で竹のよく知られた用途を Although で認めたうえで、主節の can also が別の用途を加える。"
     }
   },
   {
@@ -45574,6 +47403,25 @@
       "w002001": "are",
       "w003652": "marked",
       "w002288": "leads"
+    },
+    "grammar_exercise": {
+      "focus_tag": "concession",
+      "difficulty": "standard",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 8
+        },
+        {
+          "start": 43,
+          "end": 50
+        }
+      ],
+      "distractors": [
+        "Because",
+        "either"
+      ],
+      "explanation": "地図に両方の道が載っていることを Although で譲歩として示し、主節の neither で2本の道がどちらも湖に通じないことを表す。"
     }
   },
   {
@@ -46419,6 +48267,25 @@
       "w002533": "completed",
       "w002156": "began",
       "w002009": "Having"
+    },
+    "grammar_exercise": {
+      "focus_tag": "participial_clause",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 6
+        },
+        {
+          "start": 7,
+          "end": 16
+        }
+      ],
+      "distractors": [
+        "Have",
+        "Completing"
+      ],
+      "explanation": "作業の第1段階を終えた後に試験を始めたので、先に完了した能動の動作を Having completed で表す。"
     }
   },
   {
@@ -47652,6 +49519,29 @@
       "w002253": "players",
       "w002001": "is",
       "w002145": "called"
+    },
+    "grammar_exercise": {
+      "focus_tag": "free_relative",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 16,
+          "end": 20
+        },
+        {
+          "start": 21,
+          "end": 23
+        },
+        {
+          "start": 24,
+          "end": 30
+        }
+      ],
+      "distractors": [
+        "that",
+        "calling"
+      ],
+      "explanation": "what is called 以下は「〜と呼ばれるもの」という名詞節で、全体が use の目的語になる。節内の is called は受け身。"
     }
   },
   {
@@ -48306,6 +50196,30 @@
       "w002100": "children",
       "w002806": "closed",
       "w002017": "did"
+    },
+    "grammar_exercise": {
+      "focus_tag": "inversion",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 38,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 45
+        },
+        {
+          "start": 46,
+          "end": 54
+        },
+        {
+          "start": 55,
+          "end": 59
+        }
+      ],
+      "distractors": [],
+      "explanation": "Not until で始まる節を文頭に置くと、主節は did、主語 the children、動詞の原形 stop の順になる。"
     }
   },
   {
@@ -49849,6 +51763,25 @@
     ],
     "word_forms": {
       "w002052": "finds"
+    },
+    "grammar_exercise": {
+      "focus_tag": "free_relative",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 22,
+          "end": 29
+        },
+        {
+          "start": 30,
+          "end": 35
+        }
+      ],
+      "distractors": [
+        "whomever",
+        "find"
+      ],
+      "explanation": "whoever finds 以下は「鍵を見つけた人は誰でも」という節で、全体が to の目的語になる。whoever は節内では finds の主語。"
     }
   },
   {
@@ -54051,6 +55984,29 @@
     "word_forms": {
       "w002050": "known",
       "w000437": "brought"
+    },
+    "grammar_exercise": {
+      "focus_tag": "inversion",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 3
+        },
+        {
+          "start": 4,
+          "end": 5
+        },
+        {
+          "start": 6,
+          "end": 11
+        }
+      ],
+      "distractors": [
+        "Did",
+        "Knew"
+      ],
+      "explanation": "過去の事実に反する仮定を表す If I had known の if を省くと、Had I known の倒置になる。"
     }
   },
   {
@@ -54234,6 +56190,29 @@
       "w002414": "sends",
       "w002183": "changes",
       "w003476": "Earth"
+    },
+    "grammar_exercise": {
+      "focus_tag": "participial_clause",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 8
+        },
+        {
+          "start": 9,
+          "end": 11
+        },
+        {
+          "start": 12,
+          "end": 19
+        }
+      ],
+      "distractors": [
+        "Designing",
+        "measured"
+      ],
+      "explanation": "設計されたのは主節の主語 the satellite。受け身の意味を持つ過去分詞 Designed で始め、設計の目的を to measure で続ける。"
     }
   },
   {
@@ -54365,6 +56344,25 @@
       "w002303": "speaking",
       "w002276": "easier",
       "w002001": "is"
+    },
+    "grammar_exercise": {
+      "focus_tag": "participial_clause",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7
+        },
+        {
+          "start": 8,
+          "end": 16
+        }
+      ],
+      "distractors": [
+        "Speak",
+        "Spoken"
+      ],
+      "explanation": "Broadly speaking は「大まかに言えば」という発言全体への補足で、主節の主語が誰かに左右されない定型の分詞表現。"
     }
   },
   {
@@ -57426,6 +59424,25 @@
       "w002033": "Seen",
       "w002044": "looks",
       "w003263": "looks like"
+    },
+    "grammar_exercise": {
+      "focus_tag": "participial_clause",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 4
+        },
+        {
+          "start": 5,
+          "end": 9
+        }
+      ],
+      "distractors": [
+        "Seeing",
+        "Saw"
+      ],
+      "explanation": "丘から見られるのは主節の主語 the forest なので、過去分詞 Seen が受け身の意味を表す。"
     }
   },
   {
@@ -60527,6 +62544,25 @@
       "w002296": "stayed",
       "w002058": "students",
       "w002009": "Having"
+    },
+    "grammar_exercise": {
+      "focus_tag": "participial_clause",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 6
+        },
+        {
+          "start": 7,
+          "end": 13
+        }
+      ],
+      "distractors": [
+        "Has",
+        "miss"
+      ],
+      "explanation": "授業を欠席したのは授業後に残る前のこと。先に完了した能動の行為は Having missed で表す。"
     }
   },
   {
@@ -63302,6 +65338,29 @@
       "w002431": "Looked at",
       "w002013": "has",
       "w005306": "marks"
+    },
+    "grammar_exercise": {
+      "focus_tag": "participial_clause",
+      "difficulty": "advanced",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 6
+        },
+        {
+          "start": 7,
+          "end": 9
+        },
+        {
+          "start": 10,
+          "end": 17
+        }
+      ],
+      "distractors": [
+        "Looking",
+        "Look"
+      ],
+      "explanation": "細かく調べられる対象は the old map。過去分詞 Looked で受け身を示し、look at の at を残す。"
     }
   },
   {
